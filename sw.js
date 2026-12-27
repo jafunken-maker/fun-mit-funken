@@ -1,6 +1,6 @@
 const base=self.registration.scope;
 const prefix='funken:'+base+':';
-const version=prefix+'33.1';
+const version=prefix+'33.2';
 
 const assets=['index.html','180.png','192.png','512.png','manifest.webmanifest'].map(path=>new URL(path,base).href);
 
