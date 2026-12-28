@@ -1,0 +1,1 @@
+window.FUNKEN_ZIEL = "";
