@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fun mit Funken · V68.0</title>
+<title>Fun mit Funken · V72.0</title>
 <meta name="description" content="Physik für die Klassen 6 bis 10 an Oberschulen in Sachsen. Nach dem ersten Laden offline nutzbar. Lernstände werden lokal gespeichert.">
 <meta name="theme-color" content="#f3f5ef">
 <meta name="color-scheme" content="light dark">
@@ -1079,6 +1079,19 @@ a.tile58 .copy58 b,.label58 b{display:block;font:750 1.16rem/1.19 Kopf,sans-seri
 .board67 .rail68 output{font-weight:800;font-variant-numeric:tabular-nums;color:#801f43;min-width:55px;text-align:right}
 .board67 .rail68 button{padding:5px 8px;min-width:34px;min-height:34px;font-size:.86rem}
 .board67 .rail68 small{font-size:.8rem}#work67{padding:10px 4px;overflow-wrap:anywhere}#work67 summary{font-weight:bold;cursor:pointer}#math67 p{border-left:3px solid #9a3657;padding-left:9px;font-size:.93rem}
+</style><style>
+@media(max-width:899px){#dock{grid-template-columns:repeat(7,minmax(0,1fr))}#dock a{font-size:clamp(8px,2.38vw,11px)}#dock a .i{width:38px;padding-inline:8px}}
+body.werk69{background-color:#143f39;background-image:linear-gradient(#b1ebd212 1px,transparent 1px),linear-gradient(90deg,#b1ebd212 1px,transparent 1px),radial-gradient(ellipse at top left,#286557,transparent 70%);background-size:28px 28px,28px 28px,cover;background-attachment:fixed}
+.werk69 #inhalt{background:transparent;max-width:1060px}.werk69 ff-lab69{display:block}
+.werk69 #inhalt>.ff42links,.werk69 #inhalt>.ff42links button{color:#f4ffed}
+.werk69.benchold #inhalt{background:var(--flaeche);border-radius:18px;padding:15px;max-width:950px;box-shadow:0 12px 30px #102e3030}
+.werk69.benchold #inhalt>.ff42links button{color:var(--tinte)}
+.werk69.benchold #inhalt>.ff42links{color:var(--tinte)}
+.werk69 .r49{border-radius:14px;overflow:hidden}
+.werk69 #kopf{border-bottom:3px solid #d5ab61}
+.werk69 #inhalt>.ff42links{margin-top:24px}
+@media(min-width:900px){.werk69 #inhalt{width:calc(100% - 44px);margin-inline:auto}}
+@media(max-width:899px){.werk69.benchold #inhalt{margin:0 auto;width:calc(100% - 16px);padding:10px 10px 100px}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1123,6 +1136,7 @@ a.tile58 .copy58 b,.label58 b{display:block;font:750 1.16rem/1.19 Kopf,sans-seri
 <a href="#/" data-bereich="start"><svg class="i" aria-hidden="true"><use href="#i-haus"/></svg><span>Start</span></a>
 <a href="#/lernen" data-bereich="lernen"><svg class="i" aria-hidden="true"><use href="#i-buch"/></svg><span>Unterricht</span></a>
 <a href="#/pruefung" data-bereich="ueben"><svg class="i" aria-hidden="true"><use href="#i-blatt"/></svg><span>Prüfung</span></a>
+<a href="#/raum" data-bereich="werk" aria-label="Schülerlabor"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V5h18v14ZM7 14a5 5 0 0 1 10 0M12 14l3-4M7 17h1m8 0h1"/></svg><span>Labor</span></a>
 <a href="#/se" data-bereich="se" aria-label="SE – Schülerexperimente"><svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14M7 3v13a5 5 0 0 0 10 0V3M7 12q2-2 5 0t5 0M8 7h3M8 10h2"/></svg><span>SE</span></a>
 <a href="#/modelle" data-bereich="modelle"><svg class="i" aria-hidden="true"><use href="#i-kolben"/></svg><span>Modelle</span></a>
 <a href="#/spiele" data-bereich="spiele"><svg class="i" aria-hidden="true"><use href="#i-karten"/></svg><span>Spiele</span></a>
@@ -1520,7 +1534,7 @@ function zeige() {
   if (!a) a = { titel: 'Seite nicht gefunden', inhalt: html`<h1>Diese Seite gibt es nicht</h1><p><a class="knopf" href="#/">Zur Startseite</a></p>` };
   if (a.umleiten) return gehe(a.umleiten, { ersetzen: true });
   aktuell = a;
-  document.title = (a.titel ? a.titel + ' · ' : '') + 'Fun mit Funken · V68.0';
+  document.title = (a.titel ? a.titel + ' · ' : '') + 'Fun mit Funken · V72.0';
   document.body.className = [a.fokus && 'fokus', a.breit && 'breit', a.klasse].filter(Boolean).join(' ');
   setze('#kopf',[a.oben || kopfzeile(a),html`<button class="lex49" type="button" data-tu="lex14" title="Glossar A–Z" aria-label="Glossar A–Z">A–Z</button>`]);
   setze('#inhalt', [
@@ -1554,7 +1568,7 @@ function kopfzeile(a) {
   const werkzeuge = html`<a class="rund" href="#/stand" aria-label="Lernstand" title="Lernstand">${icon("stand")}</a><a class="rund" href="#/suche" aria-label="Suchen">${icon('suche')}</a
     ><button class="rund" data-tu="einstellungen" aria-label="Einstellungen">${icon('regler')}</button>`;
   if (!a.zurueck)
-    return html`<a class="marke" href="#/">${icon('marke')}<span>Fun mit Funken<small>Physik 6–10 · Jakob Funken · V68.0</small></span></a
+    return html`<a class="marke" href="#/">${icon('marke')}<span>Fun mit Funken<small>Physik 6–10 · Jakob Funken · V72.0</small></span></a
       ><span class="lueckenbuesser"></span>${werkzeuge}`;
   return html`<button class="rund" data-tu="zurueck:${a.zurueck.replace(/:/g, '')}" aria-label="Zurück">${icon('zurueck')}</button
     ><b class="kopftitel">${a.kopf || a.titel}</b>${a.werkzeug || ''}${werkzeuge}`;
@@ -2417,7 +2431,7 @@ case 4:{
  foot='Neu skaliert · Bild '+(Math.abs(x-r)<.01?'gleich groß':x>r?'verkleinert':'vergrößert')+' und umgekehrt';break}
 case 5:case 28:{
  let max=n===5?24:lesson?64:4.5,u=45+330*r/max;
- s=base(14,140,392)+m(n===5?25:lesson?33:46,j=>{let u=45+j*330/(n===5?24:lesson?32:45),big=j%(n===5?6:lesson?8:9)===0;return l(u,151,u,big?165:158,G,1.3)+(big?t(u,181,N(n===5?j:lesson?j*2:j/10)+(j===(n===5?24:lesson?32:45)?' m':'')):'')})+b(u-29,99,58,27,V,6)+b(u-19,85,38,16,S)+[-18,18].map(j=>d(u+j,131,9,D)+bolt(u+j,131)).join('')+p(`M${u-6} 116h12l-6 22Z`,Y,1,Y)+badge(210,38,108,'t = '+N(x)+' s')+(n===5||x>0?a(169,68,251,68,R)+t(322,73,'Fahrtrichtung',D,12) :'');
+ s=base(14,140,392)+m(n===5?25:lesson?33:46,j=>{let u=45+j*330/(n===5?24:lesson?32:45),big=j%(n===5?4:lesson?8:5)===0;return l(u,151,u,big?165:158,G,1.3)+(big?t(u,181,N(n===5?j:lesson?j*2:j/10)+(j===(n===5?24:lesson?32:45)?' m':'')):'')})+b(u-29,99,58,27,V,6)+b(u-19,85,38,16,S)+[-18,18].map(j=>d(u+j,131,9,D)+bolt(u+j,131)).join('')+p(`M${u-6} 116h12l-6 22Z`,Y,1,Y)+badge(210,38,108,'t = '+N(x)+' s')+(n===5||x>0?a(169,68,251,68,R)+t(322,73,'Fahrtrichtung',D,12) :'');
  s+=m(Math.floor(x)+1,j=>d(45+330*(n===5?j*y:j*j*y/2)/max,194,3,R));
  foot=n===5?'Punkte je Sekunde · konstantes Tempo':'Punkte je Sekunde · Start aus der Ruhe';break}
 
@@ -2440,14 +2454,14 @@ case 9:case 23:case 24:{
  const max=lesson?90:45,level=n===24&&!lesson?y/400:1;
  function beaker(u,T,coat){
  const h=104*level,top=166-h,hi=159-T*132/max;
- return b(u-44,49,88,124,coat?G:Q,9)+b(u-35,top,70,h,F,2)+b(u-6,13,12,151,'#afc6c5')+b(u-3,hi,6,159-hi,R,2)+d(u,159,8,R)+m(5,j=>l(u+6,159-j*20*132/(lesson?max:90),u+16,159-j*20*132/90,D,1.3)+t(u+29,163-j*20*132/90,(lesson?20:10)*j,D,10))+base(u-54,175,108)+t(u,200,coat?'mit Hülle':n===23?'ohne Hülle':'ϑ in °C',D,12)
+ return b(u-44,49,88,124,coat?G:Q,9)+b(u-35,top,70,h,F,2)+b(u-6,13,12,151,'#afc6c5')+`<line class="temp72" x1="${u}" x2="${u}" y1="159" y2="${hi}" stroke="${R}" stroke-width="6"/>`+d(u,159,8,R)+m(5,j=>l(u+6,159-j*20*132/(lesson?max:90),u+16,159-j*20*132/90,D,1.3)+t(u+29,163-j*20*132/90,(lesson?20:10)*j,D,10))+base(u-54,175,108)+t(u,200,coat?'mit Hülle':n===23?'ohne Hülle':'ϑ in °C',D,12)
  }
  let T=n===24?20+(lesson?x:r):r;
  if(n===23)s=beaker(78,T,true)+beaker(342,20+20*Math.exp(-.08*x),false)+t(210,108,'Raum 20 °C');
  else s=beaker(210,T,false);
- if(n===24){s+=badge(75,77,115,(lesson?val(r)+' kJ':N(x)+' J'),R)+t(336,85,lesson?'500 g':y+' g')+t(336,103,'Wasser');if(x)s+=l(154,174,266,174,R,5)+m(3,j=>`<g transform="translate(${177+32*j} 171) rotate(-90)">`+ptr(0,0,26*(lesson?x/60:x/6000),R)+'</g>')}
- else {s+=badge(n===23?210:330,36,99,N(x)+' min');if(n===9)s+=t(80,97,'Raum 20 °C')+ptr(162,123,-(T-20)*(lesson?1.6:4.7),R)}
- if(!lesson&&n!==24)s+=t(n===23?210:326,136,'k = '+val(y,3)+' / min',G,12);
+ if(n===24){s+='<g class="clock72">'+badge(75,77,115,(lesson?val(r)+' kJ':N(x)+' J'),R)+'</g>'+t(336,85,lesson?'500 g':y+' g')+t(336,103,'Wasser');s+=`<g class="heat72" opacity="${x?1:0}">`+l(154,174,266,174,R,5)+m(3,j=>a(178+j*32,171,178+j*32,152,R,2))+'</g>'}
+ else {s+='<g class="clock72">'+badge(n===23?210:330,36,99,N(x)+' min')+'</g>';if(n===9)s+=t(80,97,'Raum 20 °C')+ptr(162,123,-40,R)}
+ if(!lesson&&n===23)s+=t(210,136,'k = '+val(y,3)+' / min',G,12);
  foot=n===24?'Start bei 20 °C · Erwärmung ohne Verluste':'Die rote Säule zeigt die Temperatur';break}
 case 10:{
  let two=y===2;
@@ -2463,13 +2477,13 @@ case 11:{
  s=post(98,22,187)+base(88,19,139)+spring(202,28,h-28)+(lesson?'':t(51,63,'D',G,13)+t(51,83,val(y)+' N/cm',G,12))+b(173,h,58,30,V)+t(202,h+20,lesson?val(x)+' kg':x+' g',W)+b(259,40,29,150,'#f1cb85')+m(lesson?21:16,j=>l(259,81+(lesson?3.75:5)*j,j%5?267:275,81+(lesson?3.75:5)*j,D,1))+a(231,h,257,h,R)+l(234,81,314,81,B,1,'3 3')+(lesson?'':t(350,85,'Null'));
  s+=m(4,j=>t(330,110+25*j,j<3&&!lesson?5*(j+1)+' cm':'',G,11));if(lesson)s+=m(5,j=>t(341,85+j*18.75,(5*j)+' N',D,11))+l(259,137.25,316,137.25,R,2);foot=lesson?'Rote Marke · Grenze für einen 15-N-Messer':'Der Zeiger zeigt die Verlängerung ab Null';break}
 case 12:{
- let w=45+x*.18,F=r*48;
- s=base(24,153,372)+m(22,j=>l(26+j*17,153,30+j*17,153-10*y,G,2))+b(194-w/2,99,w,54,C,4)+t(194,130,x+' g',D,15)+ptr(194+w/2,125,F,R)+ptr(194,149,-F,B)+t(99,64,'Gleitreibung',B)+t(322,64,'Zugkraft',R)+a(153,28,235,28,G,3)+t(290,32,'v konstant')+t(210,191,'μ = '+val(y));
+ let w=45+x*.18,F=r*32;
+ s=base(24,153,372)+m(22,j=>l(26+j*17,153,30+j*17,153-10*y,G,2))+'<g class="move72">'+b(194-w/2,99,w,54,C,4)+t(194,130,x+' g',D,15)+ptr(194+w/2,125,F,R)+ptr(194,149,-F,B)+'</g>'+t(99,64,'Gleitreibung',B)+t(322,64,'Zugkraft',R)+a(153,28,235,28,G,3)+t(290,32,'v konstant')+t(210,191,'μ = '+val(y));
  foot='Gleich große Kräfte entlang der Bahn · v konstant';break}
  case 13:{
  let L=lesson?x*49:y*3.1,H=lesson?49:x*3.1,Wd=Math.sqrt(Math.max(0,L*L-H*H)),X=60+Wd,Y0=176-H,theta=Math.atan2(H,Wd),q=lesson?r/100:r/2;
  s=base(27,176,372)+p(`M60 176L${X} ${Y0}V176Z`,G,2,'#d1e5d8')+l(X,Y0,385,Y0,G,1,'4 3')+l(383,176,383,Y0,R,3)+t(332,27,lesson?'h = 1 m':'h = '+x+' cm')+t(113,28,lesson?'s = '+val(x)+' m':'l = '+y+' cm');
- s+=`<g transform="translate(${60+Wd*.42} ${176-H*.42}) rotate(${-theta/rad})">`+b(-20,-30,40,29,C,3)+(q>0?ptr(20,-15,q*90,R):'')+'</g>';
+ s+=`<g class="move72" transform="translate(${60+Wd*.42} ${176-H*.42}) rotate(${-theta/rad})">`+b(-20,-30,40,29,C,3)+(q>0?ptr(20,-15,q*90,R):'')+'</g>';
  foot='Zugkraft parallel zur Rampe · Gewichtskraft '+(lesson?'100':'2')+' N';break}
 case 14:{
  for(let sign of [-1,1]){let u=210+sign*(1.3*x);s+=`<ellipse cx="${u}" cy="92" rx="24" ry="43" fill="${V}"/>`+m(Math.ceil(y/10),j=>t(u-7+(j%2)*14,72+12*Math.floor(j/2),'−',W,13))+p(`M${u} 134q22 20 0 50`,G,1.5)+ptr(u+sign*27,92,sign*(6+Math.sqrt(r/2.2475)*104),G)}
@@ -2523,13 +2537,13 @@ case 27:{
  foot='Helligkeit im Modul zeigt die Leistung schematisch';break}
 case 29:{
  let len=x*(lesson?0.80:1.04);
- s=base(99,13,222)+l(209,22,209,187,'#749388',1,'4 4')+'<g>'+(ruhig.matches?'':`<animateTransform attributeName="transform" type="rotate" values="-8 209 22;0 209 22;8 209 22;0 209 22;-8 209 22" keyTimes="0;0.25;0.5;0.75;1" calcMode="spline" keySplines=".33 0 .67 .48;.33 .52 .67 1;.33 0 .67 .48;.33 .52 .67 1" dur="${r}s" repeatCount="indefinite"/>`)+l(209,22,209,len+22,D,2)+d(209,len+22,Math.min(11,len*.42),V)+'</g>'+bolt(209,22)+t(94,103,'l = '+x+' cm')+t(326,100,'Messung · 10 T')+t(326,122,task?'':('10 T ≈ '+val(10*r)+' s'),G,13);
+ s=base(99,13,222)+l(209,22,209,187,'#749388',1,'4 4')+'<g class="move72" transform="rotate(-8 209 22)">'+l(209,22,209,len+22,D,2)+d(209,len+22,Math.min(11,len*.42),V)+'</g>'+bolt(209,22)+t(94,103,'l = '+x+' cm')+t(326,100,'Messung · 10 T')+t(326,122,task?'':('10 T ≈ '+val(10*r)+' s'),G,13);
  foot='Kleine Auslenkung · Zeit für zehn Schwingungen';break}
 case 30:{
- let distance=z*93,move=ruhig.matches||!z?'':`<animateTransform attributeName="transform" type="translate" values="0 0;${distance} 0;${distance} 0;0 0" keyTimes="0;.48;.52;1" dur="${(1+2*x)}s" repeatCount="indefinite"/>`;
- s=wire('M249 52H357V149H249')+coil(217,52,y/50)+meter(357,101,'V')+t(241,179,'N = '+y)+t(90,179,'Δt = '+val(x)+' s')+t(194,25,'ΔΦ = '+val(z)+' mWb')+'<g>'+move+b(15,84,54,42,V,1)+b(69,84,54,42,G,1)+t(42,111,'N',W)+t(96,111,'S',W)+'</g>';
+ let distance=z*93,move='';
+ s=wire('M249 52H357V149H249')+coil(217,52,y/50)+meter(357,101,'V')+t(241,179,'N = '+y)+t(90,179,'Δt = '+val(x)+' s')+t(194,25,'ΔΦ = '+val(z)+' mWb')+'<g class="move72">'+move+b(15,84,54,42,V,1)+b(69,84,54,42,G,1)+t(42,111,'N',W)+t(96,111,'S',W)+'</g>';
  if(z)s+=a(55,58,55+distance,58,R,2.5);
- s+=b(303,166,99,10,'#c7ddd4',4)+b(303,166,99*r/(r+.25),10,R,4)+t(351,193,'|U| qualitativ',D,11);
+ s+=b(303,166,99,10,'#c7ddd4',4)+'<g class="ind72">'+b(303,166,99*r/(r+.25),10,R,4)+'</g>'+t(351,193,'|U| qualitativ',D,11);
  foot='Bewegung schematisch · Betrag auf dem Hinweg';break}
 case 31:{
  s=b(82,25,190,161,D)+b(119,57,116,97,'#eff5ee',2)+wire('M104 58H40V148H104M250 58H386V148H250')+coil(76,57,lesson?20:12)+coil(228,57,Math.round(x/(lesson?10:25)))+meter(40,103,'~')+meter(386,103,'V')+t(177,91,lesson?'N₁ = 200':'N₁ = 300')+t(177,121,'N₂ = '+x);
@@ -2548,12 +2562,11 @@ case 34:{
  s+=t(105,17,['Apfel','Birne','Zitrone'][z],D,13)+t(291,17,'R = '+y+' Ω',D,13);foot='Messleitungen an '+pair+' · Keine äußere Spannungsquelle';break}
 case 35:{
  let max=lesson?1:.5,work=x*(lesson?10:.005),ok=r<=100,E=lesson?20:y,H=ok?86:0,
- motion=ruhig.matches||!ok?'':`<animateTransform attributeName="transform" type="translate" values="0 0;0 -86;0 -86" keyTimes="0;.8;1" dur="4s" repeatCount="indefinite"/>`;
+ motion='';
  s=base(51,9,180)+b(93,20,115,40,G,8)+d(156,40,18,S)+bolt(156,40)+l(138,40,138,67,D,2)+a(51,164,51,78,G)+t(54,187,val(max)+' m')+
- '<g>'+motion+l(138,67,138,155,D,2)+b(101,155,74,38,V,5)+t(138,179,val(x)+(lesson?' kg':' g'),W)+'</g>';
- if(motion)s=s.replace('<g>'+motion+l(138,67,138,155,D,2),`<line x1="138" y1="40" x2="138" y2="155" stroke="${D}" stroke-width="2"><animate attributeName="y2" values="155;69;69" keyTimes="0;.8;1" dur="4s" repeatCount="indefinite"/></line><g>${motion}`);
+ `<line class="rope72" x1="138" y1="40" x2="138" y2="155" stroke="${D}" stroke-width="2"/><g class="move72">`+b(101,155,74,38,V,5)+t(138,179,val(x)+(lesson?' kg':' g'),W)+'</g>';
  s+=badge(316,42,150,task?'Zufuhr':val(E)+' J zugeführt')+b(237,81,158,20,'#d6dad9')+b(237,81,158*Math.min(1,r/100),20,ok?G:R)+t(316,127,ok?'Nutzanteil grün':'Zufuhr zu klein',ok?G:R);
- foot=ok?'Hub gleichförmig · Rücksprung zum Start':'Hubhöhe mit dieser Energie unerreichbar';break}
+ foot=ok?'Hub gleichförmig · feste Zielhöhe':'Hubhöhe mit dieser Energie unerreichbar';break}
 }
 return `<svg viewBox="0 0 420 237" role="img" aria-label="${esc(title)} · ${esc(foot)}"><defs>${defs}</defs><g class="back65">${b(0,0,420,237,'#eff5ee',13)}</g>${s}<g class="tag65">${b(0,210,420,27,'#dae9e1',0)}${t(210,228,foot,D,Math.min(13,670/foot.length))}</g></svg>`
 }
@@ -3481,7 +3494,7 @@ const zusatzmodelle = [
 
 const regler7 = (name, symbol, min, max, step, v, options) => ({ name, symbol, min, max, step, v, options }),
   auswahl7 = (name, v, ...options) => regler7(name, '', 0, options.length - 1, 1, v, options);
-const time7 = regler7('Zeit', 't [min]', 0, 30, 1, 6),
+const time7 = regler7('Zeit', 't [min]', 0, 30, 1, 0),
   mass7 = regler7('Masse', 'm [g]', 10, 300, 10, 100),
   res7 = regler7('Elektrischer Widerstand', 'R [Ω]', 100, 600, 50, 200),
   volt7 = regler7('Elektrische Spannung', 'U [V]', 0, 12, 0.5, 2),
@@ -3511,7 +3524,7 @@ const versuchsmodelle = [
     'b [cm]',
     (x, y) => (x * y) / (x - y),
   ],
-  [regler7('Zeit', 't [s]', 0, 12, 1, 5), regler7('Tempo', 'v [m/s]', 0.2, 2, 0.1, 1.2), 'Weg', 's [m]', (x, y) => x * y],
+  [regler7('Zeit', 't [s]', 0, 12, 1, 0), regler7('Tempo', 'v [m/s]', 0.2, 2, 0.1, 1.2), 'Weg', 's [m]', (x, y) => x * y],
   [regler7('Körpervolumen', 'V [cm³]', 0, 100, 1, 24), regler7('Startwert', 'V₁ [ml]', 10, 100, 5, 40), 'Endstand', 'V₂ [ml]', (x, y) => x + y],
   [regler7('Inhalt', 'm₁ [g]', 0, 400, 5, 120), regler7('Gefäß', 'm₂ [g]', 10, 250, 5, 65), 'Gesamtmasse', 'm [g]', (x, y) => x + y],
   [mass7, regler7('Volumen', 'V [cm³]', 5, 120, 1, 40), 'Dichte', 'ρ [g/cm³]', (x, y) => x / y],
@@ -3574,7 +3587,7 @@ const versuchsmodelle = [
   ],
   [time7, regler7('Abkühlkonstante mit Hülle', 'k [1/min]', 0.01, 0.08, 0.01, 0.03), 'Temperatur mit Hülle', 'ϑ [°C]', (x, y) => 20 + 20 * Math.exp(-x * y)],
   [
-    regler7('Zugeführte Wärme', 'Q [J]', 0, 6000, 100, 4200),
+    regler7('Zugeführte Wärme', 'Q [J]', 0, 6000, 100, 0),
     regler7('Wassermasse', 'm [g]', 100, 400, 10, 200),
     'Temperaturanstieg',
     'ΔT [K]',
@@ -3602,7 +3615,7 @@ const versuchsmodelle = [
     'P [mW]',
     (x, y) => x===90?0:y * Math.cos((Math.PI * x) / 180),
   ],
-  [regler7('Zeit', 't [s]', 0, 3, 0.1, 2), regler7('Beschleunigung', 'a [m/s²]', 0.1, 1, 0.1, 0.4), 'Weg', 's [m]', (x, y) => (x * x * y) / 2],
+  [regler7('Zeit', 't [s]', 0, 3, 0.1, 0), regler7('Beschleunigung', 'a [m/s²]', 0.1, 1, 0.1, 0.4), 'Weg', 's [m]', (x, y) => (x * x * y) / 2],
   [regler7('Pendellänge', 'l [cm]', 10, 150, 5, 50), null, 'Periodendauer', 'T [s]', x => 2 * Math.PI * Math.sqrt(x / 981)],
   [
     regler7('Zeitspanne', 'Δt [s]', 0.05, 2, 0.05, 0.5),
@@ -3824,7 +3837,7 @@ function modellflaeche(el, holen, w, nachher = () => {}) {
         i.setAttribute('aria-valuetext', reglerwert(r, w[r.key]));
         $('#o-' + r.key, reglerEl).textContent = reglerwert(r, w[r.key]);
       });
-    el.last65={m,w};el.sync65?.();if(m.mp20||m.ex55!=null){
+    el.redraw72=male;el.last65={m,w};el.sync65?.();if(m.mp20||m.ex55!=null){
      if(!tools55)tools55=make55(el,w,reglerEl);
      tools55(regler,m.mp20?.i??m.ex55,alles)
     }
@@ -3987,7 +4000,7 @@ const einstellungen = () => html`<div class="einstellung">${klassenwahl(S.klasse
   <div class="einstellung"><span class="feldname">Darstellung</span>${pillen([['auto', 'Wie das Gerät'], ['hell', 'Hell'], ['dunkel', 'Dunkel']], S.thema || 'auto', 'thema', 'Darstellung')}</div>
   <div class="einstellung"><span class="feldname">Schrift</span>${pillen([[0, 'Normal'], [1, 'Groß']], S.schrift || 0, 'schrift', 'Schrift')}</div>
   <div class="zeilen">${zeile({ href: '#/stand/daten', symbol: 'laden', titel: 'Lernstand sichern oder laden', text: 'Für ein anderes Gerät oder als Reserve' })}</div>
-  <div class="ff42links" role="group" aria-label="Informationen zur App"><button type="button" data-tu="lex14">Glossar A–Z</button><button type="button" data-tu="ff42:Impressum">Impressum</button><button type="button" data-tu="ff42:Datenschutz">Datenschutz</button><button type="button" data-tu="ff42:Rechtliches">Rechtliches</button></div><p class="leise">Fun mit Funken · V68.0 · Jakob Funken</p>`;
+  <div class="ff42links" role="group" aria-label="Informationen zur App"><button type="button" data-tu="lex14">Glossar A–Z</button><button type="button" data-tu="ff42:Impressum">Impressum</button><button type="button" data-tu="ff42:Datenschutz">Datenschutz</button><button type="button" data-tu="ff42:Rechtliches">Rechtliches</button></div><p class="leise">Fun mit Funken · V72.0 · Jakob Funken</p>`;
 TU.einstellungen = () => {
   const neu = () => {
     setze('.blattinhalt', einstellungen());
@@ -6238,7 +6251,8 @@ const praxisTu = (k, neu) => ({
 const praxisBei = k => ({ pfeld: (el, name) => (praxisEingabe[k][name] = el.value) });
 
 /* ---------- Versuche ---------- */
-function reiterVersuche(k) {
+function reiterVersuche(k) {return group71(k)}
+function altVersuche71(k) {
   const v = DATEN.versuche.map((x, i) => i).filter(i => DATEN.versuche[i].lb === k),
     z = zusatzZu(k);
   return html`${v.length ? html`<div class="modellkarten">${v.map(modellKarte)}</div>` : html`<p class="leer-hinweis">Zu diesem Lernbereich gibt es kein Schülerexperiment. Die Modelle in den Lektionen ersetzen es.</p>`}
@@ -7711,6 +7725,7 @@ weg('kurztest/:k', p => {
 const seNr = i => i>=32?'Praktikum '+(i-31):'SE ' + String(i + 1).padStart(2, '0');
 const plan48=[[[6.0, 6.0], [14.0, 6.0], "Vergrößere den Lampenabstand. Wann bleibt keine gemeinsame Schattenfläche mehr?", "Die Einzelschatten sind je 12 cm breit. Ab 12 cm Abstand überlappen sie sich nicht mehr."], [[25.0], [55.0], "Vergleiche Einfalls- und Reflexionswinkel. Miss immer zum Lot.", "Beide Winkel sind bei jeder Einstellung gleich groß."], [[45.0, 0.0], [45.0, 1.0], "Wechsle bei gleichem Einfallswinkel von Wasser zu Glas. Wo verläuft das Licht näher am Lot?", "In Glas ist der Brechungswinkel kleiner. Für die Gegenrichtung nutze den verlinkten Rückweg."], [[30.0, 10.0], [20.0, 10.0], "Rücke den Gegenstand bei gleicher Brennweite zur Linse. Wo muss der Schirm stehen?", "Die Bildweite wächst. Bei 20 cm Gegenstandsweite ist das Bild genauso groß wie der Gegenstand."], [[4.0, 1.2], [8.0, 1.2], "Vergleiche die Wege nach 4 s und 8 s. Berechne jeweils die Geschwindigkeit.", "Die doppelte Zeit ergibt bei gleichförmiger Fahrt den doppelten Weg. In beiden Fällen sind es 1,2 m/s."], [[24.0, 40.0], [24.0, 80.0], "Tauche denselben Körper bei zwei Anfangsständen vollständig ein. Ziehe den Startwert ab.", "Die Differenz bleibt 24 ml. Das Körpervolumen beträgt 24 cm³."], [[0.0, 65.0], [120.0, 65.0], "Wiege das leere und das gefüllte Gefäß. Welche Masse hat der Inhalt?", "Die Differenz beträgt 120 g. Beim Tarieren wird die Masse des leeren Gefäßes abgezogen."], [[80.0, 40.0], [160.0, 80.0], "Vergleiche zwei Proben mit doppelter Masse und doppeltem Volumen.", "Die Dichte bleibt gleich. Masse und Volumen ändern sich im selben Verhältnis."], [[10.0, 0.05], [20.0, 0.05], "Die Starttemperatur beträgt 40 °C. Vergleiche die Abkühlung in den ersten und zweiten zehn Minuten.", "Zuerst sinkt die Temperatur um rund 7,9 °C, danach nur noch um rund 4,8 °C."], [[1.0, 1.0], [1.0, 2.0], "Unterbrich den Weg an einer Lampe. Vergleiche Reihen- und Parallelschaltung.", "In der Reihenschaltung ist der einzige Weg offen. Parallel hat die zweite Lampe weiter einen geschlossenen Weg."], [[100.0, 0.5], [200.0, 0.5], "Wie weit verlängert sich dieselbe Feder bei doppelter Masse?", "100 g Masse entsprechen auf der Erde ungefähr 1 N Gewichtskraft. Die doppelte Kraft verlängert die Feder im linearen Bereich doppelt so weit."], [[200.0, 0.3], [200.0, 0.6], "Vergleiche zwei Oberflächen bei gleicher Last und gleichförmigem Ziehen.", "Der doppelte Gleitreibungskoeffizient führt hier zur doppelten Zugkraft."], [[15.0, 40.0], [15.0, 80.0], "Halte die Hubhöhe gleich. Vergleiche Zugkraft und Zugarbeit bei zwei Rampenlängen.", "Die Kraft halbiert sich. Beide Male beträgt die Arbeit 0,30 J. Das gilt hier ohne Reibung."], [[30.0, 50.0], [60.0, 50.0], "Zwei Ballons sind nach dem Reiben gleichnamig geladen. Verdopple den Abstand der Mittelpunkte.", "Im Punktladungsmodell sinkt der Kraftbetrag auf ein Viertel. Am echten Ballon ist nur der Trend verlässlich."], [[2.0, 200.0], [3.0, 200.0], "Vergleiche die elektrische Stromstärke vor und hinter dem Bauteil bei zwei elektrischen Spannungen.", "Je Einstellung zeigen beide Strommessgeräte denselben Wert. Elektrische Ladung wird im Bauteil nicht verbraucht."], [[1.0, 1.5], [3.0, 1.5], "Miss im Leerlauf an einer und drei gleich gepolten Zellen in Reihe.", "Die elektrischen Spannungen addieren sich. Reale Zellen können unter Last abweichen."], [[200.0, 100.0], [100.0, 200.0], "Vertausche die Bauteile. Addiere jeweils beide elektrischen Teilspannungen.", "Ihre Summe bleibt 3 V. Die elektrische Stromstärke bleibt in dieser Reihenschaltung bei 10 mA."], [[200.0, 300.0], [200.0, 200.0], "Vergleiche beide elektrischen Zweigstromstärken mit dem Wert vor der Verzweigung.", "15 mA + 10 mA ergeben 25 mA. Bei zwei gleichen Zweigen sind es hier 15 mA + 15 mA."], [[2.0, 0.0], [2.0, 1.0], "Wechsle bei 2 V vom Konstantandraht zur Glühlampe. Prüfe danach, ob beide Kennlinien Geraden sind.", "Nur der Konstantandraht zeigt hier eine Ursprungsgerade. Der elektrische Widerstand der Modelllampe steigt mit der Erwärmung."], [[1.0, 10.0], [2.0, 20.0], "Berechne aus zwei Messpaaren den elektrischen Widerstand. Rechne mA zuerst in A um.", "Beide Messpaare passen zu 100 Ω. Zwei Punkte allein beweisen das ohmsche Gesetz nicht."], [[2.0, 0.2, 1.0], [4.0, 0.2, 1.0], "Verdopple die Länge des Konstantandrahts bei gleicher Querschnittsfläche.", "Bei unverändertem Material und konstanter Temperatur verdoppelt sich der elektrische Widerstand."], [[100.0, 1000.0], [200.0, 1000.0], "Verdopple das verdrängte Wasservolumen. Vergleiche die Auftriebskraft.", "100 ml Wasser haben hier 100 g Masse. Ihre Gewichtskraft beträgt ungefähr 1 N. Bei doppeltem Volumen sind es etwa 2 N."], [[10.0, 0.03], [10.0, 0.08], "Vergleiche nach zehn Minuten eine gute Dämmung mit dem Referenzwert ohne zusätzliche Dämmwirkung.", "Das besser gedämmte Wasser ist rund 5,83 K wärmer. Die Hülle führt keine Energie zu."], [[4200.0, 100.0], [4200.0, 200.0], "Führe zwei verschieden großen Wassermassen die gleiche Wärme zu.", "Bei doppelter Masse halbiert sich der Temperaturanstieg. Gefäß und Umgebung nehmen im Modell keine Wärme auf."], [[25.0, 0.0], [35.0, 0.0], "Erwärme den Heißleiter. Wechsle anschließend zum Fotowiderstand und erhöhe die Beleuchtungsstärke.", "Beim NTC verringert Erwärmung den elektrischen Widerstand. Beim LDR bewirkt mehr Licht eine Verringerung."], [[-1.0, 330.0, 1.0], [2.5, 330.0, 1.0], "Vergleiche Sperr- und Durchlassrichtung der roten LED mit demselben Vorwiderstand.", "In Sperrrichtung vernachlässigen wir den kleinen Sperrstrom. Bei 2,5 V fallen am Vorwiderstand 0,7 V ab."], [[0.0, 100.0], [60.0, 100.0], "Drehe die Solarzelle aus der senkrechten Beleuchtung. Wie ändert sich die elektrische Leistung?", "Bei 60° zum Lot ist die wirksame Fläche halb so groß. Das Modell nimmt konstanten Wirkungsgrad an."], [[1.0, 0.4], [2.0, 0.4], "Verdopple die Fahrzeit bei konstanter Beschleunigung aus der Ruhe.", "Die Endgeschwindigkeit verdoppelt sich. Der Weg vervierfacht sich."], [[25.0], [100.0], "Vervierfache die Pendellänge und vergleiche die Zeit für zehn Schwingungen.", "Bei kleinen Winkeln verdoppelt sich die Periodendauer. Für zehn Schwingungen ergeben sich etwa 10,03 s und 20,06 s."], [[1.0, 500.0, 0.2], [0.5, 500.0, 0.2], "Halbiere die Zeit für dieselbe Änderung des magnetischen Flusses.", "Der Betrag der mittleren elektrischen Induktionsspannung verdoppelt sich."], [[150.0, 50.0], [600.0, 50.0], "Vergleiche zwei Sekundärspulen bei 300 Primärwindungen und 3 V elektrischer Wechselspannung.", "Die elektrische Sekundärspannung folgt dem Windungsverhältnis. Vergleiche für jede Einstellung auch die elektrischen Leistungen beider Seiten."], [[30.0, 1.0], [45.0, 1.0], "Lass Licht aus Glas auf die Grenze zur Luft treffen. Vergleiche 30° und 45° zum Lot.", "Der Grenzwinkel beträgt etwa 41,8°. Darüber gibt es keinen gebrochenen Strahl in der Luft. Trage keinen Winkel von 0° ein."], [[50.0, 1.05], [100.0, 1.05], "Wiege zwei Flüssigkeitsvolumina nach dem Tarieren und bestimme jeweils die Dichte.", "Der Quotient aus Nettomasse und Volumen ergibt beide Male 1,05 g/ml."], [[0.0, 200.0, 0.0], [1.0, 200.0, 0.0], "Miss an Box Apfel zwischen AB und BC. Prüfe danach AC und finde den mittleren Anschluss.", "BC umfasst beide Bauteile. AB und AC zeigen je 200 Ω. A liegt in dieser Schaltung zwischen B und C."], [[100.0, 2.0], [300.0, 2.0], "Hebe zwei Lasten bei gleicher Energiezufuhr um 0,5 m. Vergleiche die Wirkungsgrade.", "Die Hubarbeiten betragen 0,5 J und 1,5 J. Bei 2 J Zufuhr sind das 25 % und 75 %. Über 100 % wäre die Eingabe unplausibel."]];
 function experiment48(i){
+ if(i===4||i===27)return html`<section class="karte"><p class="oberzeile">Digitaler Messauftrag</p><b>${i===4?'Starte den Wagen. Lies nach 4 s und 8 s den Weg ab und berechne jeweils die Geschwindigkeit.':'Starte den Wagen aus der Ruhe. Vergleiche die Wege nach 1 s und 2 s. Erkläre das Verhältnis.'}</b><p>Behalte die Einstellung während der Messreihe bei. Nutze die Tabelle unter der Fahrbahn.</p><details><summary>Auswertung prüfen</summary>${i===4?'Der Weg verdoppelt sich. Beide Quotienten s / t ergeben dieselbe Geschwindigkeit.':'Bei konstanter Beschleunigung aus der Ruhe gilt s = ½ · a · t². Die doppelte Zeit ergibt den vierfachen Weg.'}</details></section>`;
  const p=plan48[i],m=versuchsmodelle[i],d=DATEN.versuche[i].d;
  return html`<section class="karte"><p class="oberzeile">Digitaler Messauftrag</p><p><b>${p[2]}</b></p>
  <p class="leise">${d[2]}</p>
@@ -7761,7 +7776,7 @@ function versuchszusatz(i, [x, y, z], r) {
 }
 const legende = liste => `<p class="legende">${liste.map(([klasse, t]) => `<span><i class="${klasse}"></i>${esc(t)}</span>`).join('')}</p>`;
 
-const direct20={1:'Tippe auf die gewünschte seitliche Position einer Lichtquelle.',2:'Tippe links oberhalb des Spiegels auf die gewünschte Strahlrichtung.',3:'Tippe links oben auf die gewünschte Einfallsrichtung.',5:'Tippe auf die Fahrbahn. Der Wagen fährt zur nächsten erreichbaren Position.',6:'Tippe im rechten Messzylinder auf einen neuen Füllstand.',10:'Tippe oben auf den Zweigschalter oder unten links auf den Hauptschalter.',11:'Tippe auf die Skala, um die passende Last einzustellen.',14:'Tippe auf die gewünschte Position eines Ballons.',16:'Tippe auf den unteren Zweig, um die Zellenzahl zu wechseln.',22:'Tippe ins Wasser, um den Körper tiefer oder weniger tief einzutauchen.',26:'Tippe auf die Spannungsquelle, um die elektrische Spannung umzupolen (−1 V bis +3 V).',27:'Tippe links über dem Modul auf die gewünschte Lichtrichtung.',28:'Tippe auf die Fahrbahn. Die Zeit passt sich dem erreichbaren Weg an.',29:'Tippe unter die Aufhängung, um die Fadenlänge zu wählen.',32:'Tippe links oben auf die gewünschte Einfallsrichtung.',34:'Tippe zwei verschiedene Buchsen an, um das Messgerät umzustecken.'};
+const direct20={1:'Tippe auf die gewünschte seitliche Position einer Lichtquelle.',2:'Tippe links oberhalb des Spiegels auf die gewünschte Strahlrichtung.',3:'Tippe links oben auf die gewünschte Einfallsrichtung.',5:'Tippe auf die Fahrbahn. Der Wagen fährt zur nächsten erreichbaren Position.',6:'Tippe im rechten Messzylinder auf einen neuen Füllstand.',10:'Tippe oben auf den Zweigschalter oder unten links auf den Hauptschalter.',11:'Tippe auf die Skala, um die passende Last einzustellen.',14:'Tippe auf die gewünschte Position eines Ballons.',16:'Tippe auf den unteren Zweig, um die Zellenzahl zu wechseln.',22:'Tippe ins Wasser, um den Körper tiefer oder weniger tief einzutauchen.',26:'Tippe auf die Spannungsquelle, um die elektrische Spannung umzupolen (−1 V bis +12 V).',27:'Tippe links über dem Modul auf die gewünschte Lichtrichtung.',28:'Tippe auf die Fahrbahn. Die Zeit passt sich dem erreichbaren Weg an.',29:'Tippe unter die Aufhängung, um die Fadenlänge zu wählen.',32:'Tippe links oben auf die gewünschte Einfallsrichtung.',34:'Tippe zwei verschiedene Buchsen an, um das Messgerät umzustecken.'};
 function touch20(el,n){
  let first=null;
  let aside=document.createElement('small');aside.className='tips20';aside.textContent=direct20[n];el.querySelector('.m-bild').after(aside);
@@ -7801,23 +7816,27 @@ function mess20(i,v){
  let [x,y,z]=v,n=i+1,m=versuchsmodelle[i],r=m[4](...v),value=r,unit=m[3].split('[')[1].split(']')[0],what=m[2],calc='',kind=[2,3,32].includes(n)?'winkel':[1,4,5,6,9,11,12,13,22,23,24,28].includes(n)?'linear':[15,16,17,18,19,20,26,27,30,31].includes(n)?'zeiger':'digital';
  if(n===8){value=x;unit='g';what='Masse';calc='Teile die Masse durch '+y+' cm³.'}
  if(n===10){kind='count';unit='Lampen';what='Leuchtende Lampen'}
- if(n===20){value=x;what='Elektrische Spannung';unit='V';calc='Teile U durch I = '+N20(y/1000)+' A.'}
+ if(n===20){value=x;what='Elektrische Spannung';unit='V';calc='Teile die elektrische Spannung durch die elektrische Stromstärke I = '+N20(y/1000)+' A.'}
  if(n===24){value=20+r;unit='°C';what='Endtemperatur';calc='Ziehe die Starttemperatur von 20 °C ab. Gib den Unterschied in K an.'}
  if(n===29){value=10*r;what='Zeit für 10 Perioden';calc='Teile die Zeit durch 10.'}
  if(n===35){value=y;what='Zugeführte Energie';unit='J';calc='Die Hubarbeit beträgt '+N20(.005*x)+' J. Teile sie durch die zugeführte Energie und multipliziere mit 100.'}
+ if(n===30)calc='Der Messwert ist der mittlere Betrag während des Hinwegs. Nach der Bewegung beträgt die Induktionsspannung 0 V.';
  if(n===22)what='Auftrieb als Kraftdifferenz';
  const invalid=n===35&&r>100;
  if(invalid||r==null)kind='special';
  let max=([0,24,90,90,0,24,200,650,300,40,2,15,3,2,0,30,5,3,60,40,3,0,6,40,40,0,8,300,5,0,0,6,90,0,0,0])[n],low=0;
  if(n===4)max=r<=20?20:r<=50?50:r<=100?100:250;
  if(n===30)max=[.005,.01,.025,.05,.1,.25,.5,1,2.5,5,10,20].find(t=>t>=r)||20;
- if([9,23,24].includes(n))low=20;
+ if([9,23,24].includes(n))low=0;
  let steps=kind==='winkel'?18:kind==='zeiger'?25:20;
  if([1,5,11,15,17,18,20,22,27,31].includes(n))steps=30;
- if(n===1||n===5)steps=24;
+ if(n===1||n===5)steps=24;if(n===28){max=4.5;steps=45}
  if(n===4&&[50,250].includes(max))steps=25;
- if(n===11)steps=30;
- if(n===26||n===19)steps=20;
+ if(n===11)steps=15;if(n===6)steps=20;
+ if(n===26||n===19)steps=20;if([9,23,24].includes(n))steps=20;
+ if(n===15||n===19){max=120;steps=24}
+ if(n===20){max=12;steps=24}
+ if(n===26){max=40;steps=20}
  let inc=(max-low)/steps;
  if(kind==='digital'){inc=({7:1,8:1,14:.0001,21:.0001,25:.01,29:.01,33:.01,34:1,35:.1})[n]||.01}
  if(kind==='count')inc=1;
@@ -7842,7 +7861,7 @@ function instrument20(o){
  xy=(f,r)=>{let a=(angle?90*f:-67+134*f)*Math.PI/180;return [cx+r*Math.sin(a),cy-r*Math.cos(a)]};
  s=frame();
  for(let j=0;j<=steps;j++){
- let big=j%(angle?3:5)===0,u=j/steps;
+ let big=j%(angle?3:steps===24?4:5)===0,u=j/steps;
  s+=l(...xy(u,rad),...xy(u,rad-(big?16:9)),D,big?2.3:1.3);
  if(big)s+=t(...shift20(xy(u,rad+16),0,5),N20(low+j*inc),D,n===30?11.8:14);
  }
@@ -8216,6 +8235,9 @@ function bench65(i,x,p,y){
 
 
 const skin65=`
+.bench20:not(.flow72) .aufbau [style*="zug55"],.bench20 .tools55 button:first-of-type,.bench20 .regler[hidden]{display:none!important}
+.bench20.flow72 [style*="zug55"]{animation-direction:reverse!important}
+.heating72 :is(.panel20,.m-wert,.kurve,.legende,.tools55,.m-regler){opacity:0.14;pointer-events:none}
 .f65#canvas:not(.teach65){background:radial-gradient(ellipse at 48% 55%,#214753,#102535)!important}
 .f65#canvas.teach65{background-color:#102f3a!important;background-image:linear-gradient(#b8fff11a 1px,transparent 1px),linear-gradient(90deg,#b8fff11a 1px,transparent 1px)!important;background-size:22px 22px!important}
 .f65#canvas.clean65:not(.volume65) svg text,.f65.clean65.sketch svg text,.f65.clean65 .twins svg text,.f65.clean65 .aufbau>text:not([fill="#ffffff"]),.f65.clean65#scene svg text{visibility:hidden}
@@ -8254,6 +8276,111 @@ const skin65=`
 .f65 .m-wert{border-left:4px solid #287760;border-radius:10px;font-variant-numeric:tabular-nums}
 .f65 .m-regler input[type=range]{accent-color:#832042}
 `;
+const tips72=[["Stelle die Streifenbreite auf 6 cm. Vergrößere den Lampenabstand. Ab wann verschwindet der Kernschatten?", "Bei 12 cm berühren sich die Schattenränder. Weiter außen gibt es bei dieser Anordnung keinen gemeinsamen Schatten mehr."], ["Stelle 30° zum Lot ein. Bestimme den Winkel zwischen beiden Strahlabschnitten.", "Jeder Abschnitt bildet 30° mit dem Lot. Die beiden Schenkel schließen 60° ein."], ["Vergleiche bei 50° Einfallswinkel den Übergang von Luft in Wasser und von Luft in Glas.", "Im Glas ist der Brechungswinkel kleiner. Der Strahl wird stärker zum Lot hin gebrochen."], ["Wähle f = 10 cm. Vergleiche g = 20 cm und g = 30 cm. Wohin musst du den Schirm verschieben?", "Die Bildweite sinkt von 20 auf 15 cm. Der Schirm muss näher an die Linse."], ["Halte die Geschwindigkeit konstant. Vergleiche die Punkte der ersten und der vierten Sekunde.", "In gleich langen Zeiten sind die Wege gleich lang. Nach vier Sekunden ist der Gesamtweg viermal so groß wie nach einer Sekunde."], ["Verändere nur den Anfangsstand des Wassers. Vergleiche jeweils Endstand minus Anfangsstand.", "Bei vollständig eingetauchter Probe ohne Wasserverlust bleibt die Differenz gleich. 1 ml entspricht 1 cm³."], ["Erhöhe nur die Masse des leeren Gefäßes um 20 g. Was zeigt die Waage mit Inhalt an?", "Die Gesamtmasse steigt um 20 g. Ziehe die neue Gefäßmasse ab, um wieder die Masse des Inhalts zu erhalten."], ["Vergleiche 100 g bei 40 cm³ mit 200 g bei 80 cm³. Kannst du den Stoff eindeutig bestimmen?", "Beide Dichten betragen 2,5 g/cm³. Gleiche Dichte allein beweist keine Stoffgleichheit."], ["Vergleiche die Temperaturabnahme in den ersten und letzten fünf Minuten bei gleicher Umgebung.", "Anfangs ist der Temperaturunterschied zum Raum größer. Das Wasser kühlt zunächst schneller ab."], ["Öffne nur einen Lampenweg. Vergleiche Reihen- und Parallelschaltung.", "In der Reihenschaltung erlöschen beide Lampen. In der Parallelschaltung bleibt der zweite Zweig geschlossen."], ["Wähle D = 0,5 N/cm und hänge nacheinander 100 g und 200 g an. Vergleiche die Verlängerungen.", "Näherungsweise ziehen 1 N und 2 N an der Feder. Die Verlängerung wächst von 2 cm auf 4 cm."], ["Vergleiche bei derselben Masse zwei Oberflächen. Begründe, warum der Klotz trotz Zugkraft gleichförmig gleitet.", "Gleitreibungskraft und Zugkraft sind entgegengesetzt und gleich groß. Die resultierende Kraft ist null."], ["Halte die Höhe bei 10 cm. Vergleiche Rampen von 40 und 80 cm Länge.", "Die Zugkraft halbiert sich von 0,5 N auf 0,25 N. Der doppelte Weg gleicht die Kraftersparnis aus."], ["Verdopple bei gleicher Ladung den Abstand von 30 auf 60 cm. Vergleiche die Kraftbeträge.", "Im Punktladungsmodell bleibt ein Viertel der Kraft. Beide Ballons stoßen sich gleich stark ab."], ["Verändere die elektrische Spannung bei festem Widerstand. Vergleiche beide Strommessgeräte.", "Die elektrische Stromstärke ist vor und hinter dem Widerstand gleich. Im unverzweigten Stromkreis wird keine Ladung verbraucht."], ["Wähle 1,5 V pro Zelle. Vergleiche eine und drei gleich gepolte Zellen in Reihe.", "Die elektrischen Spannungen addieren sich. Aus 1,5 V werden 4,5 V."], ["Vertausche 100 Ω und 200 Ω in der Reihenschaltung. Prüfe die elektrische Teilspannung am ersten Widerstand.", "Bei 3 V Gesamtspannung entfallen erst 1 V und dann 2 V auf den ersten Widerstand."], ["Halte den ersten Zweig bei 100 Ω. Erhöhe nur den zweiten Widerstand. Welche elektrische Stromstärke bleibt gleich?", "Im ersten Zweig bleiben bei 3 V genau 30 mA. Die elektrische Gesamtstromstärke sinkt."], ["Vergleiche Konstantandraht und Glühlampe bei 2 V und 4 V. Verdoppelt sich die elektrische Stromstärke?", "Beim Konstantandraht ja. Beim Glühfaden nimmt der elektrische Widerstand durch Erwärmung zu."], ["Vergleiche 2 V bei 10 mA mit 4 V bei 20 mA. Berechne jeweils den elektrischen Widerstand.", "Beide Paare ergeben 200 Ω. Wandle die elektrische Stromstärke vor dem Dividieren in Ampere um."], ["Verdopple die Drahtlänge. Halte Material und Querschnitt fest. Verdopple anschließend auch den Querschnitt.", "Zuerst verdoppelt sich der elektrische Widerstand. Der doppelte Querschnitt stellt den Ausgangswert wieder her."], ["Vergleiche 100 ml und 200 ml verdrängtes Wasser bei 1 000 kg/m³.", "Die Auftriebskraft wächst im Schulmodell von etwa 1 N auf 2 N. Entscheidend ist das verdrängte Volumen."], ["Vergleiche beide Becher nach zehn Minuten. Stelle dann für beide denselben Abkühlkoeffizienten von 0,08 pro Minute ein.", "Bei gleichen Bedingungen laufen beide Temperaturkurven zusammen. Eine wirksame Hülle verlangsamt den Energieaustausch."], ["Führe 100 g und 200 g Wasser jeweils 4 200 J zu. Vergleiche die Temperaturänderungen.", "Ohne Verluste steigt die Temperatur um 10 K und 5 K. Die größere Masse erwärmt sich weniger."], ["Vergleiche die Wirkung einer höheren Temperatur beim NTC mit stärkerer Beleuchtung beim LDR.", "Beide elektrischen Widerstände sinken im Modell. Die veränderten physikalischen Größen sind verschieden."], ["Vergleiche Siliciumdiode und rote LED bei 1 V mit demselben Vorwiderstand. Pole dann um.", "Im Schwellwertmodell leitet bei 1 V nur die Siliciumdiode. In Sperrrichtung ist die elektrische Stromstärke hier null."], ["Halte die Referenzleistung konstant. Vergleiche 0°, 60° und 90° zum Lot.", "Bei 60° bleibt die Hälfte, bei streifendem Einfall im Idealmodell keine elektrische Leistung."], ["Vergleiche den Weg nach einer und nach zwei Sekunden aus der Ruhe.", "Bei konstanter Beschleunigung vervierfacht sich der Weg, während sich die Geschwindigkeit verdoppelt."], ["Miss jeweils zehn Schwingungen bei 25 cm und 100 cm. Teile beide Zeiten durch zehn.", "Bei vierfacher Pendellänge verdoppelt sich die Periodendauer für kleine Auslenkungen."], ["Halbiere bei gleicher Windungszahl und gleicher Flussänderung die Zeitspanne. Beobachte auch den Stillstand.", "Der Betrag der mittleren Induktionsspannung verdoppelt sich. Bei konstantem magnetischem Fluss wird keine elektrische Spannung induziert."], ["Verdopple die Sekundärwindungszahl bei gleicher Primärspannung. Verändere anschließend nur die Laststromstärke.", "Die elektrische Sekundärspannung verdoppelt sich. Beim idealen Transformator bleibt sie bei Laständerung konstant."], ["Stelle 45° zum Lot ein. Vergleiche Wasser und Glas beim Übergang in Luft.", "Im Wasser ist noch Brechung möglich. Beim verwendeten Glas tritt bereits Totalreflexion auf."], ["Verdopple bei gleicher Flüssigkeit das Volumen von 100 ml auf 200 ml. Vergleiche die Nettomassen.", "Die Nettomasse verdoppelt sich. Ihr Quotient mit dem Volumen bleibt gleich."], ["Miss alle drei Buchsenpaare derselben Box. Bestimme die mittlere Buchse der Widerstandskette.", "Das Paar mit dem größten Widerstand verbindet die äußeren Enden. Die übrige Buchse liegt dazwischen."], ["Wähle 200 g und vergleiche 2 J mit 0,5 J Energiezufuhr. Kann die Last jeweils 0,5 m steigen?", "Im Schulmodell werden 1 J Hubarbeit benötigt. Bei 2 J beträgt der Wirkungsgrad 50 %. Bei 0,5 J ist der volle Hub unmöglich."]];
+function motion72(scene,ui,se){
+ const n=se+1,q=id=>ui.querySelector('#'+id),pick=s=>scene.querySelector(s),row=ui.querySelector('.row'),rail=ui.querySelector('.rail'),isHeat=[9,23,24].includes(n),isMove=[12,13,29,30,35].includes(n),flow=[15,18,19,20,26].includes(n);
+ const guide=document.createElement('details');guide.className='fold24';guide.innerHTML=`<summary>Forscherfrage · erst vermuten, dann prüfen</summary><p>${tips72[se][0]}</p><details><summary>Begründung vergleichen</summary><p>${tips72[se][1]}</p></details>`;
+ scene.before(guide);
+ const sync=scene.sync65,hidden=()=>scene.classList.contains('practice20');
+ const data=()=>scene.last65.m.mp20;
+ let t=0,last=0,raf=0,active=false,internal=false,stamp='';
+ const name=({9:'Abkühlen',12:'Gleiten',13:'Hochziehen',23:'Becher vergleichen',24:'Erwärmen',29:'10 Schwingungen',30:'Magnet bewegen',35:'Last heben'})[n];
+ const explain=({9:'Zeitraffer · 1 s entspricht 1 min. Der Raum bleibt bei 20 °C.',12:'Gleichförmiges Gleiten · Die Pfeile zeigen die beiden waagerechten Kräfte. Die Darstellung ist schematisch.',13:'Gleichförmiger Zug auf einem Ausschnitt der Rampe. Der rote Pfeil zeigt die Zugkraft. Die Dauer ist schematisch.',23:'Zeitraffer · 1 s entspricht 1 min. Vergleiche beide Becher zur selben Zeit.',24:'Modellheizung mit 100 W ohne Verluste. Bei normaler Wiedergabe entspricht 1 s im Film 5 s Heizzeit.',29:'Eine Schwingung führt zurück zum selben Umkehrpunkt. Miss zehn und teile die Zeit durch zehn.',30:'Ein Hinweg mit gleichmäßiger Flussänderung. Das Messgerät zeigt den Betrag. Nach dem Anhalten bleibt der magnetische Fluss konstant.',35:'Gleichförmiger Hub um 0,5 m. Die Dauer ist schematisch. Vergleiche Hubarbeit und zugeführte Energie.'})[n];
+ let flowOn=false;
+ const ctl=document.createElement('small');ctl.style.cssText='display:block;margin:7px 0;color:#31584a;line-height:1.45';ui.querySelector('section').append(ctl);
+ if(flow){
+ row.style.display='none';row.insertAdjacentHTML('afterend','<button id="electron" aria-pressed="false">Elektronenfluss einblenden</button>');
+ q('electron').onclick=()=>{flowOn=!flowOn;reset()};
+ ctl.textContent='Elektronen bewegen sich im metallischen Außenleiter vom Minuspol zum Pluspol. Die Markierungen sind schematisch.'
+ }else if(!name){row.hidden=true;row.style.display='none'}
+ if(!name)rail.style.display='none';
+ else{
+ ctl.textContent=explain;
+ q('zero').title='Zurück zum Anfang';q('prev').title='Zurück';q('next').title='Vor';
+ if(n===30)q('speed').value='.25';
+ }
+ function limit(){let d=data();return n===29?10*d.r:n===30?d.v[0]:n===24?60:isHeat?30:4}
+ function amount(){return n===24?Math.round(t*100):Math.round(t*100)/100}
+ function paint(){
+ const d=data(),duration=limit(),p=t/duration,[x,y,z]=d.v;
+ const svg=pick('svg.aufbau');if(!svg)return;
+ let info='',err=n===35&&d.r>100;
+ if(isHeat){
+ let val=amount(),r=versuchsmodelle[se][4](val,y,z),T=n===24?20+r:r;
+ info=n===24?'t = '+num70(t)+' s · Q = '+val+' J':'t = '+num70(t)+' min';
+ if(!hidden())info+=' · '+num70(T)+' °C'+(n===23?' / '+num70(20+20*Math.exp(-.08*val))+' °C':'');
+ if(active){
+ svg.querySelectorAll('.temp72').forEach((line,j)=>{let temp=j?20+20*Math.exp(-.08*val):T;line.setAttribute('y2',159-temp*132/45)});
+ const label=svg.querySelector('.clock72 text');if(label)label.textContent=val+(n===24?' J':' min');
+ if(n===24)svg.querySelector('.heat72')?.setAttribute('opacity',t>0?1:0)
+ }
+ }else{
+ let moving=svg.querySelector('.move72');
+ if(n===29){moving?.setAttribute('transform','rotate('+(-8*Math.cos(2*Math.PI*t/d.r))+' 209 22)');info='t = '+num70(t)+' s · '+Math.floor(10*p+1e-8)+' von 10'}
+ if(n===30){moving?.setAttribute('transform','translate('+93*z*p+' 0)');info='t = '+zahl(+t.toFixed(3))+' s';const live=active&&p<1&&z>0;
+ svg.querySelector('.ind72')?.setAttribute('opacity',t>0&&p<1&&z>0?1:0);
+ if(!hidden())info+=(t>0&&t<duration&&!active)?' · Standbild':live?' · |U| = '+zahl(gerundet(d.r))+' V':' · |U| = 0 V';
+ }
+ if(n===35){moving?.setAttribute('transform','translate(0 '+(-86*p)+')');svg.querySelector('.rope72')?.setAttribute('y2',155-86*p);info=err?'Zu wenig Energie':'h = '+num70(.5*p)+' m'}
+ if(n===12)moving?.setAttribute('transform','translate('+(-72+144*p)+' 0)');
+ if(n===13){let l=y*3.1,h=x*3.1,f=.2+.6*p;moving?.setAttribute('transform','translate('+(60+Math.sqrt(l*l-h*h)*f)+' '+(176-h*f)+') rotate('+(-Math.asin(h/l)*180/Math.PI)+')')}
+ }
+ ui.querySelector('.rail b').style.width=100*p+'%';
+ q('mode').textContent=name;q('input').textContent=info;q('read').textContent='';
+ q('run').disabled=err;q('prev').disabled=q('zero').disabled=t<=0&&!active;q('next').disabled=err||p>=1;
+ q('run').textContent=active?'Pause':p>=1?'Neu starten':t?'Weiter':'Start';
+ }
+ function commit(){
+ if(!isHeat)return;
+ internal=true;
+ try{
+ const w=scene.last65.w;w.a=amount();scene.redraw72(false);
+ const a=versuchsstand(se);
+ if($('#serie17'))setze('#serie17',probe17(se,a));
+ sichereBald()
+ }finally{internal=false}
+ }
+ function stop(write=true){
+ active=false;cancelAnimationFrame(raf);scene.classList.remove('heating72');
+ if(write&&isHeat){t=amount()/(n===24?100:1);commit()}
+ if(name)paint()
+ }
+ function frame(now){
+ if(!active||!scene.isConnected)return;
+ t=Math.min(limit(),t+Math.max(0,now-last)/1000*Number(q('speed').value)*(n===24?5:1));last=now;
+ if(t>=limit()){stop();return}
+ paint();raf=requestAnimationFrame(frame)
+ }
+ function reset(){
+ if(internal)return;
+ if(flow){
+ scene.classList.toggle('flow72',flowOn);q('electron').setAttribute('aria-pressed',String(flowOn));q('electron').textContent=flowOn?'Elektronenfluss ausblenden':'Elektronenfluss einblenden'
+ }
+ if(!name)return;
+ const d=data(),key=d.v.join('/');
+ if(key!==stamp){stamp=key;t=isHeat?d.v[0]/(n===24?100:1):0;stop(false)}
+ if(isHeat)pick('#r-a')?.closest('.regler')?.setAttribute('hidden','');
+ paint()
+ }
+ if(name){
+ q('run').onclick=()=>{if(active){stop();return}if(t>=limit())t=0;last=performance.now();active=true;
+ if(isHeat)scene.classList.add('heating72');paint();raf=requestAnimationFrame(frame)};
+ for(const [id,m] of [['zero',0],['prev',-1],['next',1]])q(id).onclick=()=>{
+ let step=n===29?limit()/40:n===30?limit()/20:n===24?1:isHeat?1:.1;
+ t=m?Math.min(limit(),Math.max(0,(m>0?Math.floor(t/step+1e-7)+1:Math.ceil(t/step-1e-7)-1)*step)):0;stop()
+ }
+ }
+ const outside=e=>{if(active&&!e.composedPath().includes(ui.host))stop()};
+ const refreshing=e=>{if(active&&!internal&&scene.contains(e.target))stop(false)};
+ scene.addEventListener('input',refreshing,true);
+ const hide=()=>{if(document.hidden&&active)stop()};
+ document.addEventListener('visibilitychange',hide);document.addEventListener('click',outside,true);
+ scene.sync65=()=>{sync();reset()};
+ ui.addEventListener('click',reset);
+ reset();
+ return ()=>{active=false;cancelAnimationFrame(raf);guide.remove();scene.removeEventListener("input",refreshing,true);document.removeEventListener('visibilitychange',hide);document.removeEventListener('click',outside,true)}
+}
+
 function install65(k0,p0,el){
  let current,dispose=()=>{},host=document.querySelector('#inhalt'),se=k0[0]==='s'?+k0.slice(1):-1;
  function find(){
@@ -8300,6 +8427,8 @@ function install65(k0,p0,el){
  let docwin=doc.defaultView;
  function emit(a,e='input'){a.dispatchEvent(new docwin.Event(e,{bubbles:true,composed:true}))}
  function driver(){
+ if(se>=0)return null;
+ if(desk&&path!=='raum/5')return null;
  let opts=(name,n,v,set,label,ms=1200)=>({name,n,v,set,label,ms});
  let svg=scene.querySelector('svg.aufbau,svg.bild55'),motion=svg?.querySelector('animateTransform');
  if(motion&&[28,29,34].includes(se)){
@@ -8342,7 +8471,7 @@ function install65(k0,p0,el){
  'Vergleiche den Messwert mit und ohne Gefäß. Prüfe, welche Masse die Waage mit erfasst.',
  'Halte das Volumen fest und ändere die Masse. Prüfe anschließend dieselbe Masse bei doppeltem Volumen.',
  'Lies die Temperatur in gleichen Zeitabständen ab. Wann kühlt der Körper am stärksten ab?',
- 'Verfolge jeden geschlossenen Stromweg vom Pluspol zurück zum Minuspol.',
+ 'Prüfe, welche Wege von einem Pol der Spannungsquelle zum anderen geschlossen sind.',
  'Vergleiche die Länge der Feder mit der unbelasteten Länge. Die Differenz ist die Verlängerung.',
  'Prüfe bei gleichförmigem Ziehen die Zugkraft auf zwei verschiedenen Oberflächen.',
  'Halte die Rampenlänge fest. Vergleiche die nötige Zugkraft bei zwei verschiedenen Höhen.',
@@ -8375,7 +8504,7 @@ function install65(k0,p0,el){
  art.classList.toggle('teach65',teacher);art.classList.toggle('clean65',!labels);
  for(let [k,v] of [['real',!teacher],['teach',teacher],['tags',labels]])q('#'+k).setAttribute('aria-pressed',String(v));
  q('#legend').hidden=!teacher||!labels||practice();
- if(!model)q('#legend').textContent='Bordeaux · Einstellung oder Schritt   /   Grün · Beobachtung';
+ if(se>=0)q('#legend').textContent='';else if(!model)q('#legend').textContent='Bordeaux · Einstellung oder Schritt   /   Grün · Beobachtung';
  refresh();q('#hint').hidden=!labels;
  q('#hint').textContent=teacher?hint:scene.querySelector('svg.aufbau')?.getAttribute('aria-label')||summary58(key);
  }
@@ -8383,7 +8512,7 @@ function install65(k0,p0,el){
  let d=driver(),hide=practice();
  if(teacher&&d&&path==='modell/10')q('#hint').textContent='Verändere die Länge bei gleichem Ortsfaktor. Die Wiedergabe zeigt eine volle Periode.';
  for(let id of ['prev','next','run','zero'])q('#'+id).disabled=!d||((id==='prev'||id==='zero')&&d.v<=0)||(id==='next'&&d.v>=d.n);
- deck.style.display=path==='sonne'&&!d?'none':'block';
+ deck.style.display=path==='sonne'&&!d?'none':'block';if(desk&&!d){q('.row').style.display='none';q('.rail').style.display='none'}
  q('#mode').textContent=d?.name||'Versuch';q('#input').textContent=hide?'Am Gerät ablesen':d?.label||'';
  q('.rail b').style.width=(!hide&&d?.n?100*d.v/d.n:0)+'%';
  let z=scene.last65?.m?.mp20,out='';
@@ -8401,7 +8530,7 @@ function install65(k0,p0,el){
  if(moon&&teacher&&labels)q('#hint').textContent=hint;
  if(moon&&$('#teach')){teacher=$('#teach').getAttribute('aria-pressed')==='true';q('#real').setAttribute('aria-pressed',String(!teacher));q('#teach').setAttribute('aria-pressed',String(teacher))}
  
- if(z&&!hide&&teacher&&z.kind!=='special'&&z.kind!=='count'){
+ if(se<0&&z&&!hide&&teacher&&z.kind!=='special'&&z.kind!=='count'){
  const a=q('#scale'),b=z.value,lo=z.low||0,hi=z.max||Math.max(.0001,10**Math.ceil(Math.log10(Math.max(b,.00001))));
  a.hidden=false;q('#unit').textContent=(z.max?'':'Auto · ')+z.what+' ['+z.unit+']';
  q('#lo').textContent=fmt(lo);q('#hi').textContent=fmt(hi);
@@ -8439,7 +8568,7 @@ function install65(k0,p0,el){
  q('#tags').onclick=()=>{labels=!labels;if(labels&&$('#pins')?.textContent.includes('einblenden'))$('#pins').click();look()};
  for(let id of ['teach','real'])q('#'+id).onclick=()=>{teacher=id==='teach';if(moon)$('#'+id)?.click();look()};
  function manual(e){
- if(own||e.target===deck||deck.contains(e.target))return;
+ if(se>=0||own||e.target===deck||deck.contains(e.target))return;
  if(e.type==='click'&&!e.target.closest?.('button,svg'))return;
  pause();if(moon&&['teach','real'].includes(e.target.id)){teacher=e.target.id==='teach';look()}
  if(e.type==='input'||e.type==='change'){seq=phase=0}
@@ -8452,7 +8581,8 @@ function install65(k0,p0,el){
  for(let k of ['input','change','click'])root.addEventListener(k,manual,true);
  scene.sync65=()=>{if(path==='modell/10')phase=0;freeze();if(!own)refresh()};
  freeze();look();refresh();
- dispose=()=>{pause();for(let k of ['input','change','click'])root.removeEventListener(k,manual,true);delete scene.sync65;deck.remove();style.remove();art.classList.remove('f65','teach65','clean65');if(run)run.hidden=false}
+ const clean72=se>=0?motion72(scene,ui,se):()=>{};
+ dispose=()=>{clean72();pause();for(let k of ['input','change','click'])root.removeEventListener(k,manual,true);delete scene.sync65;deck.remove();style.remove();art.classList.remove('f65','teach65','clean65');if(run)run.hidden=false}
  }
  find();let timer=setInterval(()=>{if(!el.isConnected){clearInterval(timer);dispose()}else find()},240);
  aufraeumen.push(()=>{clearInterval(timer);dispose()})
@@ -8481,7 +8611,7 @@ function detail58(pfad){
  });
 
  const host=$('#inhalt'),h=host.querySelector(':scope > h1:not(.sr-only)');
- if(h)h.after(el);else host.prepend(el);install65(key,pfad,el)
+ if(h)h.after(el);else host.prepend(el);if(key!=='s4'&&key!=='s27')install65(key,pfad,el)
 }
 
 const MODELLE = DATEN.versuche
@@ -8520,7 +8650,7 @@ weg('modelle', () => {
   return {
     titel: 'Modelle und Versuche',
     bereich: 'modelle',
-    klasse:'katalog48',inhalt:html`<h1>Modelle &amp; Freihandversuche</h1><a class="knopf" href="#/raum">Geräte selbst einstellen</a><p>Erkunde Geräte, Naturphänomene und Versuchsaufbauten.</p>
+    klasse:'katalog48',inhalt:html`<h1>Modelle &amp; Freihandversuche</h1><a class="knopf" href="#/raum">Schülerlabor</a><p>Erkunde Geräte, Naturphänomene und Versuchsaufbauten.</p>
       <label class="suchfeld">${icon('suche')}<input type="search" data-bei="text" value="${f.text}" placeholder="Modell oder Thema" aria-label="Modell suchen"></label>
       ${klassenwahl(f.kl, 'kl', true)}
       ${klappe('Weitere Filter', html`<span class="feldname">Art</span>${pillen([[0, 'Alle'], [1, 'Versuche'], [2, 'Geräte'], [3, 'Astronomie'], [4, 'Weitere Modelle']], f.art, 'artwahl', 'Art')}<span class="feldname">Bedienung</span>${pillen([[0, 'Alle'], [1, 'Mit Schieberegler'], [2, 'Ohne Schieberegler']], f.regler, 'reglerwahl', 'Bedienung')}`, !!(f.art || f.regler))}
@@ -8773,7 +8903,7 @@ function lauf18(i,a){
 weg('se/:kl?',p=>{
  const kl=KLASSEN.includes(+p.kl)?+p.kl:0,anz=seGruppe17(0).filter(i=>seAnzahl17(i)>0).length;
  return {titel:'SE · Schülerexperimente',bereich:'se',kopf:'Schülerexperimente',klasse:'selabor',zurueck:'#/',
- inhalt:html`<section class="eintro"><small>PHYSIK · KLASSE 6–10</small><h1>Schülerexperimente</h1><a class="knopf haupt" href="#/raum">Virtueller Physikraum</a> <a class="knopf zart" href="#/stromkasten">Stromkasten</a><p>32 Pflichtversuche und drei Aufgaben im Praktikum. Vergleiche zwei Aufbauten oder stelle eigene Werte ein.</p><div class="sebar"><span style="width:${anz/35*100}%"></span></div><b>${anz} von 35 mit notierten Werten</b></section>
+ inhalt:html`<section class="eintro"><small>PHYSIK · KLASSE 6–10</small><h1>Schülerexperimente</h1><a class="knopf haupt" href="#/raum">Schülerlabor</a> <a class="knopf zart" href="#/stromkasten">Stromkasten</a><p>32 Pflichtversuche und drei Aufgaben im Praktikum. Vergleiche zwei Aufbauten oder stelle eigene Werte ein.</p><div class="sebar"><span style="width:${anz/35*100}%"></span></div><b>${anz} von 35 mit notierten Werten</b></section>
  <nav class="sewahl" aria-label="Nach Klasse filtern">${[0,...KLASSEN].map(c=>html`<a href="#/se${c?'/'+c:''}" aria-current="${c===kl?'page':'false'}" aria-label="${c?'Klasse '+c:'Alle Klassen'}">${c||'Alle'}</a>`)}</nav>
  <p class="leise">Die Anzeigen liefern berechnete Modellwerte. Eigene Messdaten sind optional.</p>
  ${(kl?[kl]:KLASSEN).map(c=>html`<section><h2 class="sejahr">Klasse ${c}<small>${c===10?3:seGruppe17(c).length} SE</small></h2><div class="sekarten">${seGruppe17(c).map(i=>{
@@ -8791,15 +8921,21 @@ function fall36(i){
  <details><summary>Auflösung und Erklärung</summary><p>${answer}</p><p><strong>Achte darauf</strong> · ${tip}</p></details></section>`
 }
 function probe17(i,a){
+ if(i===4||i===27){
+ const x=a.w.a,v=a.w.b,vals=Array.from({length:Math.floor(x)+1},(_,j)=>j);
+ if(x%1)vals.push(x);
+ return html`<div class="sereihe"><h2>Messreihe der Fahrt</h2><p>Modellwerte für ${i===4?'v = '+zahl(v)+' m/s':'a = '+zahl(v)+' m/s²'}. Beim Anhalten erscheint auch der Zwischenwert.</p><table><thead><tr><th>t / s</th><th>s / m</th></tr></thead><tbody>${vals.map(t=>html`<tr class="${x===t?'hier17':''}"><td><button hidden data-tu="wert17:${t}"></button>${zahl(t)}</td><td>${zahl(gerundet(versuchsmodelle[i][4](t,v)))}</td></tr>`)}</tbody></table><button class="knopf" data-tu="reihe17">Reihe ins Protokoll übernehmen</button></div>`
+ }
  const w=werte17(a),[x,y,z]=w,m=versuchsmodelle[i],reg=versuchsregler(i,w),r=reg[0],ein=reg.slice(1).map((u,j)=>!u?'':u.name+' · '+(u.options?u.options[w[j+1]]:zahlMitEinheit(w[j+1],u.symbol))).filter(Boolean);
  let vals=r.options?r.options.map((_,j)=>j):Array.from({length:5},(_,j)=>+(r.min+Math.round((r.max-r.min)*j/(4*r.step))*r.step).toFixed(6));
+ if([8,22,23].includes(i))vals=vals.filter(t=>t<=x);
  if(i===0)vals=[0,Math.floor(y),2*y,Math.min(30,2*y+3),30];
  if(i===25)vals=[-1,0,0.7,1.8,2.5,3];
  if(i===31)vals=[0,30,40,45,50,60];
  if(i===34)vals.push(10*Math.floor(Math.min(300,200*y)/10));
  vals=[...new Set([...vals,x])].filter(t=>i!==34||m[4](t,y,z)<=100).sort((a,b)=>a-b);
  return html`<div class="sereihe"><p class="oberzeile">Simulation · keine realen Messdaten</p><h2>Werte vergleichen</h2><p>${ein.length?'Fest eingestellt · '+ein.join(' · '):'Nur eine Größe wird verändert.'}</p>
- <p class="leise">Tippe links auf eine Einstellung, um das Ergebnis im Modell zu prüfen.</p>
+ <p class="leise">${[8,22,23].includes(i)?'Bisher erreichte Vergleichswerte. Tippe auf einen Wert, um dort weiterzumachen.':'Tippe links auf eine Einstellung, um das Ergebnis im Modell zu prüfen.'}</p>
  <table><thead><tr><th>${r.name} ${r.symbol}</th><th>${m[2]} ${m[3]}</th></tr></thead><tbody>${vals.map(t=>{
  const v=m[4](t,y,z);
  return html`<tr class="${x===t?'hier17':''}"><td><button data-tu="wert17:${t}" aria-pressed="${t===x}">${r.options?r.options[t]:zahlMitEinheit(t,r.symbol)}</button></td><td>${i===34&&v>100?'Nicht möglich':zahlMitEinheit(v,m[3])}</td></tr>`
@@ -8859,7 +8995,7 @@ weg('versuch/:n/:r?', p => {
         <button class="knopf" data-tu="protokoll">${icon('laden')}Protokoll speichern</button></section>`,
     leiste = () => reiter([['modell', 'Simulation'], ['anleitung', 'Anleitung und Protokoll']], r, 'reiter', 'Ansicht'),
     belebe = () => {
-      if (r === 'modell') flaeche = modellflaeche($('#modell'), versuchsmodell(i, gleicheBedingung), a.w, ()=>{sichereBald();setze('#serie17',probe17(i,a));$('#abweichung').textContent=''});
+      if((i===4||i===27)&&r==='modell'){flaeche=run71($('#modell'),a,i);return}if (r === 'modell') flaeche = modellflaeche($('#modell'), versuchsmodell(i, gleicheBedingung), a.w, ()=>{sichereBald();setze('#serie17',probe17(i,a));$('#abweichung').textContent=''});
     },
     aktueller = () => {
       const w = [a.w.a, a.w.b, a.w.c],
@@ -9829,7 +9965,7 @@ function symbol67(k,v,lit=false){
  if(k==='w')return l(-32,0,32,0);
  if(k==='s')return leads(14)+l(-14,0,14,v?0:-14)+[-14,14].map(x=>`<circle cx="${x}" r="3" fill="white"/>`).join('');
  if(k==='dc'||k==='pv')return leads(5)+l(-5,-15,-5,15)+l(5,-8,5,8)+t(-18,17,'+',13)+t(17,17,'−',13)+(k==='pv'?input:'');
- if(k==='lamp')return leads(13)+ring(13,lit?'#ffda72':'none')+l(-9,-9,9,9)+l(-9,9,9,-9);
+ if(k==='lamp')return leads(13)+ring(13,lit==='out'?'#9baba7':lit?'rgba(255,173,10,'+Math.min(1,lit)+')':'none')+l(-9,-9,9,9)+l(-9,9,9,-9);
  if(['v','a','gen','motor','ac','ohm'].includes(k))return leads(14)+ring(14)+t(0,5,({v:'V',a:'A',gen:'G',motor:'M',ac:'∼',ohm:'Ω'})[k]);
  if(['d','led','photo'].includes(k))return leads(9)+`<path d="M-9 -10L9 0L-9 10Z" fill="${lit?'#f5694b':'none'}"/>`+l(9,-11,9,11)+(k==='led'?out:k==='photo'?input:'');
  if(k==='coil'||k==='ind')return leads(16)+'<path d="M-16 0q4 -15 8 0t0 0q4 -15 8 0q4 -15 8 0q4 -15 8 0"/>'+(k==='ind'?t(0,16,'ind',10):'');
@@ -10041,7 +10177,7 @@ function draw67(list,edit=false,hot=-1,result=null,dots=false,values=false){
  for(let k of b.k==='tr'?[a,z,a+1,z+1]:[a,z]){used.add(k);degree[k]=(degree[k]||0)+1}
  let active=edit&&hot===j;
  if(active)parts+=`<rect x="${cx-(t?21:30)}" y="${cy-(t?30:21)}" width="${b.k==='tr'?106:t?42:60}" height="${t?60:42}" rx="7" stroke="none" fill="#f3dbb7"/>`;
- parts+=`<g color="${active?'#821f42':'#143f37'}" transform="translate(${cx} ${cy}) rotate(${t?90:0})"><title>${kit67[b.k][0]}</title><g transform="${b.k==='tr'?'rotate(-90)':dir<0?'scale(-1 1)':'translate(0 0)'}">${symbol67(b.k,b.v,b.k==='led'?current>.00001:b.k==='lamp'&&Math.abs(current)>.00001).replace(/<text.*?<\/text>/,m=>(t||dir<0)&&['a','v','motor','gen','ohm','ac'].includes(b.k)?'':m)}</g></g>`;
+ parts+=`<g color="${active?'#821f42':'#143f37'}" transform="translate(${cx} ${cy}) rotate(${t?90:0})"><title>${kit67[b.k][0]}</title><g transform="${b.k==='tr'?'rotate(-90)':dir<0?'scale(-1 1)':'translate(0 0)'}">${symbol67(b.k,b.v,b.k==='led'?current>.00001:b.k==='lamp'&&(b.burn69?'out':Math.abs(current)>.00001?(Math.abs(result.u[j])/(b.curve?12:6))**1.8:0)).replace(/<text.*?<\/text>/,m=>(t||dir<0)&&['a','v','motor','gen','ohm','ac'].includes(b.k)?'':m)}</g></g>`;
  if(t&&['a','v','motor','gen','ohm','ac'].includes(b.k)||dir<0&&['a','v','motor','gen','ohm','ac'].includes(b.k)){
  parts+=`<circle cx="${cx}" cy="${cy}" r="12" fill="#fffdf7" stroke="none"/><text x="${cx}" y="${cy+5}" font-size="15" font-weight="700" fill="#143f37" stroke="none" text-anchor="middle">${({a:'A',v:'V',motor:'M',gen:'G',ohm:'Ω',ac:'∼'})[b.k]}</text>`
  }
@@ -10101,14 +10237,17 @@ const style67=`
 const list67=Object.keys(examples67).map(Number).sort((a,b)=>(a>99?a/10:a)-(b>99?b/10:b));
 function live67(el,id){
  const q=x=>el.querySelector('#'+x+'67'),safe=x=>esc(String(x)),choice=v=>q('template').value=String(v);
- let data=preset67(id),history=[],future=[],tool='w',edit=!id,hot=-1,on=false,flow=false,labels=false,cursor=0;
+ let data=preset67(id),history=[],future=[],tool=ok71(2,'w')?'w':chosen71[2][0],edit=!id,hot=-1,on=false,flow=false,labels=false,cursor=0;
  const setNote=m=>q('prompt').textContent=m;
  const uid='funken.schaltung.v67';
  function valid(d){
  return Array.isArray(d)&&d.length<=110&&d.every(b=>b&&Object.hasOwn(kit67,b.k)&&typeof b.k==='string'&&[b.a,b.b].every(n=>Number.isInteger(n)&&n>=0&&n<63)&&[1,9].includes(Math.abs(b.a-b.b))&&(Math.abs(b.a-b.b)===9||Math.floor(b.a/9)===Math.floor(b.b/9))&&Number.isFinite(b.v)&&(!['ac','dc','gen'].includes(b.k)||Number.isInteger(b.v*2))&&(!kit67[b.k][2]||(b.v>=kit67[b.k][3]&&b.v<=kit67[b.k][4]))&&(!b.area||[.1,.25,.5,1].includes(+b.area))&&(b.k!=='tr'||b.b-b.a===9&&b.a%9<8))
  }
  function backup(){history.push(JSON.stringify(data));if(history.length>80)history.shift();future=[]}
- let hold68=false,moving68=false;
+ let hold68=false,moving68=false,burnTimer69;
+ aufraeumen.push(()=>clearTimeout(burnTimer69));
+ q('fix').onclick=()=>{backup();data.forEach(b=>delete b.burn69);redraw()};
+ q('fault').onchange=()=>redraw();
  function set68(e,delta){
  let row=e.target.closest('[data-index]');if(!row)return;
  let b=data[+row.dataset.index],v=delta?b.v+delta:+e.target.value;
@@ -10119,7 +10258,29 @@ function live67(el,id){
  q('supply').onchange=()=>moving68=false;
  q('supply').onclick=e=>{if(e.target.dataset.delta)set68(e,+e.target.dataset.delta)};
  function redraw(){
- const result=on?solve67(data):null;
+ const mapped=data.map(b=>b.k==='lamp'&&b.burn69?{...b,k:'s',v:0}:b);
+ let result=on?solve67(mapped):null;
+ clearTimeout(burnTimer69);
+ let comments=[];
+ if(on){
+ let nodes=Array.from({length:63},(_,i)=>i);
+ for(let b of mapped)if(['w','a'].includes(b.k)||b.k==='s'&&b.v){let a=nodes[b.a],z=nodes[b.b];nodes=nodes.map(n=>n===z?a:n)}
+ if(mapped.some(b=>['ac','dc','gen','ind'].includes(b.k)&&b.v>0&&nodes[b.a]===nodes[b.b])){
+ result={current:[],meters:[],message:'Kurzschluss · Der Schutz hat abgeschaltet. Eine Leitung oder ein Strommessgerät überbrückt die Spannungsquelle. Stoppe die Berechnung und löse die Verbindung.'};
+ }
+ }
+ let poor=[];
+ data.forEach((b,j)=>{
+ if(b.k!=='lamp'||b.curve)return;
+ if(b.burn69){comments.push('Glühlampe defekt · Der Stromweg ist unterbrochen. Zum Ersetzen die Berechnung stoppen.');return}
+ if(!result?.u)return;
+ let u=Math.abs(result.u[j]),rating=6;
+ if(u>=rating*1.2&&q('fault').checked){poor.push(j);comments.push('Überlastung · 6-V-Lampe. Senke die elektrische Spannung.')}
+ else if(u>0.0001&&u<rating)comments.push('Unter der Nennspannung · Die 6-V-Lampe leuchtet schwächer.');
+ });
+ if(poor.length)burnTimer69=setTimeout(()=>{poor.forEach(j=>data[j].burn69=true);redraw()},1800);
+ q('fix').hidden=!data.some(b=>b.burn69);q('fix').disabled=on;
+ q('warning').textContent=[...new Set(comments)].join(' ');
  if(!hold68){
  let count=0;
  q('supply').innerHTML=data.map((b,j)=>{
@@ -10136,7 +10297,7 @@ function live67(el,id){
  row.querySelectorAll('button').forEach(btn=>{let x=v+Number(btn.dataset.delta);btn.disabled=x<0||x>12})
  });
  q('work').hidden=!result?.u;
- q('math').innerHTML=calc68(data,result);
+ q('math').innerHTML=calc68(mapped,result);
  
  q('grid').innerHTML=draw67(data,edit,hot,result,flow,labels);
  q('edit').setAttribute('aria-pressed',edit);q('clean').setAttribute('aria-pressed',!edit);
@@ -10217,24 +10378,25 @@ function live67(el,id){
  q('json').onclick=()=>ladeHerunter(JSON.stringify(data),'Schaltung.json');
  q('open').onchange=async e=>{let f=e.target.files[0];if(f&&f.size<40000)restore(await f.text());else setNote('Bitte eine exportierte Schaltungsdatei wählen.');e.target.value=''};
  q('export').onclick=()=>ladeHerunter(draw67(data,false,-1,null,false,labels),'Schaltung.svg');
- q('tiles').innerHTML=Object.entries(kit67).map(([k,[name,value]])=>`<button data-k="${k}"><svg viewBox="${k==='tr'?'-22 -35 108 70':'-36 -27 72 54'}" stroke="#153c35" stroke-width="2.4" color="#153c35" fill="none">${symbol67(k,value)}</svg>${name}</button>`).join('');
- q('quick').innerHTML='<option disabled value="">Bauteil wählen</option>'+Object.entries(kit67).map(([k,[name]])=>`<option value="${k}">${name}</option>`).join('');
+ q('tiles').innerHTML=Object.entries(kit67).filter(([k])=>ok71(2,k)).map(([k,[name,value]])=>`<button data-k="${k}"><svg viewBox="${k==='tr'?'-22 -35 108 70':'-36 -27 72 54'}" stroke="#153c35" stroke-width="2.4" color="#153c35" fill="none">${symbol67(k,value)}</svg>${name}</button>`).join('');
+ q('quick').innerHTML='<option disabled value="">Bauteil wählen</option>'+Object.entries(kit67).filter(([k])=>ok71(2,k)).map(([k,[name]])=>`<option value="${k}">${name}</option>`).join('');
  q('quick').onchange=e=>{tool=e.target.value;refreshTool();q('tiles').querySelector('[data-k="'+tool+'"]').scrollIntoView({block:'nearest',inline:'center'})};
  choice(id);title();mode(edit)
 }
 weg('stromkasten/:nr?',p=>{
  const id=Object.hasOwn(examples67,+p.nr)?+p.nr:0;
- return {titel:'Stromkasten',bereich:'se',zurueck:'#/raum',inhalt:html`<section class="board67"><a href="#/raum">‹ Physikraum</a><h1>Stromkasten</h1>
+ return {titel:'Stromkasten',bereich:'werk',klasse:'werk69 benchold',zurueck:'#/raum',inhalt:html`<section class="board67"><a href="#/raum">‹ Schülerlabor</a><h1>Stromkasten</h1><a class="knopf" href="#/kasten/strom">Material auswählen</a><a class="knopf zart" href="#/licht">Lampenprüfstand · Kurzschluss und Überlast</a>
  <div class="tools67"><select id="template67" aria-label="Versuchsaufbau"><option value="0">Leeres Steckbrett</option>${list67.map(n=>html`<option value="${n}">SE ${n>99?Math.floor(n/10):n} · ${examples67[n][0]}</option>`)}</select><button class="main67" id="load67">Aufbauen</button></div>
  <p id="topic67"></p><div class="tools67"><button id="edit67">Steckbrett</button><button id="clean67">Schaltplan</button><button id="plus67">Vergrößern</button></div>
  <div id="layout67" class="layout67"><div class="stage67">
  <div id="grid67" tabindex="0" aria-label="Steckbrett. Pfeiltasten wählen eine Strecke, Enter setzt das Bauteil ein."></div>
- <div id="supply67"></div><div id="edittools67" class="tools67"><button id="select67">Auswählen</button><button id="delete67">Radierer</button><button id="undo67">Zurück</button><button id="redo67">Wiederholen</button></div>
+ <div id="supply67"></div><div id="warning67" role="status"></div><button hidden id="fix67">Defekte Lampen ersetzen</button><div id="edittools67" class="tools67"><button id="select67">Auswählen</button><button id="delete67">Radierer</button><button id="undo67">Zurück</button><button id="redo67">Wiederholen</button></div>
  <div id="settings67"></div><div class="tools67"><button class="main67" id="go67">Schaltung prüfen</button><label><input type="checkbox" id="flow67"> Elektronen</label><label><input type="checkbox" id="labels67"> Werte</label></div>
  <div id="read67" class="read67" aria-live="polite"></div><details id="work67" hidden><summary>Modellwerte und Rechenwege</summary><small>Die Summe der elektrischen Teilspannungen entlang einer geschlossenen Masche ist mit Vorzeichen null. An Verzweigungen gilt ∑ I hinein = ∑ I heraus. Wir rechnen mit ungerundeten Werten. Die Anzeige ist gerundet. Bei Gleichstrom gilt die Bezugsrichtung des eingesetzten Bauteils. Bei Wechselstrom stehen hier Effektivwerte.</small><div id="math67"></div></details><p id="prompt67"  role="status"></p></div>
  <aside class="tray67" id="tray67"><label>Bauteile <select id="quick67" style="width:100%;margin-bottom:8px"></select></label><div id="tiles67"></div></aside></div>
  <details class="fold24"><summary>Aufbau speichern und teilen</summary>
  <div class="tools67"><button id="save67">Lokal speichern</button><button id="restore67">Lokal laden</button><button id="export67">Schaltplan als SVG</button><button id="json67">Bearbeitbare Datei</button><label>Datei öffnen <input type="file" id="open67" accept=".json"></label></div><p>Ein lokaler Speicherplatz pro Browser. Beim Speichern wird er ersetzt. Für weitere Aufbauten nutze die bearbeitbare Datei.</p></details>
+ <details class="fold24"><summary>Lampenschutz und Überlastmodell</summary><label><input id="fault67" type="checkbox" checked> Durchbrennen simulieren</label><p>Normale Lampen haben hier 6 V Nennspannung. Ab 7,2 V fällt eine Lampe nach kurzer ununterbrochener Überlast im Modell aus. Die Wartezeit dient nur der Veranschaulichung. Für SE 19 bleibt die Beispielkennlinie über den ganzen Messbereich verfügbar. Ausgefallene Lampen müssen ersetzt werden.</p></details>
  <details class="fold24"><summary>Schaltzeichen und Modellgrenzen</summary>
  <p>Schalte A in Reihe und V parallel. Das ideale Spannungsmessgerät nimmt keinen Strom auf. Ein Punkt verbindet drei oder vier Leiter. Alle Kreuzungen am Rasterpunkt sind verbunden. Leitungen ohne Kontakt führst du außen herum.</p>
  <p>Positive Zählrichtung der Messgeräte ist zunächst von links nach rechts oder oben nach unten. „Umdrehen“ vertauscht die Messrichtung. Mehrere Anzeigen sind in Einsetzreihenfolge nummeriert. Die blauen Zeichen zeigen die Elektronendrift in metallischen Leitungen, schematisch und nur bei Gleichstrom.</p>
@@ -10786,8 +10948,9 @@ const devices49=[
 [61,4,'Optische Bank','Verschiebe den beleuchteten Pfeil Q, die Sammellinse L und den Schirm S an ihren Griffen. Finde das scharfe Bild und bestimme die Bildweite.','Dünne Sammellinse, achsennahe Hauptstrahlen. Maßstab in Zentimetern, Gegenstandsweite g von Q bis L, Bildweite b bei scharfem Bild von L bis S. Eine Position gilt hier innerhalb von 0,25 cm als scharf.','Vergleiche bei 10 cm Brennweite die Gegenstandsweiten 15 cm, 20 cm und 30 cm.'],
 [94,29,'Pendel & Stoppuhr','Starte am linken Umkehrpunkt. Stoppe nach zehn ganzen Schwingungen und bestimme die Periodendauer.','Kleine Auslenkung von 7°, keine Reibung, punktförmige Masse. Die Länge reicht bis zum Schwerpunkt. g = 9,81 m/s². Die Uhr zählt nur aktive Simulationszeit.','Ändere zuerst nur die Masse und anschließend nur die Länge. Welche Größe beeinflusst die Periodendauer?']
 ];
-function station49(i){const j=[10,5,14,3,28].indexOf(i),u=[15,16,17].includes(i)?2:j;return u<0?'':html`<a class="knopf" href="#/raum/${u+1}">Gerät einstellen · ${devices49[u][2]}</a>`}
-function raumLink49(k){return devices49.map(([l,n,t],j)=>l===+k?html`<a href="#/raum/${j+1}">${t}</a>`:'')}
+function station49(i){if([5,6,7,21].includes(i))return html`<a href="#/kasten/dichte" class="knopf">Materialkasten · Dichte und Volumen</a>`;if(i===3)return html`<a class="knopf" href="#/optikbank">Schülerlabor · Optische Bank</a>`;if(i===10)return html`<a class="knopf" href="#/kraft">Schülerlabor · Gegenstände anhängen</a>`;const j=[10,5,14,3,28].indexOf(i),u=[15,16,17].includes(i)?2:j;return u<0?'':html`<a class="knopf" href="#/raum/${u+1}">Gerät einstellen · ${devices49[u][2]}</a>`}
+function raumLink49(k){return html`<a href="#/lb/${k}/versuche">SE · Modelle · Materialkästen</a>`}
+function oldLink71(k){return devices49.map(([l,n,t],j)=>l===+k?html`<a href="${j===3?'#/optikbank':'#/raum/'+(j+1)}">${t}</a>`:'')}
 const fmt49=(x,n=3)=>Number(x.toFixed(n)).toLocaleString('de-DE',{maximumFractionDigits:n,useGrouping:false});
 const initial49=()=>[{mass:150,range:2,zero:1,attached:0},{vol:40,sample:24,inside:0,depth:0},{source:3,what:0,range:1,on:0,wires:[],res:200,pick:null},{f:10,obj:0,g:30,b:50,step:2},{length:50,mass:100,seconds:0,run:0}];
 const opt49=w=>w.g-w.obj>w.f?(w.g-w.obj)*w.f/(w.g-w.obj-w.f):null;
@@ -10850,9 +11013,824 @@ function visual49(j,w){
  }
  return `<svg viewBox="0 0 400 ${j?230:350}" role="img" aria-label="${devices49[j][2]}">${box(0,0,400,j?230:350,'#eff6f2',14)}${h}</svg>`
 }
+
+const benches69=[
+['kraft','Federkraftmesser','Schätzen, Messbereich wählen und selbst anhängen.','Mechanik'],
+['licht','Lampenprüfstand','Verdrahte die Fassung. Wann glimmt der Draht, wann reißt er?','Elektrizität'],
+['stromkasten','Freies Steckbrett','Baue mit 23 Bauteilarten oder verändere eine Vorlage.','Schaltungen'],
+['raum/3','Digitalmultimeter','Stecke die Messleitungen und wähle den Messbereich.','Messtechnik'],
+['raum/2','Messzylinder','Tauche einen Körper ein und lies den Meniskus ab.','Volumen'],
+['optikbank','Optische Bank','Stecke Lichtquellen, Linsen, Blende und Schirm auf eine freie Schiene.','Optik'],
+['raum/5','Pendel & Stoppuhr','Bestimme die Zeit für zehn Schwingungen.','Bewegung'],
+['raum/1','Kalibrierplatz','Prüfe den Nullpunkt und miss mit bekannten Massestücken.','Kraftmessung']
+]
+const css69=`
+:host{display:block;color:#193e37;font:16px/1.42 system-ui,sans-serif;--red:#812044;--g:#114c41;--paper:#fffdf6}
+*{box-sizing:border-box}h1,h2,p{margin:0}h1{font-size:clamp(1.55rem,4vw,2.4rem);line-height:1.13;letter-spacing:-.04em}h2{font-size:1.13rem}a{color:inherit}button,input,select{font:inherit;color:inherit}button,select,input:not([type=range]){padding:9px 11px;background:white;border:1px solid #afc8bb;border-radius:11px;min-height:43px;max-width:100%}button{font-weight:650;font-size:.92rem;cursor:pointer}button.on,button[aria-pressed=true]{background:var(--g);color:white}button:disabled{opacity:.5;cursor:default}button:hover:enabled,.tile:hover{box-shadow:0 0 0 2px #c38947}button:focus-visible,a:focus-visible{outline:3px solid #de9662;outline-offset:2px}
+header{padding:18px 20px;border-radius:19px;background:linear-gradient(112deg,#123f38,#185647);color:#fffdf2;display:grid;gap:8px;margin-bottom:14px;border:1px solid #578678}header a,header small,.tag{font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#f8cf87}.tag{color:var(--red)}header p{font-size:.94rem;color:#deeee4}
+.tiles,.bench{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.tile,article{background:var(--paper);border:1px solid #ccdbcd;border-radius:18px;overflow:hidden}.tile{display:grid;grid-template-columns:32% 1fr;align-items:center;text-decoration:none;box-shadow:0 3px 6px #002b2420}.tile div{padding:15px 11px}.tile p,small,summary{font-size:.865rem}.tile h2{margin:4px 0}.tile svg{width:100%;height:100%;background:#e4ecdf}article{padding:15px;display:grid;gap:12px;align-content:start}article>svg{display:block;width:100%;max-height:430px}.line{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.line>*{flex:auto}input[type=range]{accent-color:var(--red);width:100%;margin:0;height:32px}.field{display:grid;gap:6px}label,b,summary{font-weight:700}summary{cursor:pointer}details p{font-size:.92rem;padding-top:8px}.info{background:#e1f1e7;border-radius:12px;padding:12px}.info.err{background:#ffe5d9;color:#752138}.info b{display:block}button.primary{color:white;background:var(--red);border-color:var(--red)}.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.pick button{font-size:.8rem;padding:5px 1px;line-height:1.1}.pick svg{width:100%;height:42px;display:block}.readout{font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:9px;justify-content:space-between;font-size:1.05rem;font-weight:700;background:#133e36;color:#ffe1a3;padding:11px;border-radius:10px}table{width:100%;text-align:left;font-size:.87rem;border-collapse:collapse}td,th{padding:5px 2px;border-bottom:1px solid #cddbd6}.socket{cursor:pointer}.socket:focus{outline:none}.socket:focus circle:first-child{stroke:#ea8c42;stroke-width:4}#log{margin-top:13px;overflow:auto}#log:empty{display:none}.stage{scroll-margin-top:70px;background:linear-gradient(#ecf2e9,#fffdf5)}
+@media(max-width:720px){.tiles,.bench{grid-template-columns:1fr;gap:10px}.tile{grid-template-columns:30% 1fr}.tile div{padding:11px}.tile h2{font-size:1.08rem}.tile p{font-size:.83rem}article{padding:11px;gap:9px}header{padding:13px}article>svg{max-height:315px}.bench .stage{order:0}.pick svg{height:34px}.force.loading #panel{order:-1}.force.loading #scene{margin-top:0}.force.loading #scene>svg{max-height:225px}}
+`;
+const sketch69=i=>`<svg viewBox="0 0 120 130" fill="none" stroke="#164638" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="65" r="48" stroke="none" fill="#faf8e9"/><g>${[
+'<path d="M22 114H92M32 113V15H72V24"/><rect x="57" y="24" width="30" height="55" rx="8" fill="#95cbbb"/><path d="M72 25l-8 6 16 6-16 6 16 6-8 6v32"/><path stroke="#94264a" d="M59 57H85"/><rect x="56" y="87" width="32" height="19" rx="5" fill="#e1ae5c"/>',
+'<circle cx="60" cy="56" r="36" fill="#ffda77" stroke="none"/><path d="M46 83C46 72 33 69 33 51a27 27 0 0 1 54 0C87 69 74 72 74 83Z" fill="#fff5c3"/><path d="M54 82L49 51l6 5 5-6 5 6 6-5-6 31" stroke="#b65527"/><path d="M45 85H75M46 92H74M51 99H69M57 105H63"/>',
+'<path d="M50 32H20V96H99V32H61M50 20V44M61 25V39"/><path d="M20 64H99"/><rect x="43" y="57" width="34" height="14" fill="#dfb362"/><circle cx="60" cy="96" r="14" fill="#fff"/><path stroke="#8b2741" d="M51 87l18 18M51 105l18-18"/><circle cx="20" cy="64" r="3" fill="#164638"/><circle cx="99" cy="64" r="3" fill="#164638"/>',
+'<rect x="28" y="17" width="64" height="91" rx="10" fill="#deae54"/><rect x="35" y="26" width="50" height="22" rx="3" fill="#def1dc"/><text x="60" y="42" text-anchor="middle" fill="#164638" font-size="15" stroke="none">3,00</text><circle cx="60" cy="71" r="15" fill="#fff"/><path d="M60 71l7-9M44 97Q9 127 17 61"/><path stroke="#a02343" d="M77 97Q109 127 104 61"/>',
+'<path d="M42 20V106H78V20" fill="#f3fdfa"/><path d="M44 58Q60 64 76 58V104H44Z" fill="#69b7ce" stroke="none"/><path d="M32 109H89M40 20H80M42 32H56M42 44H51M42 56H56M42 68H51M42 80H56M42 92H51"/>',
+'<path d="M13 100H108M22 99V34M89 99V34"/><path d="M56 19Q35 58 56 94Q77 58 56 19" fill="#afdfe8"/><path stroke="#a22545" d="M22 40H56L89 76M22 40L89 76"/>',
+'<path d="M24 24H95M60 24L28 85"/><path stroke-dasharray="4 5" d="M60 24V93M28 85Q60 103 92 85"/><circle cx="28" cy="85" r="11" fill="#902442"/><circle cx="85" cy="78" r="22" fill="#fff"/><path d="M85 62V78L96 83M80 50H90"/>',
+'<rect x="19" y="23" width="82" height="81" rx="15" fill="#a5cebf"/><circle cx="60" cy="64" r="32" fill="#fff"/><path d="M32 64h7M81 64h7M60 36v8M40 44l5 5M80 44l-5 5"/><path stroke="#94254a" d="M60 70l12-20"/>'
+][i]}</g></svg>`;
+function bench69(el,k){
+ const root=el.querySelector('ff-lab69').attachShadow({mode:'open'});
+ root.addEventListener('click',e=>{let a=e.target.closest('a[href^="#/"]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();e.stopPropagation();gehe(a.getAttribute('href'))}});
+ const start=`<style>${css69}</style>`;
+ if(k<0){root.innerHTML=start+`<header><small>Fun mit Funken　 /　 Freies Experimentieren</small><h1>Schülerlabor</h1><p>Was möchtest du herausfinden? Wähle eine Werkbank und verändere den Aufbau selbst.</p></header><div class="tiles">${benches69.map(([p,t,d,g],i)=>`<a class="tile" href="#/${p}">${sketch69(i)}<div><span class="tag">0${i+1}　${g}</span><h2>${t} ›</h2><p>${d}</p></div></a>`).join('')}</div>`;return}
+ root.innerHTML=start+`<header><a href="#/raum">‹ Schülerlabor　 /　 0${k+1}</a><h1>${benches69[k][1]}</h1></header><div class="bench"><article class="stage" id="scene"></article><article id="panel"></article></div><article id="log"></article>`;
+ const q=id=>root.getElementById(id), num=x=>Number(x.toFixed(3)).toLocaleString('de-DE'),log=[];
+ function save(headers,row){
+ log.push(row);q('log').innerHTML=`<div class="line"><b>Messreihe · Modellwerte</b><button id="csv">CSV speichern</button></div><table><thead><tr>${headers.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${log.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table><small>Speichere die Messreihe vor dem Stationswechsel.</small>`;
+ q('csv').onclick=()=>ladeHerunter('\uFEFF'+[headers,...log].map(r=>r.join(';')).join('\r\n'),k?'Lampenversuch.csv':'Kraftmessung.csv')
+ }
+ if(k===0)force69(q,num,save);else lamp69(q,num,save)
+}
+for(let k of [0,1])weg(benches69[k][0],()=>({titel:benches69[k][1],klasse:'werk69',bereich:'werk',zurueck:'#/raum',inhalt:html`<ff-lab69></ff-lab69>`,nach:el=>bench69(el,k)}))
+
+
+function force69(q,num,save){
+ const objects=[
+ ['Schlüssel',20,'<circle cx="23" cy="21" r="13" fill="#edc16a"/><circle cx="20" cy="18" r="4" fill="white"/><path d="M32 25L54 44L54 51H46V45L40 46L26 32" fill="#edc16a"/>'],
+ ['Radiergummi',35,'<g transform="rotate(-22 30 30)"><rect x="7" y="17" width="46" height="27" rx="6" fill="#e69f92"/><path d="M20 17H41V44H20Z" fill="#fffdf3"/></g>'],
+ ['Tennisball',58,'<circle cx="30" cy="30" r="23" fill="#cee66e"/><path d="M16 12Q37 30 16 48M44 12Q23 30 44 48" stroke="#fff" stroke-width="4"/>'],
+ ['Apfel',160,'<path d="M30 17Q30 9 23 5M31 14Q34 3 48 7Q41 17 31 14" fill="#58ad71"/><path d="M30 17C6 3 1 36 18 51Q24 56 30 52Q40 57 47 45C62 18 45 9 30 17" fill="#bb4146"/><path d="M15 30Q15 22 21 22" stroke="#ffcd9d"/>'],
+ ['Federmappe',240,'<rect x="5" y="12" width="50" height="36" rx="8" fill="#4a9e99"/><path d="M6 22H54M43 22V31" stroke="#fbd187"/><rect x="13" y="29" width="20" height="10" fill="#fff"/>'],
+ ['Trinkflasche',650,'<path d="M23 10V16L16 22V51Q16 56 21 56H39Q44 56 44 51V22L37 16V10Z" fill="#aedcde"/><rect x="21" y="4" width="18" height="8" fill="#9e2747"/><path d="M16 29H44V47H16Z" fill="#fff6d8"/>']
+ ];
+ const pic=i=>`<g stroke="#174039" stroke-width="2.3" stroke-linejoin="round" fill="none">${objects[i][2]}</g>`;
+ let zero71=false,id=ok71(1,'obj3')?3:Math.max(0,objects.findIndex((a,i)=>ok71(1,'obj'+i))),cap=0,hung=false,done=false,guess=0;
+ q("scene").parentElement.classList.add("force");q('panel').innerHTML=`<h2>1 · Was wiegt das ungefähr?</h2><div class="pick">${objects.map(([name],i)=>free71[1]&&chosen71[1].includes('kraft')&&!ok71(1,'obj'+i)?'':`<button data-obj="${i}"><svg viewBox="0 0 60 60">${pic(i)}</svg>${name}</button>`).join('')}</div>
+ <label class="field">Geschätzte Masse in g<input id="guess" type="number" min="1" max="10000" inputmode="numeric" placeholder="Deine Schätzung"></label>
+ <div id="predict"></div><h2>2 · Messgerät auswählen</h2><div class="line">${[.5,1,2,5,10].map(v=>`<button data-cap="${v}">${num(v)} N</button>`).join('')}</div>
+ <small>Wähle den kleinsten sicher ausreichenden Messbereich. Wenn du unsicher bist, beginne mit dem größten.</small>
+ <button id="null71">Nullpunkt einstellen</button><button class="primary" id="attach"></button>
+ <details><summary>Warum gibt es mehrere Messbereiche?</summary><p>Jeder Kraftmesser hat 20 gleich große Abschnitte. Beim 1-N-Gerät entspricht ein Abschnitt 0,05 N, bei 10 N schon 0,5 N. Ein kleinerer Messbereich erlaubt eine feinere Ablesung.</p>
+ <p>Wir rechnen im Erdmodell mit etwa 1 N je 100 g. Die Gegenstände haben Beispielmassen. Die Last hängt ruhig. Vor dem Nullen liegt der unbelastete Zeiger einen Teilstrich über dem Wert 0 N. Ein virtueller Anschlag schützt die Feder vor Überdehnung.</p></details>`;
+ const btns=sel=>q('panel').querySelectorAll(sel);
+ function estimate(){guess=Number(q('guess').value);q('predict').textContent=guess>0&&guess<=10000?'Erwartete Gewichtskraft ≈ '+num(guess/100)+' N':'Erdmodell · 100 g entsprechen etwa 1 N.'}
+ q('guess').oninput=estimate;
+ for(let b of btns('[data-obj]'))b.onclick=()=>{id=+b.dataset.obj;cap=0;q('guess').value='';done=false;draw()};
+ for(let b of btns('[data-cap]'))b.onclick=()=>{cap=+b.dataset.cap;zero71=false;draw()};
+ q('null71').onclick=()=>{if(cap&&!hung){zero71=true;draw()}};
+ q('attach').onclick=()=>{
+ if(!hung&&(!(guess>0&&guess<=10000)||!cap)){q('predict').textContent=q('msg').textContent='Gib eine Schätzung von 1 bis 10 000 g ein und wähle den Messbereich.';return}
+ hung=!hung;done=false;draw();(hung?q('scene'):q('panel')).scrollIntoView({block:'start'})
+ };
+ function draw(){
+ q('scene').parentElement.classList.toggle('loading',!hung);
+ estimate();let [name,m]=objects[id],f=m/100,over=hung&&f>cap,active=cap||10,y=81+Math.min(1,(hung?f/active:0)+(zero71?0:.05))*160;over=over||(hung&&!zero71&&f>active*.95);q("null71").disabled=hung||!cap||zero71;
+ q('guess').disabled=hung;q('attach').textContent=hung?'Gegenstand abhängen':'Gegenstand anhängen';
+ for(let b of btns('button[data-obj],button[data-cap]')){b.disabled=hung;b.setAttribute('aria-pressed',String('obj'in b.dataset?+b.dataset.obj===id:+b.dataset.cap===cap))}
+ let spring=Array.from({length:24},(_,j)=>`L${j%2?109:131} ${48+(y-51)*(j+1)/24}`).join(' ');
+ q('scene').innerHTML=`<div class="line"><strong>${name}</strong><small>${cap?num(cap)+' N · 20 Abschnitte':'Noch kein Messgerät gewählt'}</small></div>
+ <svg viewBox="0 0 405 554" aria-label="Federkraftmesser mit Skala und rotem Zeiger" role="img">
+ <defs><linearGradient id="steel"><stop stop-color="#64877c"/><stop offset=".44" stop-color="#f9faf1"/><stop offset="1" stop-color="#54796d"/></linearGradient></defs>
+ <rect x="16" y="533" width="368" height="12" rx="6" fill="#284d45"/><path d="M45 534V20H121" stroke="#496a60" fill="none" stroke-width="11"/><path d="M43 531V18H120" stroke="#a9c2b9" stroke-width="3" fill="none"/>
+ ${cap?`<path d="M120 18V46" stroke="#174039" stroke-width="5"/><rect x="87" y="36" width="148" height="225" rx="14" fill="#c7ded6" stroke="#46675d" stroke-width="2"/><rect x="147" y="45" width="80" height="208" rx="8" fill="#fffef6"/><text x="185" y="65" text-anchor="middle" fill="#174039" font-weight="700">N</text>
+ <path d="M120 47${spring}L120 ${y}" fill="none" stroke="#31594e" stroke-width="2.4" stroke-linejoin="round"/>
+ <rect x="115" y="${y}" width="10" height="184" fill="url(#steel)"/>
+ <path d="M120 ${y}V${y+182}c-14 3-10 19 0 19q10 0 10-10" stroke="#304d46" stroke-width="3" fill="none"/>
+ ${Array.from({length:21},(_,j)=>`<path d="M148 ${81+j*8}h${j%4?10:21}" stroke="#193e37" stroke-width="${j%4?1:2}"/>${j%4?'':`<text x="176" y="${86+j*8}" font-size="18" font-weight="600" fill="#193e37">${num(cap*j/20)}</text>`}`).join('')}
+ <path d="M98 ${y-4}H134L148 ${y}L134 ${y+4}H98Z" fill="${over?'#d64511':'#9a1641'}"/>
+ <path d="M233 ${y}L266 156" stroke="#3b7c69" stroke-dasharray="4 5" fill="none" stroke-width="2"/>
+ <rect x="260" y="49" width="136" height="219" rx="14" fill="#fffffa" stroke="#54796d" stroke-width="3"/><text x="328" y="77" text-anchor="middle" fill="#153f37" font-size="21">Lupe · N</text>
+ ${Array.from({length:21},(_,j)=>{let dy=166+(81+j*8-y)*3.2;return dy<96||dy>251?'':`<path d="M290 ${dy}h${j%4?18:32}" stroke="#193e37" stroke-width="2"/>${j%4?'':`<text x="327" y="${dy+7}" font-size="21" fill="#193e37">${num(cap*j/20)}</text>`}`}).join('')}
+ <path d="M264 160L290 166L264 172Z" fill="#a02140"/>
+ <text x="309" y="320" font-size="21" font-weight="700" fill="#19403a" text-anchor="middle">1 Abschnitt</text>
+ <text x="309" y="349" font-size="24" fill="#19403a" text-anchor="middle">${num(cap/20)} N</text>
+ ${hung?`<path d="M120 ${y+201}l-24 19h48z" fill="none" stroke="#364f48" stroke-width="2"/><g transform="translate(90 ${y+215})">${pic(id)}</g>`:''}`:''}
+ ${hung?'':`<g transform="translate(173 430) scale(1.65)">${pic(id)}</g>`}
+ </svg><div id="msg" class="info ${over?'err':''}" role="status">${over?'<b>Messbereich überschritten</b>Der Zeiger liegt am Anschlag. Das ist kein gültiger Messwert. Hänge ab und wähle einen größeren Bereich.':!hung?(cap?(zero71?'Nullpunkt geprüft. Der Zeiger steht bei 0 N.':'Prüfe die Anzeige ohne Last. Der Zeiger steht einen Teilstrich neben der Null.'):'Schätze zuerst die Masse. Wähle anschließend den passenden Federkraftmesser.'):'<b>3 · Lies die Gewichtskraft ab.</b>Ein Teilstrich entspricht '+num(cap/20)+' N. Schätze zwischen zwei Strichen.'}</div>
+ ${hung&&!over?'<div class="line"><input id="answer" style="width:90px" aria-label="Ablesung in Newton" inputmode="decimal" placeholder="Wert in N"><button class="on" id="check">Prüfen</button></div><button id="solution">Auflösen</button>':''}`;
+ if(hung&&!zero71){q('msg').className='info err';q('msg').textContent='Nullpunktfehler · Die Anzeige ist um '+num(cap/20)+' N zu groß oder am Anschlag. Hänge die Probe ab und stelle das leere Gerät auf null.';if(q('check'))q('check').disabled=q('solution').disabled=true;return}
+ if(hung&&!over){
+ function reveal(skip){
+ let raw=q('answer').value.trim().replace(',','.'),v=Number(raw),right=raw!==''&&Number.isFinite(v)&&v>=0&&v<=cap&&Math.abs(v-f)<=cap/40+1e-8;
+ if(!skip&&!right){q('msg').textContent=raw===''||!Number.isFinite(v)?'Gib einen Zahlenwert in N ein.':`Dein Wert liegt zu ${v>f?'hoch':'niedrig'}. Zähle vom Nullpunkt nach unten. Ein Skalenabstand entspricht ${num(cap/20)} N.`;return}
+ let best=[.5,1,2,5,10].find(c=>c>=f);
+ q('msg').innerHTML=`<b>${right?'Richtig abgelesen':'Modellauflösung'}</b>${m} g entsprechen hier etwa ${num(f)} N. Deine Schätzung war ${num(guess)} g. ${best<cap?'Mit dem '+num(best)+'-N-Gerät könntest du feiner ablesen.':'Du hast den feinsten passenden Bereich gewählt.'}`;
+ if(!done){done=true;save(['Objekt','Tipp / g','Bereich / N','Gelesen / N','Modell / N'],[name,num(guess),num(cap),right?num(v):'–',num(f)])}
+ q('check').disabled=q('solution').disabled=true
+ }
+ q('check').onclick=()=>reveal(false);q('solution').onclick=()=>reveal(true)
+ }
+ }
+ draw()
+}
+
+
+function lamp69(q,num,save){
+ let u=3,rating=6,wires=[],sel=-1,on=false,trip=false,broken=false,installed=true,plan=false,timer,damage=0,start=0;
+ const pts=[[57,93],[343,93],[99,270],[301,270]], names=['Pluspol','Minuspol','linker Kontakt','rechter Kontakt'];
+ q('panel').innerHTML=`<h2>Versuchsaufbau</h2><p>Tippe im Aufbau nacheinander zwei Buchsen an. Tippe dieselben beiden Buchsen erneut an, um ihr Kabel zu entfernen.</p>
+ <div class="line"><button id="clear">Kabel lösen</button><button id="normal">Lampe verbinden</button><button id="bypass">Überbrücken</button></div>
+ <label class="field">Glühlampe · Nennspannung<select id="rating"><option value="3">3 V · 0,1 A</option><option value="6" selected>6 V · 0,1 A</option><option value="12">12 V · 0,1 A</option></select></label>
+ <div class="line"><button id="remove">Lampe herausnehmen</button><button id="new">Neue Lampe</button></div>
+ <button id="reset">Schutz zurücksetzen</button>
+ <details><summary>Drei Forscheraufträge</summary><p>1. Verbinde die Lampe. Nimm sie bei ausgeschalteter Spannungsquelle heraus. Was zeigt das Strommessgerät nach dem Einschalten?</p><p>2. Setze sie wieder ein. Vergleiche bei der 6-V-Lampe die elektrische Leistung bei 3 V und 6 V.</p><p>3. Untersuche nur im Modell, was beim Überbrücken und bei zu hoher elektrischer Spannung passiert. Woran erkennst du den Unterschied?</p></details>
+ <details><summary>Rechenmodell und Grenzen</summary><p>Jede Modelllampe hat bei ihrer Nennspannung eine elektrische Stromstärke von 0,1 A. Wir setzen den Betriebswiderstand R = Uₙ / 0,1 A konstant. Im geschlossenen Stromkreis gilt I = U / R und P = U · I. Bei halber elektrischer Spannung beträgt die elektrische Leistung hier ein Viertel.</p><p>Eine echte Glühwendel hat kalt einen kleineren Widerstand. Das Leuchten und die Zeit bis zum Ausfall sind Anschauungshilfen. Ab 120 % der Nennspannung steigt der simulierte Schaden. Unterhalb stoppt er. Nur eine neue Lampe setzt ihn auf null.</p><p>Ideale Leitungen, ideale Gleichspannungsquelle mit sofortiger Schutzabschaltung bei Kurzschluss. Die Anzeige zeigt den Zustand nach dem Abschalten. Keine Vorhersage des realen Kurzschlussstroms.</p></details>`;
+ q('scene').innerHTML=`<div class="line"><button id="real">Aufbau</button><button id="plan">Schaltplan</button></div><div id="view"></div>
+ <div class="readout"><span id="volts"></span><span id="amps"></span><span id="watt"></span></div>
+ <label for="voltage">Elektrische Spannung · <output id="set"></output></label><div class="line"><button id="less">−</button><input id="voltage" type="range" min="0" max="12" value="3" step=".5" style="width:56%"><button id="more">+</button></div>
+ <div class="line"><button id="switch" class="primary"></button><button id="measure">Festhalten</button></div>
+ <div class="info" id="status" role="status"></div><small>Die Ausfallzeit ist modellhaft. Kurzschluss und Überlast nur virtuell untersuchen.</small>`;
+ let current=0,power=0,mode='';
+ function charge(){
+ if(timer){clearTimeout(timer);timer=null;damage+=Math.max(0,performance.now()-start)/1000*charge.rate;if(damage>=.99999){broken=true;damage=1}}
+ }
+ aufraeumen.push(()=>clearTimeout(timer));
+ function draw(){
+ charge();
+ let groups=[0,1,2,3];for(let [x,y] of wires){let a=groups[x],b=groups[y];groups=groups.map(v=>v===a?b:v)}
+ let short=groups[0]===groups[1],path=!short&&groups[2]!==groups[3]&&[groups[2],groups[3]].every(v=>v===groups[0]||v===groups[1]);
+ if(on&&u>0&&short){trip=true;on=false;sel=-1}
+ let active=on&&installed&&!broken&&path&&u>0;
+ current=active?u/(10*rating):0;power=current*u;
+ let ratio=active?u/rating:0,bright=Math.min(1,ratio**2.5),over=ratio>=1.2;
+ if(over){start=performance.now();charge.rate=Math.min(2,(ratio-1)*1.6);timer=setTimeout(()=>{damage=1;broken=true;draw()},1000*(1-damage)/charge.rate+5)}
+ let info='';
+ if(trip){mode='Kurzschluss · Schutz ausgelöst';info='Die Pole waren über Leitungen fast ohne Widerstand verbunden. Der Schutz hat abgeschaltet. Entferne die Überbrückung und setze den Schutz zurück.'}
+ else if(!on){mode=short?'Kurzschlussweg vorhanden':'Ausgeschaltet';info=short?'Ein Draht verbindet die Pole ohne Last. Beim Einschalten über 0 V löst der Schutz aus.':sel<0?'Wähle die Buchsen für deine Leitungen. Schalte dann die Spannungsquelle ein.':names[sel]+' gewählt. Tippe die zweite Buchse an.'}
+ else if(!u){mode='0 V eingestellt';info='Ohne elektrische Spannung fließt hier kein Strom.'}
+ else if(broken){mode='Glühwendel durchgebrannt';info='Der Draht ist gerissen. Der Stromkreis bleibt offen, auch wenn du die elektrische Spannung verringerst. Schalte aus und ersetze die Lampe.'}
+ else if(!installed||!path){mode='Offener Stromkreis';info='Durch die Lampe gibt es keinen durchgehenden Weg zwischen den Polen. Es fließt kein Strom.'}
+ else if(over){mode='Überlastung';info='Zu hohe elektrische Leistung. Die Glühwendel überhitzt. Senke die elektrische Spannung!'}
+ else {mode=ratio<.35?'Kaum sichtbares Glimmen':ratio<1?'Schwaches Leuchten':ratio===1?'Nennbetrieb':'Oberhalb der Nennspannung';info=`R = ${rating*10} Ω. I = ${num(u)} V / ${rating*10} Ω = ${num(current*1000)} mA. P ≈ ${num(power*1000)} mW.`}
+ const color=trip?'#bd331f':'#185444', stroke='#153f37';
+ q('view').innerHTML=`<svg viewBox="0 0 400 320" style="width:100%;display:block" role="group" aria-label="Anschlüsse des Lampenversuchs">
+ <defs><radialGradient id="glow"><stop stop-color="#fff7a4"/><stop offset="1" stop-color="#ffbb34" stop-opacity="0"/></radialGradient><linearGradient id="metal"><stop stop-color="#56706c"/><stop offset=".45" stop-color="#ecefe7"/><stop offset="1" stop-color="#637470"/></linearGradient></defs>
+ <rect width="400" height="320" rx="18" fill="${plan?'#fffef7':'#193d3b'}"/>
+ ${plan?`<g fill="none" stroke="${stroke}" stroke-width="3"><path d="M57 93V46H113M137 46H192M192 23V69M205 34V58M205 46H343V93"/><circle cx="113" cy="46" r="3"/><circle cx="137" cy="46" r="3"/><path d="M113 46L137 ${on?46:32}M99 270H${broken&&installed?150:171}M229 270H301"/>
+ ${installed?`${broken?' <circle cx="150" cy="270" r="3"/><circle cx="171" cy="270" r="3"/>':''}<circle cx="200" cy="270" r="29" fill="white"/><path d="M180 250L220 290M220 250L180 290"/>`:'<circle cx="171" cy="270" r="3"/><circle cx="229" cy="270" r="3"/>'}</g><g fill="${stroke}" font-size="18"><text x="167" y="34">+</text><text x="215" y="34">−</text><text x="200" y="102" text-anchor="middle">${num(u)} V</text></g>`:
+ `<rect x="22" y="14" width="356" height="104" fill="#0c2829" rx="16"/><rect x="23" y="9" width="354" height="100" fill="#eee9db" rx="15"/>
+ <text x="200" y="31" font-size="14" font-weight="bold" text-anchor="middle" fill="#19403a">GLEICHSPANNUNG</text>
+ <rect x="119" y="40" width="162" height="53" rx="7" fill="#102d2c"/><text x="200" y="76" font-size="31" text-anchor="middle" font-family="monospace" fill="${trip?'#ff8b67':'#a0f2c9'}">${trip?'STOP':num(u)+' V'}</text>
+ <circle cx="90" cy="38" r="7" fill="${on||trip?trip?'#ca3726':'#21aa70':'#999'}"/><g font-size="22" font-weight="700" text-anchor="middle"><text x="57" y="66" fill="#912142">+</text><text x="343" y="66" fill="#173f39">−</text></g>
+ <rect x="68" y="247" width="264" height="55" rx="13" fill="#e1decf"/><ellipse cx="200" cy="253" rx="47" ry="14" fill="#0c2222"/>
+ ${installed?`<circle cx="200" cy="184" r="92" fill="url(#glow)" opacity="${bright}"/>
+ <path d="M177 232C177 212 151 211 151 174a49 49 0 0 1 98 0C249 211 223 212 223 232Z" fill="${broken?'#21282a':'#ffe49c'}" fill-opacity="${broken?.7:.06+bright*.78}" stroke="#dbefdf" stroke-width="2.5"/>
+ <path d="M164 166Q167 146 188 139" fill="none" stroke="#fff" stroke-width="6" opacity=".6" stroke-linecap="round"/>
+ <path d="M190 232L178 177M210 232L222 177" stroke="#93a49c" fill="none" stroke-width="3"/>
+ <path d="${broken?'M178 177l9 8 7 11M222 177l-8 9 -3 8':'M178 177l5-6 6 12 6-12 6 12 6-12 6 12 9-6'}" stroke="${active?ratio<.5?'#db6033':ratio<.85?'#ffbc42':'#ffffda':'#94a9a4'}" stroke-width="${2+bright*3}" fill="none"/>
+ <rect x="175" y="229" width="50" height="26" rx="6" fill="url(#metal)"/><path d="M175 236H225M175 244H225" stroke="#465b55" stroke-width="3"/>`:''}
+ <text x="200" y="288" text-anchor="middle" fill="#183b32" font-weight="700">${installed?rating+' V · 0,1 A':'Fassung leer'}</text>`}
+ ${wires.map(([a,b])=>{let [x,y]=pts[a],[e,f]=pts[b],d=plan?(y===f?`M${x} ${y}V${y===93?117:308}H${e}V${f}`:`M${x} ${y}V${a===0?137:156}H${e}V${f}`):`M${x} ${y}Q${y===f?200:x<200?-4:404} ${y===f?(y>200?y+88:y+38):213} ${e} ${f}`;return `<path d="${d}" fill="none" stroke="${plan?stroke:a===0?'#e45353':a===1?'#91bfe6':'#eec45d'}" stroke-width="${plan?3:7}" stroke-linejoin="round"/>`}).join('')}
+ ${pts.map(([x,y],j)=>plan?(wires.filter(w=>w.includes(j)).length===1?'':`<circle cx="${x}" cy="${y}" r="5" stroke="#153f37" stroke-width="2" fill="${wires.some(w=>w.includes(j))?'#153f37':'#fffdf7'}"/>`):`<g class="socket" role="button" aria-label="${names[j]}" tabindex="0" data-port="${j}" transform="translate(${x} ${y})"><circle r="20" fill="transparent" stroke="${sel===j?'#e69329':'none'}" stroke-width="4"/><circle r="${plan?6:14}" fill="${plan?'#fcfcf6':j===0?'#ac2641':'#213f3c'}" stroke="${stroke}" stroke-width="2"/><circle r="${plan?3:7}" fill="${wires.some(w=>w.includes(j))?plan?stroke:'#edc16e':plan?'white':'#0a1f20'}"/></g>`).join('')}</svg>`;
+ q('status').className='info'+(trip||broken||over||short?' err':'');q('status').innerHTML=`<b>${mode}</b>${info}`;
+ q('volts').textContent=num(on?u:0)+' V';q('amps').textContent=num(current*1000)+' mA';q('watt').textContent=num(power*1000)+' mW';q('set').textContent=num(u)+' V';
+ q('switch').textContent=on?'Ausschalten':'Einschalten';q('switch').disabled=trip;
+ q('reset').disabled=!trip||short;q('measure').disabled=!on;q('new').disabled=on;
+ q('remove').textContent=installed?'Lampe herausnehmen':'Lampe einsetzen';
+ for(let id of ['clear','normal','bypass','remove','rating'])q(id).disabled=on;
+ q('plan').setAttribute('aria-pressed',String(plan));q('real').setAttribute('aria-pressed',String(!plan))
+ }
+ function toggle(a,b){if(a===b)return;let pair=[a,b].sort(),i=wires.findIndex(w=>w.join()==pair.join());if(i<0)wires.push(pair);else wires.splice(i,1)}
+ function connect(e){
+ let g=e.target.closest('[data-port]');if(!g)return;
+ if(on){q('status').textContent='Schalte vor dem Umstecken aus.';return}
+ let i=+g.dataset.port;if(sel<0)sel=i;else{toggle(sel,i);sel=-1}draw();if(e.type==='keydown')q('view').querySelector('[data-port="'+i+'"]').focus()
+ }
+ q('view').onclick=connect;q('view').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();connect(e)}};
+ q('switch').onclick=()=>{sel=-1;on=!on;draw()};
+ q('reset').onclick=()=>{trip=false;draw()};
+ q('clear').onclick=()=>{sel=-1;wires=[];draw()};
+ q('normal').onclick=()=>{sel=-1;wires=[[0,2],[1,3]];draw()};
+ q('bypass').onclick=()=>{sel=-1;toggle(2,3);draw()};
+ q('new').onclick=()=>{installed=true;broken=false;damage=0;draw()};
+ q('remove').onclick=()=>{installed=!installed;draw()};
+ q('rating').onchange=e=>{rating=+e.target.value;installed=true;broken=false;damage=0;draw()};
+ q('plan').onclick=()=>{sel=-1;plan=true;draw()};q('real').onclick=()=>{plan=false;draw()};
+ q('voltage').oninput=e=>{u=+e.target.value;draw()};
+ for(let [key,d] of [['less',-.5],['more',.5]])q(key).onclick=()=>{u=Math.min(12,Math.max(0,u+d));q('voltage').value=u;draw()};
+ q('measure').onclick=()=>save(['Uₙ / V','U / V','I / mA','P / mW','Zustand'],[installed?rating:'–',num(u),num(current*1000),num(power*1000),mode])
+ draw()
+}
+
+
+
+const lens70={conv:['Bikonvex',1],flat:['Plankonvex',1],pos:['Positiver Meniskus',1],conc:['Bikonkav',-1],hollow:['Plankonkav',-1],neg:['Negativer Meniskus',-1]};
+const light70={arrow:'Leuchtpfeil',bulb:'Glühlampe',point:'Punktlicht',laser:'Laser',sun:'Sonnenlicht',box:'Strahlenbox'};
+const label70=k=>light70[k]||lens70[k]?.[0]||(k==='iris'?'Blende':'Schirm');
+const num70=x=>Math.abs(x)<.00001?'0':x.toLocaleString('de-DE',{maximumFractionDigits:2});
+const labs70=[
+ ['Pfeil abbilden',[['arrow',10],['conv',50,20],['screen',90]]],
+ ['Glühwendel scharf stellen',[['bulb',10],['flat',40,20],['screen',84]]],
+ ['Sonnenlicht bündeln',[['sun',8],['conv',52,30],['screen',82]]],
+ ['Laser ablenken',[['laser',8,3],['conc',45,-30],['screen',88]]],
+ ['Virtuelles Bild',[['arrow',40],['conv',52,30],['screen',95]]],
+ ['Punktlicht und Blende',[['point',10],['iris',26,2],['conv',50,20],['screen',100]]],
+ ['Zwei Linsen',[['box',10],['conc',36,-15],['conv',51,30],['screen',95]]],
+ ['Leere Schiene',[]]
+];
+function optics70(parts){
+ const sorted=parts.slice().sort((a,b)=>a.x-b.x),src=sorted.find(b=>light70[b.k]),screen=sorted.find(b=>b.k==='screen');
+ const chain=src?sorted.filter(b=>b.x>src.x&&(!screen||screen.x<src.x||b.x<screen.x)&&b.k!=='screen'):[];
+ const ls=chain.filter(b=>lens70[b.k]),parallel=src&&['laser','sun','box'].includes(src.k),point=src?.k==='point';
+ let A=1,B=0,C=0,D=1,x=src?.x||0;
+ for(let b of ls){let s=b.x-x;A+=s*C;B+=s*D;C-=A/b.v;D-=B/b.v;x=b.x}
+ let a=parallel?A:B,c=parallel?C:D,inf=Math.abs(c)<1e-9,dist=inf?null:-a/c,target=dist===null?null:x+dist;
+ const real=dist>1e-7,m=parallel||inf?null:A+dist*C,valid=src&&screen&&screen.x>src.x;
+ function trace(y,t,z=0,w=0){
+  let x=src.x,pts=[[x,y]],blocked=false;
+  for(let b of chain){
+   let dx=b.x-x;x=b.x;y+=dx*t;z+=dx*w;pts.push([x,y]);
+   let rad=b.k==='iris'?b.v:6;
+   if(y*y+z*z>rad*rad+1e-7){blocked=true;break}
+   if(b.k!=='iris'){t-=y/b.v;w-=z/b.v}
+  }
+  if(!blocked){let end=valid?screen.x:122;y+=(end-x)*t;z+=(end-x)*w;pts.push([end,y])}
+  return {pts,y,z,t,blocked}
+ }
+ return {src,screen,valid,chain,ls,parallel,point,x,target,dist,m,real,inf,trace}
+}
+function glass70(k){
+ return ({conv:'M0 -42Q-22 0 0 42Q22 0 0 -42Z',flat:'M-5 -42V42Q19 0 -5 -42Z',pos:'M-7 -42Q5 0 -7 42Q25 0 -7 -42Z',conc:'M-13 -42Q6 0 -13 42H13Q-6 0 13 -42Z',hollow:'M-7 -42V42H10Q-12 0 10 -42Z',neg:'M-16 -42Q11 0 -16 42H-5Q19 0 -5 -42Z'})[k]
+}
+function object70(k,y=0){
+ if(lens70[k])return `<path d="M0 -70V-42M0 42V70" stroke="#8ca7a4" stroke-width="4"/><path d="${glass70(k)}" stroke="#adf3ef" stroke-width="2" fill="#61dbe5" fill-opacity=".54"/>`
+ if(k==='screen')return '<rect x="-4" y="-62" width="8" height="124" rx="2" fill="#fff6d8" stroke="#cbbea2"/>';
+ if(k==='iris')return `<path d="M0 -64V${-7*y}M0 ${7*y}V64" stroke="#ccdbc9" stroke-width="8"/>`;
+ if(k==='bulb')return '<path d="M-9 22V12Q-28 -19 0 -23Q28 -19 9 12V22Z" fill="#ffcc6944" stroke="#fff1ce" stroke-width="2"/><path d="M-10 23H10M-9 27H9M-7 31H7" stroke="#cabb97" stroke-width="3"/><path d="M-7 20V10L-5 -10L-3 10L-1 -10L1 10L3 -10L5 10L7 -10V20" fill="none" stroke="#ffdf72" stroke-width="2"/>';
+ if(k==='arrow')return '<path d="M0 0V-21M-6 -14L0 -21L6 -14" stroke="#ffdc7f" stroke-width="4" fill="none"/>';
+ if(k==='point')return '<circle r="8" fill="#ffdf6644"/><circle r="3" fill="#fff6bd"/>';
+ if(k==='sun')return '<circle r="17" fill="#ffc85c"/><path d="M0 -23V-32M0 23V32M-23 0H-32M23 0H32M17 -17L24 -24M17 17L24 24M-17 17L-24 24M-17 -17L-24 -24" stroke="#ffd679" stroke-width="3"/>';
+ if(k==='laser')return `<g transform="translate(0 ${-7*y})"><rect x="-30" y="-9" width="30" height="18" rx="4" fill="#96a9a7"/><path d="M-19 -8V8M-5 -8V8" stroke="#314948" stroke-width="5"/><circle r="4" fill="#ff6254"/></g>`;
+ return '<rect x="-24" y="-35" width="24" height="70" rx="3" fill="#678581"/><path d="M-8 -17.5H4M-8 0H4M-8 17.5H4" stroke="#ffe494" stroke-width="4"/>';
+}
+function seeds70(k){
+ let a=[];
+ for(let i=0;i<64;i++){
+ let t=i/64;
+ if(k==='arrow')a.push([3*t,0],[3-.95*t,-.8*t],[3-.95*t,.8*t],[3*t,0]);
+ else if(k==='bulb')a.push([1.5*Math.cos(t*10*Math.PI),2*t-1]);
+ else a.push([0,0])
+ }
+ return a
+}
+function spot70(ctx,o){
+ const N=220,h=N/2,sz=N/16,pix=new Float32Array(N*N);
+ ctx.fillStyle='#102829';ctx.fillRect(0,0,N,N);
+ ctx.strokeStyle='#294443';ctx.beginPath();ctx.moveTo(h,0);ctx.lineTo(h,N);ctx.moveTo(0,h);ctx.lineTo(N,h);ctx.stroke();
+ if(!o.valid)return 0;
+ let count=0,max=0,k=o.src.k;
+ function add(r){
+ if(r.blocked||Math.abs(r.z)>=8||Math.abs(r.y)>=8)return;
+ count++;
+ let x=Math.floor(h+r.z*sz),y=Math.floor(h-r.y*sz);
+ for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(x+i>=0&&x+i<N&&y+j>=0&&y+j<N){
+ let ix=(y+j)*N+x+i;max=Math.max(max,pix[ix]+=1/(1+i*i+j*j))
+ }}
+ if(o.parallel){
+ let offsets=k==='box'?[-2.5,0,2.5]:[k==='laser'?o.src.v:0],rad=k==='sun'?5:.16;
+ for(let v of offsets)for(let i=0;i<3000;i++){let r=rad*Math.sqrt(i/3000),t=i*2.399963;add(o.trace(v+r*Math.cos(t),0,r*Math.sin(t),0))}
+ }else{
+ let pts=seeds70(k),d=o.chain[0]||o.screen,L=d.x-o.src.x,r=d.k==='screen'?8:d.k==='iris'?d.v:6;
+ let seed=12173;
+ function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ for(let i=0;i<17500;i++){
+ let [y,z]=pts[i%pts.length],u=r*Math.sqrt(rand()),t=rand()*Math.PI*2;
+ add(o.trace(y,(u*Math.cos(t)-y)/L,z,(u*Math.sin(t)-z)/L))
+ }}
+ if(count&&!(o.real&&Math.abs(o.target-o.screen.x)<.051)){
+ let r=o.parallel?(k==='sun'?4:1):Math.max(1,Math.min(7,Math.round(13/Math.sqrt(max))));
+ let temp=new Float32Array(N*N);
+ for(let pass=0;pass<3;pass++){
+ for(let j=0;j<N;j++){
+ let sum=0;
+ for(let i=-r;i<N;i++){if(i+r<N)sum+=pix[j*N+i+r];if(i>r)sum-=pix[j*N+i-r-1];if(i>=0)temp[j*N+i]=sum/(2*r+1)}
+ }
+ max=0;
+ for(let i=0;i<N;i++){
+ let sum=0;
+ for(let j=-r;j<N;j++){if(j+r<N)sum+=temp[(j+r)*N+i];if(j>r)sum-=temp[(j-r-1)*N+i];if(j>=0)max=Math.max(max,pix[j*N+i]=Math.max(0,sum/(2*r+1)))}
+ }
+ }
+ }
+ let im=ctx.getImageData(0,0,N,N);
+ for(let j=0;j<N*N;j++)if(pix[j]){let w=Math.min(1,Math.sqrt(pix[j]/max)*(max>20?1.5:.94));for(let c=0;c<3;c++)im.data[j*4+c]+=[240,k==='laser'?50:183,k==='laser'?32:83][c]*w}
+ ctx.putImageData(im,0,0);
+ if(count&&(o.point||o.parallel)&&o.real&&Math.abs(o.target-o.screen.x)<.051){
+ ctx.strokeStyle='#e2f5ef99';ctx.beginPath();ctx.arc(h,h,9,0,2*Math.PI);ctx.stroke()
+ }
+ return count
+}
+
+
+function start70(el){
+ const root=el.querySelector('ff-optik70').attachShadow({mode:'open'}),q=id=>root.getElementById(id),nf=num70;
+ let parts=[],serial=0,hot=0,armed='',mode=true,labels=true,power=true,drag=null,rows=[],rays='main',help=false,turn=0;
+ const X=x=>50+x*7,Y=y=>147-y*7;
+ const tray=(items)=>items.filter(k=>ok71(3,k)).map(k=>`<button data-k="${k}"><svg viewBox="-39 -51 78 102" aria-hidden="true">${object70(k,k==='iris'?2:0)}</svg>${label70(k)}</button>`).join('');
+ root.innerHTML=`<style>${css69}
+ header{gap:4px;padding-block:12px}header h1{font-size:1.55rem}.toolbar,.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.toolbar{margin:0 0 10px}.toolbar select{flex:1;min-width:145px}button{padding:7px 10px;font-size:.86rem}article{padding:12px;gap:10px;grid-template-columns:minmax(0,1fr)}article>*{min-width:0}.split{display:grid;grid-template-columns: minmax(0,1fr) 212px;gap:10px}
+ #rail{background:#102e2e;border-radius:13px;overflow:auto;position:relative}#rail svg{display:block;width:100%;user-select:none}#rail.big svg{width:910px;max-width:none}#rail [data-id]{cursor:grab;touch-action:none}#rail [data-id]:active{cursor:grabbing}.spot{display:grid;gap:6px;align-content:start}.spot canvas{width:100%;display:block;border-radius:12px;background:#102829}
+ .bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.tray{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.tray button{font-size:.77rem;line-height:1.12;padding:4px;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;gap:4px}.tray svg{width:100%;height:45px;background:#173d3a;border-radius:7px}.tray button[aria-pressed=true]{outline:3px solid #d5a146}.row label{display:flex;gap:5px;align-items:center;font-size:.87rem}
+ #status{font-size:.93rem} .help{font-size:.87rem}#numbers{display:flex;gap:10px;flex-wrap:wrap;font-weight:650}#numbers span{background:#e8efe7;padding:5px 7px;border-radius:7px}.row input[type=number]{width:82px;padding-inline:5px}input[type=range]{flex:1;min-width:80px;width:auto}.row select{flex:1;min-width:95px}
+ .key{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:.8rem}.key{background:#173d3a;color:white;padding:2px 6px;border-radius:4px}#legend{margin-top:5px}.key:before{content:'';display:block;width:16px;border-top:3px solid var(--k)}#results{overflow:auto}#results:empty{display:none}.aux{color:#345c52;font-size:.85rem}
+ @media(max-width:750px){.bottom,.split{grid-template-columns:minmax(0,1fr)}.spot{display:grid;grid-template-columns:102px 1fr;align-items:center;gap:10px}.spot canvas{grid-row:1/3}.spot small{align-self:start}.spot b{align-self:end}article{padding:9px;gap:7px}.toolbar>*{font-size:.8rem}.toolbar{gap:4px}.tray button{font-size:.71rem}button{font-size:.81rem;padding:6px 8px}#rail svg{min-width:580px}#rail.big svg{width:920px}.toolbar select{max-width:100%}#rail.fit svg{min-width:0}header h1{font-size:1.35rem}.toolbar button,.row button{font-size:.77rem;padding:5px}.toolbar select{min-width:105px;font-size:.78rem;padding-inline:3px}.toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto}.toolbar select{min-width:0;width:100%}.toolbar button{font-size:.73rem;padding:4px}.key{font-size:.69rem}.row label{font-size:.79rem}.row input[type=number]{width:62px}#slide{min-width:50px}.row{gap:5px}#numbers{font-size:.83rem;gap:5px}}
+ </style><header><a href="#/raum">‹ Schülerlabor　 /　06　·　Optik</a><h1>Die optische Bank</h1><a href="#/kasten/optik">Material auswählen</a></header>
+ <article><div class="toolbar"><select id="example" aria-label="Versuchsvorlage">${labs70.map(([t],i)=>`<option value="${i}">${t}</option>`).join('')}</select><button id="load" class="on">Aufbauen</button><button id="blank">Leeren</button><button id="zoom">Lupe</button></div>
+ <div class="row"><button id="device">Aufbau</button><button id="model">Lichtstrahlen</button><button id="power">Licht aus</button><label><input id="labels" type="checkbox" checked> Namen</label></div>
+ <div class="split"><div><div id="rail" class="fit"><svg viewBox="0 0 940 382" id="svg" aria-label="Optische Bank von 0 bis 120 cm"></svg></div>
+ <div class="row" id="legend"></div></div><div class="spot"><canvas width="220" height="220" id="image" aria-label="Schirmbild von vorn"></canvas><b>Schirmbild</b><small id="caption"></small></div></div>
+ <div class="row" id="insert" style="display:none"><label>Steckplatz <input type="number" step=".1" min="0" max="120" id="slot" value="10"> cm</label><button id="plug" class="on">Einstecken</button><button id="undo">Abbrechen</button></div><div class="row" id="pick"></div><div class="row" id="position"><button id="left">−</button><input id="slide" aria-label="Position auf der Schiene in Zentimetern" type="range" min="0" max="120" step=".5"><button id="right">+</button><label><input id="x" type="number" step=".1" min="0" max="120" aria-label="Position in Zentimetern">cm</label><button id="detach">Abnehmen</button></div>
+ <div id="param"></div><div id="status" role="status" class="info"></div><div id="numbers"></div>
+ <div class="row"><button id="save" class="primary">Messung festhalten</button><button id="target">Bildlage zeigen</button></div>
+ </article>
+ <div class="bottom"><article><h2>Steckkasten</h2><p class="help">Wähle ein Teil und tippe auf die Bank oder gib die Position ein. Eine neue Quelle ersetzt die bisherige. Ziehe es am Fuß oder stelle den Ort mit den Tasten ein.</p>
+ <div class="tag">Lichtquellen &amp; Leuchtgegenstand</div><div class="tray">${tray(Object.keys(light70))}</div>
+ <div class="tag">Sammellinsen</div><div class="tray">${tray(['conv','flat','pos'])}</div>
+ <div class="tag">Zerstreuungslinsen</div><div class="tray">${tray(['conc','hollow','neg'])}</div>
+ <div class="tag">Zubehör</div><div class="tray">${tray(['iris','screen'])}</div>
+ <button id="cancel">Einstecken abbrechen</button></article>
+ <article><h2>Forscherwerkstatt</h2><div class="row"><select id="ray" aria-label="Strahlen auswählen"><option value="main">Alle Hauptstrahlen</option><option value="p">Parallelstrahl</option><option value="c">Mittelpunktstrahl</option><option value="f">Brennpunktstrahl</option><option value="fan">Lichtbündel</option></select></div><p id="rule" class="help"></p><details><summary>Wie prüfe ich die Bildlage?</summary><p>Für eine einzelne dünne Linse und einen Gegenstand in endlichem Abstand gilt 1/f = 1/g + 1/b. Also b = f · g / (g − f). Bei g = f liegt kein scharfes Bild in endlicher Entfernung. Ein negatives b kennzeichnet ein virtuelles Bild. Mit der Vergrößerung −b/g erkennst du auch die Orientierung.</p><p>Beispiel mit g = 40 cm und f = 20 cm. Dann ist b = 40 cm. Das Bild ist umgekehrt und gleich groß. Verschiebe den Schirm auf diese Entfernung hinter der Linse.</p></details>
+ <details open><summary>1 · Finde das scharfe Bild</summary><p>Lade „Glühwendel scharf stellen“. Verschiebe nur den Schirm. Miss die Gegenstandsweite g und die Bildweite b bei scharfer Abbildung. Verkleinere dann g und sage voraus, wohin du den Schirm schieben musst.</p></details>
+ <details><summary>2 · Drei Linsenformen, eine Brennweite</summary><p>Beginne mit „Pfeil abbilden“. Ändere die Form der Sammellinse bei unveränderter Brennweite. Beurteile, ob sich die Bildlage im dünnen Linsenmodell verändert. Wechsle dann zur Zerstreuungslinse und blende die Bildlage ein.</p></details>
+ <details><summary>3 · Trifft der Laser immer den Brennpunkt?</summary><p>Lade den Laseraufbau und wechsle zur Sammellinse. Ändere die Strahlhöhe und verschiebe den Schirm. Vergleiche mit dem breiten parallelen Bündel des Sonnenlichtmodells. Ein einzelner Lichtfleck beweist keine scharfe Abbildung.</p></details>
+ <details><summary>4 · Baue ein Linsensystem</summary><p>Lade „Zwei Linsen“. Verändere nur den Abstand der Linsen. Erkläre, weshalb bei 15 cm Abstand ein paralleles Bündel austritt. Verkleinere die Blendenöffnung vor einer Linse und beobachte, welche Strahlen noch hindurchkommen.</p></details>
+ <details><summary>Modell und Grenzen</summary><p>Licht läuft von links nach rechts. Die Zeichnung zeigt geometrische Strahlen, die im Alltag in sauberer Luft seitlich kaum sichtbar sind. Die Aufbausicht blendet sie aus. Alle Bauteile stehen senkrecht zur optischen Achse. Die Schiene misst 120 cm. Verschiebeschritte sind 0,5 cm, über das Zahlenfeld 0,1 cm.</p><p>Wir rechnen mit idealen dünnen Linsen in Luft und kleinen Winkeln. Die Linsenformen sind Symbole. Ihre Brennweiten werden vorgegeben. Orientierung und Krümmung der Oberflächen ändern bei gleichem f in dieser Näherung die Abbildung nicht. Bei großen Winkeln, sehr kleinen Abständen oder starken Linsen wird die Näherung ungenau.</p>
+ <p>Der Leuchtpfeil ist ein selbstleuchtender Gegenstand. Die Glühwendel wird durch eine leuchtende Linie modelliert. Der Laser ist ein schmales paralleles Bündel, die Strahlenbox liefert drei solche Bündel. Sonnenlicht wird als achsenparalleles Bündel einer sehr weit entfernten Quelle angenähert. Der Schirm zeigt deshalb einen Brennfleck und kein aufgelöstes Sonnenbild.</p>
+ <p>Schirmfeld 16 cm breit und 16 cm hoch. Die Schärfemeldung hat eine Toleranz von 0,05 cm. Die Helligkeit wird je Bild normiert. Das Modell zeigt geometrische Unschärfe, keine absoluten Lichtstärken, Beugung oder Farbfehler. Linsenöffnung 12 cm Durchmesser, schwarze Fassung außerhalb. Die Blende begrenzt den Lichtweg. Alle Teile hinter dem Schirm bleiben wirkungslos.</p></details>
+ <a href="#/raum/4">Zur bisherigen Ableseübung</a><a href="#/versuch/4">Zum Schülerexperiment 04</a></article></div>
+ <article id="results"></article>`;
+ root.addEventListener('click',e=>{let a=e.target.closest('a[href^="#/"]');if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();e.stopPropagation();gehe(a.getAttribute('href'))}});
+ function make(k,x,v){return {id:++serial,k,x,v:v??(lens70[k]?20*lens70[k][1]:k==='laser'?3:k==='iris'?2:0)}}
+ function selected(){return parts.find(b=>b.id===hot)}
+ function choose(i){parts=labs70[i][1].map(t=>make(...t));hot=(parts.find(b=>b.k==='screen')||parts[0])?.id;armed='';help=false;power=true;mode=true;render()}
+ function msg(t,bad=false){q('status').className='info'+(bad?' err':'');q('status').textContent=t}
+ const select=id=>{hot=id;armed='';render()};
+ function place(x){
+ let k=armed,old=parts.find(b=>light70[k]?light70[b.k]:['screen','iris'].includes(k)?b.k===k:false);
+ if(lens70[k]&&parts.filter(b=>lens70[b.k]).length>=2){msg('Maximal zwei Linsen. Nimm eine Linse ab oder ändere ihre Form.',true);return}
+ if(parts.some(b=>b!==old&&Math.abs(b.x-x)<4-.0001)){msg('Hier ist kein Platz. Lass mindestens 4 cm Abstand zwischen den Haltern.',true);return}
+ if(old)parts.splice(parts.indexOf(old),1);
+ let b=make(k,x);parts.push(b);select(b.id)
+ }
+ function move(x,final=true){
+ let b=selected();if(!b)return;
+ let low=Math.max(0,...parts.filter(e=>e.x<b.x).map(e=>e.x+4)),high=Math.min(120,...parts.filter(e=>e.x>b.x).map(e=>e.x-4));
+ let v=+Math.max(low,Math.min(x,high)).toFixed(1);
+ b.x=v;render(final);
+ if(Math.abs(x-v)>.05)msg('Der Halter stößt an. Zum Tauschen der Reihenfolge nimm ein Teil ab und stecke es neu ein.',true)
+ }
+ function controls(){
+ let b=selected();
+ q('cancel').hidden=!armed;q('insert').style.display=armed?'flex':'none';
+ root.querySelectorAll('[data-k]').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.k===armed)));
+ q('pick').innerHTML=parts.slice().sort((a,b)=>a.x-b.x).map(e=>`<button data-select="${e.id}" aria-pressed="${e.id===hot}">${label70(e.k)} · ${nf(e.x)} cm</button>`).join('');
+ q('position').style.display=b&&!armed?'flex':'none';q('param').innerHTML='';
+ if(!b||armed)return;
+ let items=light70[b.k]?light70:lens70[b.k]?lens70:null;
+ let form=items?`<select aria-label="Bauform oder Lichtquelle" id="kind">${Object.keys(items).filter(k=>ok71(3,k)||k===b.k).map(k=>`<option value="${k}" ${k===b.k?'selected':''}>${label70(k)}</option>`).join('')}</select>`:'';
+ let lens=!!lens70[b.k],iris=b.k==='iris';
+ if(lens||iris||b.k==='laser')form+=`<label>${lens?'f':iris?'Radius':'Höhe'} <select id="value">${(lens?[10,15,20,25,30,40].map(v=>v*lens70[b.k][1]):iris?[.5,1,1.5,2,3,4,5,6]:[-5,-4,-3,-2,-1,0,1,2,3,4,5]).map(v=>`<option value="${v}" ${v===b.v?'selected':''}>${nf(v)} cm</option>`).join('')}</select></label>`;
+ q('param').innerHTML=`<div class="row">${form}</div>`;
+ if(q('kind'))q('kind').onchange=e=>{let k=e.target.value;b.v=lens?Math.abs(b.v)*lens70[k][1]:k==='laser'?3:0;b.k=k;render()};
+ if(q('value'))q('value').onchange=e=>{b.v=+e.target.value;render()}
+ }
+
+
+ function render(full=true){
+ let o=optics70(parts),{src,ls,screen,valid,chain,parallel,real,target,inf,dist,m}=o,first=ls[0],g=first?first.x-src.x:0,b=valid&&first?screen.x-o.x:null;
+ let ctx=q('image').getContext('2d'),hits=spot70(ctx,power?o:{valid:false}),reach=power&&valid&&hits>0;
+ let correct=real&&valid&&Math.abs(screen.x-target)<.051,arrow=src?.k==='arrow',main=arrow&&first&&rays!=='fan',tip=arrow?3:0;
+ const line=(x,y,x2,y2,c,w=2,d='')=>`<path d="M${X(x)} ${Y(y)}L${X(x2)} ${Y(y2)}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}" fill="none"/>`;
+ let L='',R='',Z='',H='',keys=[],notes=[],blocked=0;
+ const text=(x,y,str,c='#ebf5e8',size=16)=>`<text x="${Math.max(58,Math.min(882,x))}" y="${y}" fill="${c}" text-anchor="middle" font-size="${size}" font-weight="650">${str}</text>`;
+ function ray(h,t,c,w=2.2){
+ let r=o.trace(h,t);
+ R+=`<polyline points="${r.pts.map(([x,y])=>X(x)+','+Y(y)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+ if(r.blocked){blocked++;let [x,y]=r.pts.at(-1);R+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="#ff9489" stroke="#351c16"/>`;return}
+ if(help&&ls.length&&!inf&&dist<0){let [xe,ye]=r.pts.at(-2);R+=line(xe,ye,target,ye+(target-xe)*r.t,c,1.8,'6 5')}
+ }
+ if(mode&&power&&src){
+ if(main){
+ let choices=[['p','Parallelstrahl',0,'#ff7789','Parallel zur Achse einfallend verläuft er hinter der ersten Sammellinse durch den bildseitigen Brennpunkt. Bei einer Zerstreuungslinse geht seine Rückverlängerung durch den vorderen Brennpunkt.'],['c','Mittelpunktstrahl',-tip/g,'#68e9be','Ein Strahl durch die optische Mitte einer dünnen Linse läuft gerade weiter.'],['f','Brennpunktstrahl',Math.abs(g-first.v)<1e-8?null:tip/(first.v-g),'#ffb553','Ein Strahl durch den vorderen Brennpunkt der Sammellinse läuft danach achsenparallel. Bei der Zerstreuungslinse zielt der einfallende Strahl auf den hinteren Brennpunkt.']];
+ for(let [key,name,s,color,why] of choices)if(rays==='main'||key===rays){
+ keys.push([name,color]);if(rays!=='main')notes.push(why);
+ if(s===null){notes.push('Bei g = f verläuft die Verbindung vom Pfeilende zum vorderen Brennpunkt parallel zur Linsenebene. Dieser Konstruktionsstrahl entfällt.');continue}
+ ray(tip,s,color,2.7)
+ }
+ if(blocked)notes.push('Mindestens ein Konstruktionsstrahl trifft die Fassung oder die Blende und endet dort.');
+ if(rays==='main')notes.unshift('Die Hauptstrahlen beginnen an der Pfeilspitze. Die Schirmansicht berücksichtigt den ganzen Pfeil.')
+ }else if(parallel){
+ let vs=src.k==='laser'?[src.v]:src.k==='box'?[-2.5,0,2.5]:[-5,-4,-3,-2,-1,0,1,2,3,4,5];
+ for(let y of vs)ray(y,0,src.k==='laser'?'#ff756b':'#ffd472',src.k==='laser'?3:1.9);
+ notes.push(src.k==='laser'?'Das Modell zeichnet die Mitte eines schmalen Bündels. In einer dünnen Linse ändert ein achsenparalleler Strahl seine Richtung je nach Einfallshöhe.':'Die Lichtstrahlen kommen parallel an. Prüfe, wie sich ihr Abstand hinter den Linsen verändert.')
+ }else{
+ let d=chain[0],semi=d?(d.k==='iris'?d.v:6):7;
+ for(let h of arrow?[3,0]:src.k==='bulb'?[-1.5,0,1.5]:[0])for(let i=-4;i<=4;i++)ray(h,(i*semi/4-h)/((d?.x||src.x+32)-src.x),h>0?'#ffd479':'#9aeae2',1.45);
+ notes.push('Die Zeichnung zeigt ausgewählte Strahlen im Schnitt. Jeder leuchtende Punkt sendet Licht in viele Richtungen aus.')
+ }
+ }
+ if(mode&&ls.length===1){
+ for(let sign of [-1,1]){let x=first.x+first.v*sign;if(x>=0&&x<=120)Z+=`<circle cx="${X(x)}" cy="147" r="4" fill="#faf7e3"/>`+text(X(x),173,sign<0?'F':'F′','#fff4d8',17)}
+ }
+ if(mode&&power&&help&&first&&!inf&&target>=0&&target<=120){
+ Z+=line(target,-13,target,13,'#c7c9f8',2,'3 5')+text(X(target),245,real?'Bildlage':dist<0?'Virtuell':'Zwischenebene','#dbd7ff',14);
+ if(arrow&&Math.abs(m*3)<14){let x=X(target),y=Y(m*3);
+ Z+=line(target,0,target,m*3,'#e2dafc',3,real?'':'4 4')+`<path d="M${x-5} ${y+Math.sign(m)*7}L${x} ${y}L${x+5} ${y+Math.sign(m)*7}" fill="none" stroke="#e2dafc" stroke-width="2"/>`}
+ }
+ const asc=parts.slice().sort((a,b)=>a.x-b.x);
+ asc.forEach((p,i)=>{
+ let x=X(p.x),sel=p.id===hot&&!armed,c=sel?'#ffd583':'#a2beb7',k=p.k;
+ L+=`<path d="M${x} ${k==='screen'?211:lens70[k]?189:k==='iris'?211:k==='laser'?Y(p.v)+9:k==='bulb'?178:148}V281" stroke="#84a59e" stroke-width="7"/>`;
+ H+=`<g data-id="${p.id}" transform="translate(${x} 147)"><title>${label70(k)} · ${nf(p.x)} cm</title><rect x="-13" y="-80" width="26" height="239" fill="transparent"/>${object70(k,p.v)}
+ <rect x="-13" y="130" width="26" height="24" rx="4" fill="${sel?'#913251':'#214844'}" stroke="${c}" stroke-width="2"/><path d="M-5 136H5M-5 142H5M-5 148H5" stroke="${c}" stroke-width="2"/><path d="M-5 155H5L0 162Z" fill="${c}"/></g>`;
+ if(labels){
+ let tx=Math.max(86,Math.min(854,x)),ty=20+22*(i%3);
+ H+=text(tx,ty,label70(k),c,16)+`<path d="M${tx} ${ty+3}L${x} 74" stroke="${c}" opacity=".4"/>`
+ }
+ });
+ q('svg').innerHTML=`<defs><pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse" x="15" y="7"><path d="M35 0H0V35" stroke="#31514a" stroke-width="1" fill="none"/></pattern><clipPath id="window"><rect x="4" y="72" width="932" height="197"/></clipPath></defs>
+ <rect width="940" height="382" fill="#102e2e"/><rect y="72" width="940" height="197" fill="url(#grid)"/>
+ ${mode?line(-5,0,125,0,'#92b9b1',1.4,'8 5'):''}
+ <rect x="19" y="282" width="902" height="22" rx="6" fill="#779c92"/><rect x="30" y="288" width="880" height="8" rx="3" fill="#132f2f"/>
+ ${Array.from({length:121},(_,i)=>`<path d="M${X(i)} 311v${i%10===0?17:i%5===0?11:6}" stroke="#c3d6c6" stroke-width="1.6"/>${i%10===0?text(X(i),349,i,'#eef5e5',16):''}`).join('')}
+ ${text(470,374,'x / cm','#cfdfd2',15)}${L}<g clip-path="url(#window)">${R}${Z}</g>${H}`;
+ q('legend').innerHTML=keys.map(([t,c])=>`<span class="key" style="--k:${c}">${t}</span>`).join('');
+ q('rule').textContent=notes.join(' ')||'Wähle die Strahlenansicht und setze eine Lichtquelle ein.';
+ q('ray').disabled=!arrow||!first||!mode;
+ q('model').setAttribute('aria-pressed',mode);q('device').setAttribute('aria-pressed',!mode);
+ q('power').textContent=power?'Licht aus':'Licht an';q('target').textContent=help?'Bildlage verbergen':'Bildlage zeigen';q('target').disabled=!first;
+ q('caption').textContent=!screen?'Schirm fehlt':!reach?'Kein Licht auf dem Schirm':!first?'Direkte Beleuchtung':correct?(parallel||o.point?'Brennfleck · Kreis als Markierung':'Scharfes Bild'):'Lichtverteilung · 16 cm Breite';
+ let warnings=[];
+ if(src&&parts.some(e=>e.x<src.x))warnings.push('Teile links von der Lichtquelle werden nicht beleuchtet.');
+ if(valid&&parts.some(e=>e.x>screen.x))warnings.push('Hinter dem Schirm kommt kein Licht an.');
+ let status=!src?'Stecke eine Lichtquelle auf die Bank.':!power?'Die Lichtquelle ist ausgeschaltet.':screen&&!valid?'Der Schirm steht links von der Lichtquelle. Setze ihn rechts ein.':!screen?'Stecke einen Schirm ein, um das Licht aufzufangen.':!reach?'Kein Licht im Schirmfeld. Prüfe Strahlhöhe, Öffnungen und Schirmposition.':!first?'Licht fällt direkt auf den Schirm. Füge eine Linse zwischen Quelle und Schirm ein.':inf?(parallel?'Die Strahlen verlassen das System parallel.':'Die Strahlen eines Gegenstandspunkts verlassen das System parallel. Kein scharfes Bild in endlicher Entfernung.'):!real?(dist<0?'Virtuelle Bildlage. Hinter der letzten Linse laufen die Strahlen auseinander. Ein Schirm dort kann dieses Bild nicht auffangen.':'Die Bildlage fällt in die letzte Linsenebene.'):correct?(parallel?'Der Schirm steht in der Brennebene des Bündels.':o.point?'Der Lichtpunkt wird scharf abgebildet.':`Scharfes reelles Bild · ${m<0?'umgekehrt':'aufrecht'} und ${Math.abs(Math.abs(m)-1)<1e-6?'gleich groß':Math.abs(m)>1?'vergrößert':'verkleinert'}.`):target>120?'Die rechnerische Bildlage liegt rechts außerhalb der Bank.':src.k==='laser'?'Ein Laserfleck ist sichtbar. Vergleiche seine Lage mit dem breiten Sonnenlichtbündel.':'Das Bild ist unscharf. Verschiebe den Schirm oder verändere die Linsenposition.';
+ if(help&&first&&!inf)status+=' Rechnerische Bildlage bei x ≈ '+nf(target)+' cm.';
+ msg(armed?'Tippe auf die Schiene, um „'+label70(armed)+'“ einzustecken.':status+' '+warnings.join(' '));
+ q('numbers').innerHTML=[...ls.map((v,i)=>'f'+(ls.length===1?'':i+1)+' = '+nf(v.v)+' cm'),first&&!parallel?'g = '+nf(g)+' cm':'',b!==null?'Schirmabstand = '+nf(b)+' cm':'',help&&first?'b = '+(inf?'∞':nf(dist)+' cm'):''].filter(Boolean).map(t=>'<span>'+t+'</span>').join('');
+ q('save').disabled=!valid||!power;
+ q('save').onclick=()=>{
+ rows.push([label70(src.k),nf(src.x),chain.map(p=>label70(p.k)+' bei '+nf(p.x)+' cm ('+(p.k==='iris'?'r':'f')+' = '+nf(p.v)+' cm)').join(', ')||'–',nf(screen.x),first&&!parallel?nf(g):'–',b==null?'–':nf(b),first?(inf?'∞':nf(dist)):'–',q('caption').textContent]);
+ results()
+ };
+ if(selected()){q('slide').value=selected().x;q('x').value=selected().x}
+ if(full)controls();else if(selected())for(let button of q('pick').children)if(+button.dataset.select===hot)button.textContent=label70(selected().k)+' · '+nf(selected().x)+' cm'
+ }
+
+
+ function results(){
+ const heads=['Quelle','x₀ / cm','Aufbau','x Schirm / cm','g / cm','Abstand / cm','b / cm','Beobachtung'];
+ q('results').innerHTML=`<h2>Messreihe · Modellwerte</h2><table><thead><tr>${heads.map(h=>'<th>'+h+'</th>').join('')}</tr></thead><tbody>${rows.map(a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table><button id="export">CSV speichern</button><small>Vor dem Verlassen speichern. g wird ab der Quelle bis zur ersten, b ab der letzten Linse gemessen. Negative b kennzeichnen virtuelle Bilder.</small>`;
+ q('export').onclick=()=>ladeHerunter('\uFEFF'+[heads,...rows].map(a=>a.join(';')).join('\r\n'),'Optische_Bank.csv')
+ }
+ q('load').onclick=()=>choose(+q('example').value);q('blank').onclick=()=>{q('example').value=7;choose(7)};
+ q('detach').onclick=()=>{parts=parts.filter(b=>b.id!==hot);hot=parts[0]?.id;render()};
+ q('labels').onchange=e=>{labels=e.target.checked;render()};
+ q('power').onclick=()=>{power=!power;render()};
+ q('target').onclick=()=>{help=!help;if(help)mode=true;render()};
+ q('ray').onchange=e=>{rays=e.target.value;render()};
+ q('model').onclick=()=>{mode=true;render()};q('device').onclick=()=>{mode=false;render()};
+ q('zoom').onclick=()=>{let big=q('rail').classList.toggle('big');q('rail').classList.toggle('fit',!big);q('zoom').textContent=big?'Einpassen':'Lupe';if(big&&selected())q('rail').scrollLeft=X(selected().x)-q('rail').clientWidth/2};
+ q('left').onclick=()=>move(selected().x-.5);q('right').onclick=()=>move(selected().x+.5);
+ q('slide').oninput=e=>move(+e.target.value,false);q('slide').onchange=controls;
+ q('x').onchange=e=>{if(e.target.value===''){e.target.value=selected().x;return}move(+e.target.value)};
+ q('plug').onclick=()=>{let m=q('slot');if(m.value===''||!m.checkValidity())msg('Wähle eine Position von 0 bis 120 cm mit höchstens einer Nachkommastelle.',true);else place(+m.value)};
+ q('undo').onclick=q('cancel').onclick=()=>{armed='';render()};
+ q('pick').onclick=e=>{let b=e.target.closest('[data-select]');if(b)select(+b.dataset.select)};
+ root.querySelectorAll('[data-k]').forEach(t=>t.onclick=()=>{
+ armed=t.dataset.k;
+ let existing=parts.find(b=>light70[armed]?light70[b.k]:['screen','iris'].includes(armed)&&b.k===armed);
+ let preferred=light70[armed]?10:armed==='screen'?90:armed==='iris'?30:50;
+ q('slot').value=existing?.x??Array.from({length:121},(_,i)=>i).filter(x=>parts.every(b=>Math.abs(x-b.x)>=4)).sort((a,b)=>Math.abs(a-preferred)-Math.abs(b-preferred))[0];render();q('rail').scrollIntoView({block:'center',behavior:'instant'})
+ });
+ const svg=q('svg'),pos=e=>Math.max(0,Math.min(120,(new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x-50)/7));
+ svg.addEventListener('pointerdown',e=>{
+ if(e.button!==0)return;
+ if(armed){place(Math.round(pos(e)*2)/2);return}
+ let t=e.target.closest('[data-id]');if(!t)return;
+ hot=+t.dataset.id;drag={pointer:e.pointerId,offset:pos(e)-selected().x};svg.setPointerCapture(e.pointerId);render()
+ });
+ svg.onpointermove=e=>{if(drag?.pointer===e.pointerId)move(Math.round((pos(e)-drag.offset)*2)/2,false)};
+ svg.onpointerup=svg.onpointercancel=svg.onlostpointercapture=()=>{if(drag){drag=null;render()}};
+ if(free71[3])q('example').value='7';choose(free71[3]?7:0)
+}
+weg('optikbank',()=>({titel:'Optische Bank',bereich:'werk',klasse:'werk69',zurueck:'#/raum',inhalt:html`<ff-optik70 style="display:block"></ff-optik70>`,nach:start70}));
+
+
+
+const sets71=[
+ ['dichte','Dichte & Volumen','Wiegen, Wasser verdrängen und auffangen',4,[62,82,104]],
+ ['mechanik','Mechanik','Kräfte messen, pendeln und den Nullpunkt prüfen',0,[62,71,72,82,94,104]],
+ ['strom','Elektrizität','Stromkreise stecken, prüfen und messen',2,[64,73,81,91,101,104]],
+ ['optik','Optik','Lichtquellen, Linsen, Blende und Schirm',5,[61,102,103,104]]
+];
+const bins71=[
+ [['Flüssigkeiten & Gefäße',{z:'Messzylinder',o:'Überlaufgefäß',c:'Auffanggefäß',p:'Pipette',t:'Tauchstab'}],['Messen',{w:'Digitalwaage',b:'Wägeschale',k:'Prüfmasse 100 g',r:'Lineal'}],['Proben',{wood:'Holz',plastic:'Kunststoff',alu:'Aluminium',iron:'Eisen',copper:'Kupfer'}]],
+ [['Messgeräte',{kraft:'Federkraftmesser','raum/1':'Nullpunkt und Massestücke','raum/5':'Fadenpendel und Stoppuhr'}],['Gegenstände für die Kraftmessung',Object.fromEntries(['Schlüssel','Radiergummi','Tennisball','Apfel','Federmappe','Trinkflasche'].map((v,i)=>['obj'+i,v]))]],
+ [['Grundausstattung',Object.fromEntries(Object.entries(kit67).slice(0,8).map(([k,a])=>[k,a[0]]))],['Weitere Bauteile',Object.fromEntries(Object.entries(kit67).slice(8).map(([k,a])=>[k,a[0]]))]],
+ [['Lichtquellen und Gegenstand',light70],['Linsen',Object.fromEntries(Object.entries(lens70).map(([k,a])=>[k,a[0]]))],['Zubehör',{screen:'Schirm',iris:'Blende'}]]
+];
+const chosen71=[['z','o','c','p','t','w','b','k','r','wood','alu','iron'],['kraft','obj0','obj1','obj2','obj3','obj4','obj5','raum/5','raum/1'],['w','s','dc','lamp','r','v','a'],['arrow','bulb','laser','conv','conc','iris','screen']];
+const free71=[false,false,false,false];
+function ok71(i,k){return !free71[i]||chosen71[i].includes(k)}
+function group71(k){
+ const a=sets71.filter(v=>v[4].includes(+k)),m=MODELLE.filter(v=>+v.k===+k&&v.art===2),vs=DATEN.versuche.map((e,i)=>+e.lb===+k?i:-1).filter(i=>i>=0);
+ return html`<h2>${+k===104?'Schülerexperimente · Praktikumsbeispiele':'Verbindliche Schülerexperimente'}</h2>${vs.length?html`<div class="modellkarten">${vs.map(modellKarte)}</div>`:html`<p>Für diesen Lernbereich ist im Katalog kein eigenes Pflicht-SE eingetragen.</p>`}
+ <details class="fold24"><summary>Unterrichtsmodelle · ${m.length}</summary>${m.length?html`<div class="modellkarten">${m.map(tileModel58)}</div>`:'Hier gibt es keine gesonderten Modelle.'}</details>
+ <details class="fold24"><summary>Freies Experimentieren</summary><p>Wähle Material aus und baue deinen Versuch selbst auf. Die Kästen ergänzen die Pflichtversuche.</p>${a.map(v=>html`<a class="knopf" href="#/kasten/${v[0]}">${v[1]}</a>`)}<a class="knopf zart" href="#/raum">Alle Materialkästen</a></details>`
+}
+const style71=`${css69}
+article{grid-template-columns:minmax(0,1fr)}article>*{min-width:0}fieldset{border:0;padding:0;margin:0}legend{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;font-weight:bold;color:#822143;margin:12px 0 7px}.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,184px),1fr));gap:6px}.list label{border:1px solid #d5dbd1;border-radius:10px;padding:8px;display:flex;align-items:center;font-size:.88rem;cursor:pointer;gap:7px}.list label:has(:checked){background:#e2eee5;border-color:#96b9a2}input[type=checkbox]{accent-color:#105345;width:18px;height:18px;flex-shrink:0}.strip{display:flex;align-items:center;flex-wrap:wrap;gap:7px}.strip a{padding:9px 10px;border-radius:10px;background:#e6eee5;font-weight:bold;font-size:.88rem;text-decoration:none}.strip button{flex:auto}.switch{display:flex;flex-wrap:wrap;gap:5px}.switch button{flex:auto;font-size:.83rem;padding:6px}.tiles .tile{min-height:145px}.tiles .tile h2{color:#144336}.green{color:#195345}p{font-size:.94rem}.board{display:grid;grid-template-columns:1.28fr 1fr;gap:12px;margin-top:12px}.stage{align-self:start;position:sticky;top:66px}.stage svg{width:100%;height:auto}.label{font-weight:bold;font-size:.85rem}#action label{display:grid;gap:4px}#action select{width:100%}#action button{font-size:.87rem}#note{min-height:66px;font-size:.9rem}#log{overflow:auto}#log:empty{display:none}.tabletop{border-radius:15px;background:#143f39;color:white;overflow:hidden}#draw svg{display:block;width:100%}.tag{letter-spacing:.04em}#put{position:sticky;bottom:calc(var(--dock,58px) + 10px);box-shadow:0 3px 12px #203d3544}.big{font-size:1.2rem}#reading{width:90%;min-width:60px;flex:1}
+@media(min-width:900px){#put{bottom:12px}}@media(max-width:740px){.board{grid-template-columns:minmax(0,1fr);gap:8px}.stage{position:static}.tiles .tile{min-height:112px}.list{grid-template-columns:repeat(2,minmax(0,1fr))}.list label{font-size:.8rem;padding:6px;overflow-wrap:anywhere}.strip button{font-size:.82rem;padding:7px}.stage svg{max-height:300px}#note{min-height:0}article{padding:11px}}
+`;
+function mount71(el){
+ const r=el.querySelector('ff-kit71').attachShadow({mode:'open'});
+ r.addEventListener('click',e=>{let a=e.target.closest('a[href^="#/"]');if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();e.stopPropagation();gehe(a.getAttribute('href'))}});
+ return r
+}
+function shop71(el,i){
+ const root=mount71(el),q=id=>root.getElementById(id),style=`<style>${style71}</style>`;
+ if(i<0){root.innerHTML=style+`<header><small>Fun mit Funken　 /　 Freies Experimentieren</small><h1>Schülerlabor</h1><p>Wähle deinen Materialkasten, packe die Geräte ein und baue den Versuch selbst auf.</p></header><div class="tiles">${sets71.map(([k,t,d,n],j)=>`<a class="tile" href="#/kasten/${k}">${sketch69(n)}<div><span class="tag">Kasten 0${j+1}</span><h2>${t} ›</h2><p>${d}</p></div></a>`).join('')}</div>
+ <article style="margin-top:14px"><div class="strip"><a href="#/se">Schülerexperimente</a><a href="#/modelle">Unterrichtsmodelle</a></div></article>`;return}
+ const [key,title]=sets71[i],groups=bins71[i];
+ root.innerHTML=style+`<header><a href="#/raum">‹ Schülerlabor</a><h1>${title}</h1><p>Was brauchst du? Hake deine Materialien an. Die Auswahl gilt für den freien Aufbau.</p></header>
+ <article><div class="strip"><button id="empty">Alles abwählen</button><button id="all">Alles einpacken</button></div>
+ ${groups.map(([t,items])=>`<fieldset><legend>${t}</legend><div class="list">${Object.entries(items).map(([k,v])=>`<label><input type="checkbox" value="${k}" ${chosen71[i].includes(k)?'checked':''}>${v}</label>`).join('')}</div></fieldset>`).join('')}
+ <div id="options"></div><small id="why" role="status"></small><button class="primary" id="put">Zur Werkbank</button>
+ <details><summary>Vorbereitete Aufbauten und Übungen</summary><div class="strip" style="margin-top:10px">${[[['raum/2','Messzylinder · Ablesen'],['versuch/8','SE Dichte']], [['raum/1','Kalibrierplatz'],['raum/5','Pendel']], [['licht','Lampenprüfstand'],['raum/3','Multimeter'],['stromkasten/18','Verzweigter Stromkreis']], [['optikbank','Optische Bank mit Vorlagen'],['raum/4','Ableseübung']]][i].map(([p,t])=>`<a href="#/${p}">${t}</a>`).join('')}</div></details></article>`;
+ let boxes=[...root.querySelectorAll('input')];
+ function update(){
+ let a=chosen71[i]=boxes.filter(x=>x.checked).map(x=>x.value),why='';
+ if(!a.length)why='Wähle mindestens ein Material.';
+ if(i===0&&!a.some(v=>["o","z","w","r"].includes(v)))why="Wähle auch ein Messgerät oder das Überlaufgefäß.";
+ if(i===0&&!a.some(v=>v in groups[2][1]))why='Wähle mindestens eine Probe.';
+ if(i===1){
+ let opts=a.filter(v=>v in groups[0][1]),old=q('job')?.value;
+ q('options').innerHTML=`<label>Arbeitsplatz <select id="job">${opts.map(v=>`<option value="${v}" ${old===v?'selected':''}>${groups[0][1][v]}</option>`).join('')}</select></label>`;
+ if(!opts.length)why='Wähle ein Messgerät.';
+ if(opts.includes('kraft')&&!a.some(v=>v.startsWith('obj')))why='Wähle auch einen Gegenstand für den Federkraftmesser.'
+ }
+ q('why').textContent=why;q('put').disabled=!!why;q('put').textContent='Zur Werkbank · '+a.length+' ausgewählt'
+ }
+ q('options').nextElementSibling.setAttribute('aria-live','polite');
+ root.addEventListener('click',e=>{if(e.target.closest('details a'))free71[i]=false},true);
+ q('all').onclick=()=>{boxes.forEach(b=>b.checked=true);update()};q('empty').onclick=()=>{boxes.forEach(b=>b.checked=false);update()};
+ boxes.forEach(b=>b.onchange=update);update();
+ q('put').onclick=()=>{free71[i]=true;gehe('#/'+['wasser',q('job')?.value,'stromkasten','optikbank'][i])}
+}
+function scene71(name,fn){return {titel:name,klasse:'werk69',bereich:'werk',zurueck:'#/raum',inhalt:html`<ff-kit71 style="display:block"></ff-kit71>`,nach:fn}}
+weg('kasten/:id',p=>{let i=sets71.findIndex(v=>v[0]===p.id);return i<0?null:scene71(sets71[i][1],el=>shop71(el,i))});
+weg('wasser',()=>scene71('Dichte und Volumen',water71));
+
+
+const samples71={wood:['Trockenes Holz',.6,'#dfad62'],plastic:['Kunststoff',1.2,'#df7180'],alu:['Aluminium',2.7,'#adbecb'],iron:['Eisen',7.87,'#889598'],copper:['Kupfer',8.96,'#cd7747']};
+const shapes71=[['Würfel S',1.5,1.5],['Würfel M',2,2],['Quader',2,5],['Würfel L',4,4],['L-Profil',3,4,.75]];
+function hydro71(w,area,vol,rho,d,press,capacity){
+ const max=vol*(press?1:Math.min(1,rho)),A=Math.PI*d*d/4;
+ let disp=Math.min(max,w*area/(A-area)),out=Math.max(0,w+disp-capacity);
+ w-=out;disp=Math.min(max,w*area/(A-area));
+ return {w,disp,level:w+disp,out,floating:!press&&rho<1&&disp>=max-1e-8,full:disp>=vol-1e-8}
+}
+function water71(el){
+ const root=mount71(el),q=id=>root.getElementById(id),nf=n=>num70(+n),has=k=>ok71(0,k),mats=Object.keys(samples71).filter(has);
+ let magnify=false,mode=has('w')?'w':has('z')?'z':has('o')?'o':'r',mat=mats.includes('alu')?'alu':mats[0],shape=1,vessel=100,catchCap=25,cap=200,water=0,caught=0,spill=0,lost=false,under=false,inside=false,forced=false,bowl=false,load='',tare=0,prior=null,note='',bad=false,anim='',captured=0,rows=[],scale=false;
+ const sizes={50:2.5,100:4,250:6.5};
+ const btn=(id,t,off=false,c='')=>`<button class="${c}" id="${id}" ${off?'disabled':''}>${t}</button>`;
+ const sel=(id,list,v,off=false)=>`<select id="${id}" ${off?'disabled':''}>${list.map(([k,t])=>`<option value="${k}" ${v==k?'selected':''}>${t}</option>`).join('')}</select>`;
+ const act=(id,fn)=>{if(q(id))q(id).onclick=()=>{note='';bad=false;anim='';fn();draw()}};
+ const change=(id,fn)=>{if(q(id))q(id).onchange=e=>{note='';bad=false;anim='';fn(e.target.value);draw()}};
+ const warn=t=>{note=t;bad=true};
+ function p(){let [name,rho,color]=samples71[mat],[type,a,h,f=1]=shapes71[shape],area=a*a*f,V=area*h;return {name,rho,color,type,a,h,area,V,m:V*rho,width:a*Math.SQRT2}}
+ const size=()=>mode==='o'?400:vessel,diam=()=>mode==='o'?7:sizes[vessel];
+ function wet(){let {area,V,rho}=p();return inside?hydro71(water,area,V,rho,diam(),forced,size()):{level:water,disp:0}}
+ function gross(){return (bowl?35:0)+(load==='mass'?100:load==='sample'?p().m:0)}
+ function discharge(v){
+ if(v<1e-8)return;
+ let take=mode==='o'&&under?Math.min(v,catchCap-caught):0;captured+=take;caught+=take;spill+=v-take;if(v-take>1e-8)lost=true;
+ anim=mode==='z'?'rim':!under?'floor':take<v-1e-8?'excess':'glass';
+ if(v-take>1e-8)warn(mode==='z'?'Der Messzylinder läuft über. Die Differenz ist jetzt zu klein.':!under?'Das Wasser läuft auf den Tisch. Ein später untergestelltes Gefäß fängt es nicht mehr auf.':'Das Auffanggefäß ist voll. Ein Teil des Wassers ist verloren.')
+ }
+ function dip(force=false){
+ const x=p();if(!inside&&x.width>diam())return warn('Die Probe passt nicht hindurch. Die Diagonale der Grundfläche beträgt '+nf(x.width)+' cm. Wähle eine weitere Öffnung.');
+ if(!water)return warn('Fülle zuerst Wasser ein.');
+ if(!inside){prior={w:water,c:caught,spill};captured=0}
+ if(!inside)lost=false;inside=true;forced=force;
+ let r=wet();water=r.w;discharge(r.out);
+ if(!bad){
+ if(r.floating)note='Die Probe schwimmt. Nur der eingetauchte Teil verdrängt Wasser. Drücke sie mit dem Tauchstab ganz unter.';
+ else if(!r.full)warn('Die Probe steht auf dem Boden und ragt heraus. Verwende mehr Wasser.');
+ else if(mode==='o'&&prior.w<400)warn('Der Pegel war unter dem Auslauf. Ein Teil des verdrängten Volumens hebt zuerst den Wasserspiegel.');
+ else if(mode==='o'&&prior.c>0)warn('Im Auffanggefäß war bereits Wasser. Verwende die Differenz oder wiederhole mit leerem Gefäß.');
+ else note=mode==='o'?'Warte, bis der Auslauf nicht mehr tropft. Lies dann das aufgefangene Volumen ab.':'Lies den tiefsten Punkt des Meniskus ab und bilde die Differenz.'
+ }
+ }
+ function clear(){water=caught=spill=captured=tare=0;under=inside=forced=bowl=false;load='';prior=null;scale=false}
+ root.innerHTML=`<style>${style71}
+ #sample{display:flex;flex-wrap:wrap;gap:7px}#sample label{flex:1;min-width:125px;font-size:.85rem}#sample select{width:100%}.measure{background:#e2ece4;border-radius:12px;padding:10px;display:grid;gap:7px}
+ #draw .jet{stroke-dasharray:13 6;animation:pour .38s linear 4 forwards}@keyframes pour{0%{stroke-dashoffset:76}95%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+ @media(prefers-reduced-motion:reduce){#draw .jet{animation:none;opacity:0}}.stage{gap:9px}#book{overflow:auto}#book:empty{display:none}#action{gap:10px}#action select{font-size:.92rem}#note b{margin-bottom:4px}#record input{min-width:65px;width:78px}#calc{margin-top:10px}
+ </style><header><a href="#/kasten/dichte">‹ Material ändern</a><h1>Dichte &amp; Volumen</h1></header>
+ <article><div id="sample"></div><div class="switch" id="modes"></div></article>
+ <div class="board"><article class="stage"><div class="tabletop" id="draw"></div><div id="note" role="status"></div><div id="record" class="strip"></div></article>
+ <article id="action"></article></div>
+ <article id="calc"><h2>Dichte bestimmen</h2><div class="strip"><label>Masse in g <input id="mass" style="width:95px" inputmode="decimal"></label><label>Volumen in cm³ <input id="volume" style="width:95px" inputmode="decimal"></label><button id="check" class="on">Auswerten</button></div><p id="feedback"></p>
+ <details><summary>Messprinzip und Modellgrenzen</summary><p>Die Dichte ρ erhältst du mit ρ = m / V. 1 ml = 1 cm³. Beim Differenzverfahren gilt V = V₂ − V₁, wenn die Probe vollständig eintaucht und kein Wasser verloren geht. Beim Überlaufverfahren starte mit dem Pegel am Auslauf und einem leeren, ausreichend großen Auffanggefäß darunter.</p>
+ <p>Wir rechnen mit 1 g/cm³ für Wasser und festen Beispielwerten für die Proben. Das Holz nimmt kein Wasser auf. Der Tauchstab hat im Modell kein eigenes Verdrängungsvolumen. Die Probe steht aufrecht. Wir vergleichen die Diagonale der umschließenden Grundfläche mit dem Innendurchmesser. Beim L-Profil fehlt ein Viertel dieser Grundfläche.</p>
+ <p>Die Skalen sind innerhalb jedes Gefäßes linear. Gefäße sind schematisch und nicht im gleichen Maßstab gezeichnet. Der tiefste Punkt des Meniskus zählt. Tara zieht die momentan aufliegende Masse ab. Die Tragfähigkeit gilt immer für die gesamte Last. Die Prüfmasse kontrolliert die Anzeige.</p></details>
+ <div id="book"></div></article>`;
+ q('check').onclick=()=>{
+ let n=id=>Number(q(id).value.trim().replace(',','.')),m=n('mass'),V=n('volume'),a=p();
+ q('feedback').textContent=!(m>0&&V>0&&Number.isFinite(m/V))?'Gib zwei positive Messwerte ein.':`ρ = ${nf(m)} g / ${nf(V)} cm³ ≈ ${nf(m/V)} g/cm³. `+(Math.abs(m-a.m)>.06?'Prüfe deine Masse. Hast du die leere Schale tariert?':Math.abs(V-a.V)>.11?'Prüfe das Volumen. War die Probe vollständig unter Wasser? Ist Wasser verloren gegangen?':'Beide Werte passen zur Modellprobe.')
+ };
+ function log(){
+ const head=['Probe','Verfahren','Ablesung','Einheit','Hinweis'];
+ q('book').innerHTML=`<div class="strip"><b>Messreihe</b>${btn('export','CSV speichern')}</div><table><thead><tr>${head.map(h=>'<th>'+h+'</th>').join('')}</tr></thead><tbody>${rows.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table><small>Vor dem Verlassen speichern.</small>`;
+ q('export').onclick=()=>ladeHerunter('\uFEFF'+[head,...rows].map(a=>a.join(';')).join('\r\n'),'Dichte.csv')
+ }
+ function draw(){
+ const a=p(),o=mode==='o',z=mode==='z',w=mode==='w',v=wet(),total=gross(),too=total>cap,locked=inside||load==='sample';
+ const modes={w:'Waage',z:'Differenz',o:'Überlauf',r:'Lineal'};
+ q('modes').innerHTML=Object.entries(modes).filter(([k])=>has(k)).map(([k,t])=>btn('go'+k,t,false,k===mode?'on':'')).join('');
+ q('sample').innerHTML=`<label>Material${sel('mat',mats.map(k=>[k,samples71[k][0]]),mat,locked)}</label><label>Form${sel('shape',shapes71.map(([k],j)=>[j,k]),shape,locked)}</label>`;
+ function resetFields(){q('volume').value=q('mass').value=q('feedback').textContent=''}
+ change('mat',x=>{mat=x;resetFields()});change('shape',x=>{shape=+x;resetFields()});
+ for(let k in modes)act('go'+k,()=>{if(mode===k)return;mode=k;clear();note='Neuer Aufbau. Die Messreihe bleibt erhalten.'});
+ let text='',controls='',tip='',unit='ml',value=0;
+ if(w){
+ unit='g';value=total-tare;
+ text=`<h2>Masse bestimmen</h2><label>Tragfähigkeit${sel('cap',[100,200,1000].map(x=>[x,x+' g']),cap)}</label>
+ <div class="strip">${has('b')?btn('bowl',bowl?'Schale abnehmen':'Schale auflegen',!!load):''}${btn('zero','Tara',too)}${btn('reset','Tara löschen')}</div>
+ <div class="strip">${has('k')?btn('test','Prüfmasse 100 g',!!load):''}${btn('weigh','Probe auflegen',!!load,'primary')}${btn('lift','Herunternehmen',!load)}</div>
+ <small>Leere Schale 35 g. Prüfe die Waage zuerst ohne Schale. Prüfen und Tarieren sind zwei verschiedene Arbeitsschritte.</small>`;
+ changeLater();
+ tip=too?'Überlast. Entferne die Last und wähle eine größere Waage.':load==='mass'?(tare===0&&!bowl?'Prüfmasse liegt auf. Zeigt die Waage 100 g an?':'Für die Prüfung müssen Waage und Tara vorher frei sein.'):value<0?'Negativer Wert. Die vorher abgezogene Last fehlt.':load==='sample'&&Math.abs(value-a.m)>.001?'Die Anzeige enthält eine falsche Tara oder die Schalenmasse.':'Prüfe die Nullanzeige vor dem Auflegen der Probe.';
+ }else if(z||o){
+ value=o?caught:v.level;
+ text=`<h2>${o?'Überlaufverfahren':'Differenzverfahren'}</h2>
+ ${z?`<label>Messzylinder${sel('vessel',[50,100,250].map(c=>[c,c+' ml · Ø '+nf(sizes[c])+' cm']),vessel,inside)}</label>`:'<small>Gefäß mit 400 ml bis zum Auslauf · Ø 7 cm</small>'}
+ <div class="strip">${btn('fill',o?'Bis zum Auslauf füllen':'Halb füllen',inside)}${btn('add','+ 10 ml',inside)}${has('p')?btn('plus','+ 1 ml',inside)+btn('minus','− 1 ml',inside):''}${btn('drain','Entleeren',inside)}</div>
+ ${o?(has('c')?`<label>Auffanggefäß${sel('catch',[5,25,100].map(c=>[c,c+' ml']),catchCap,caught>0||inside)}</label><div class="strip">${btn('put',under?'Zur Seite stellen':'Unter den Auslauf stellen',false,'on')}${btn('empty','Auffanggefäß leeren',!caught)}</div>`:'<p>Kein Auffanggefäß eingepackt. Du kannst es über „Material ändern“ ergänzen.</p>'):''}
+ <div class="strip">${btn('dip','Probe einsetzen',inside,'primary')}${has('t')?btn('press','Untertauchen',!inside||forced||v.full):''}${btn('out','Probe entnehmen',!inside)}</div>
+ <div class="strip">${!o||has('c')?btn('lens',magnify?'Lupe schließen':'Skalenlupe'):''}${btn('show',scale?'Wert ausblenden':'Wert prüfen')}${btn('wipe','Tisch abwischen',!spill)}</div>
+ <small>Benötigte Öffnung mindestens Ø ${nf(a.width)} cm. Die Probe muss vollständig eintauchen. Beim Wechsel des Gefäßes wird es leer eingesetzt.</small>`;
+ tip=o?(under?'Das Gefäß steht unter dem Auslauf. Kontrolliere Füllhöhe und Restwasser.':'Wo wird das Wasser landen?'):'Lies den unteren Rand des Meniskus vor und nach dem Einsetzen ab.';
+ }else{
+ text=`<h2>Geometrisches Verfahren</h2><p>${a.type} · Grundfläche im Hüllquadrat mit der Seitenlänge ${nf(a.a)} cm. Höhe ${nf(a.h)} cm.</p><p>${shape===4?'Beim L-Profil fehlt ein Viertel der Grundfläche. Ziehe es ab.':'Multipliziere Länge, Breite und Höhe.'}</p>${!o||has('c')?btn('lens',magnify?'Lupe schließen':'Skalenlupe'):''}${btn('show',scale?'Ergebnis ausblenden':'Ergebnis prüfen')}`;
+ value=a.V;unit='cm³';tip='Bestimme das Volumen und vergleiche es mit der Wasserverdrängung.'
+ }
+ function changeLater(){}
+ if(!has(mode)){text='<h2>Kein Messgerät gewählt</h2><a href="#/kasten/dichte">Material ergänzen</a>';tip='Wähle mindestens ein Messgerät.'}
+ q('action').innerHTML=text+'<small>Beim Wechsel des Verfahrens wird die Werkbank geräumt. Messwerte vorher festhalten.</small>';
+ change('vessel',x=>{vessel=+x;clear()});change('catch',x=>catchCap=+x);change('cap',x=>{cap=+x;tare=0;load='';bowl=false});
+ act('bowl',()=>bowl=!bowl);act('zero',()=>{tare=total;note=load?'Du hast auch die aufgelegte Last abgezogen.':'Anzeige auf null gesetzt.'});act('reset',()=>tare=0);act('test',()=>load='mass');act('weigh',()=>load='sample');act('lift',()=>load='');
+ act('fill',()=>{water=o?400:size()/2;scale=false});act('drain',()=>{water=0;scale=false});
+ for(let [k,d] of [['add',10],['plus',1],['minus',-1]])act(k,()=>{water=Math.max(0,water+d);discharge(Math.max(0,water-size()));water=Math.min(size(),water)});
+ act('dip',()=>{scale=false;dip()});act('press',()=>dip(true));act('out',()=>{inside=forced=false;scale=false;prior=null});act('wipe',()=>{spill=0;note='Tisch trocken. Das verlorene Wasser ist nicht mehr im Versuchsaufbau.'});
+ act('lens',()=>magnify=!magnify);act('show',()=>scale=!scale);act('put',()=>{under=!under;note=under?'Auffanggefäß unter dem Auslauf. Bereits verlorenes Wasser bleibt verloren.':'Auffanggefäß beiseitegestellt.'});
+ act('empty',()=>{caught=0;note='Auffanggefäß geleert.'});
+ q('draw').innerHTML=pic71({a,w,z,o,v,size:size(),diam:diam(),water,inside,forced,spill,under,caught,catchCap,hasCup:has('c'),anim,bowl,load,tare,cap,total,too,value,unit,scale});
+ if(magnify&&(z||o&&has('c'))){
+ const c=o?catchCap:vessel,steps=o?(c===5?10:c===100?20:25):c===250?25:50,d=c/steps;
+ const low=Math.max(0,Math.min(steps-6,Math.floor(value/d)-3)),y=166-23*(value/d-low);
+ q('draw').insertAdjacentHTML('beforeend',`<svg viewBox="0 0 442 192" aria-label="Skalenlupe in Millilitern">
+ <rect x="2" y="2" width="438" height="188" rx="14" fill="#143b37"/>
+ <path d="M92 14V166H254V14" fill="#315551" stroke="#f2f4dc" stroke-width="2"/>
+ ${value?`<path d="M94 ${y-9}Q173 ${y+9} 252 ${y-9}V166H94Z" fill="#3ba5c1"/>`:''}
+ ${Array.from({length:7},(_,j)=>`<path d="M92 ${166-23*j}h${(j+low)%5?18:32}" stroke="white" stroke-width="2"/><text x="78" y="${172-23*j}" fill="white" text-anchor="end" font-size="18">${nf((low+j)*d)}</text>`).join('')}
+ <path d="M93 ${y}H276" stroke="#ffd076" stroke-width="2" stroke-dasharray="4 3"/>
+ <g fill="#fff5ce" font-size="18"><text x="288" y="54">Skala in ml</text><text x="288" y="94">Ein Abstand</text><text x="288" y="121">${nf(d)} ml</text></g></svg>`)
+ }
+ q('note').className='info '+(bad||w&&too?'err':'');q('note').textContent=note||tip;
+ q('record').innerHTML=has(mode)&&!too&&(!o||has('c'))?`<input id="reading" placeholder="Wert in ${unit}" aria-label="Messwert in ${unit}" inputmode="decimal">${btn('recordBtn','Festhalten')}`:'';
+ if(q('recordBtn'))q('recordBtn').onclick=()=>{
+ let x=q('reading').value.trim().replace(',','.'),n=Number(x);
+ if(!x||!Number.isFinite(n)||Math.abs(value-n)>(w?.051:o?catchCap/(catchCap===5?20:catchCap===100?40:50):z?vessel/(vessel===250?50:100):.01)+1e-8){q('note').textContent='Prüfe die Skala und die Einheit. '+(z||o?'Lies am tiefsten Punkt des Meniskus ab.':'Übernimm den Messwert mit Vorzeichen.');return}
+ let cause=w?(load==='mass'?'Prüfgewicht':load==='sample'?(Math.abs(value-a.m)>.01?'Tara prüfen':'Probe'):'ohne Probe'):z||o?(inside?(v.full?'eingetaucht':'teilweise eingetaucht'):'ohne Probe')+(inside&&lost?' · Wasserverlust':'')+(o&&!under?' · Gefäß daneben':'')+(o&&inside&&prior.w<400?' · Pegel zu tief':''):'berechnet';
+ rows.push([a.name+' '+a.type,modes[mode],nf(n),unit,cause]);log();q('note').textContent='Ablesung notiert. Prüfe vor dem Rechnen, ob du den Messwert verwenden kannst.'
+ }
+ }
+ draw()
+}
+
+
+function pic71({a,w,z,o,v,size,diam,water,inside,forced,spill,under,caught,catchCap,hasCup,anim,bowl,load,tare,cap,total,too,value,unit,scale}){
+ const n=num70,T=(x,y,t,c='#eff9ed',f=16)=>`<text x="${x}" y="${y}" fill="${c}" font-weight="650" font-size="${f}" text-anchor="middle">${t}</text>`;
+ let s=`<svg viewBox="0 0 442 330" role="img" aria-label="Versuchsaufbau"><defs><linearGradient id="glass"><stop stop-color="#ffffff55"/><stop offset=".3" stop-color="#8acaca11"/><stop offset="1" stop-color="#ffffff33"/></linearGradient><linearGradient id="aqua" x2="0" y2="1"><stop stop-color="#77e4f9"/><stop offset="1" stop-color="#198cbc"/></linearGradient></defs><rect y="280" width="442" height="50" fill="#326059"/><path d="M0 280H442" stroke="#71938c" stroke-width="2"/>`;
+ function obj(x,y,width,h){return `<g transform="translate(${x-width/2} ${y-h})"><path d="${shapePath(width,h)}" stroke="#122e2b" stroke-width="1.5" fill="${a.color}"/><path d="M3 3H${width-3}" stroke="white" opacity=".6" stroke-width="2"/></g>`}
+ function shapePath(b,h){return `M0 0H${b}V${h}H0Z`}
+ function jar(x,b,W,H,C,L,steps,marks=true,over=false){
+ let y=b-H*L/C,u=x-W/2,r=x+W/2;
+ let svg=`<path d="M${u} ${b-H-(over?24:8)}V${b}H${r}V${b-H-(over?24:8)}" fill="url(#glass)" stroke="#d4f1ef" stroke-width="3"/>`;
+ if(L>0)svg+=`<path d="M${u+2} ${y-4}Q${x} ${y+4} ${r-2} ${y-4}V${b-2}H${u+2}Z" fill="url(#aqua)" opacity=".85"/>`;
+ if(marks)for(let j=0;j<=steps;j++){let Y=b-j*H/steps;svg+=`<path d="M${u} ${Y}h${j%5===0?18:9}" stroke="#fff9dd" stroke-width="1.6"/>`+(j%5?'':T(u-23,Y+5,n(j*C/steps),'#fff9dd',14))}
+ return svg
+ }
+ if(w){
+ s+=T(221,35,'Digitalwaage  ·  max. '+cap+' g')+`<rect x="61" y="185" width="320" height="94" rx="18" fill="#eeeade"/><rect x="88" y="167" width="266" height="19" rx="6" fill="#adbfba"/><rect x="118" y="202" width="205" height="54" rx="8" fill="#182e2d"/>`+T(220,238,too?'OL':value.toFixed(1).replace('.',',')+' g',too?'#ff8b79':'#a9f5c7',27);
+ if(load==='sample')s+=obj(221,bowl?156:166,a.a*20,a.h*20);
+ if(load==='mass')s+='<g transform="translate(0 '+(bowl?1:12)+')"><path d="M182 155V96H207V81H235V96H260V155Z" fill="#d8ae5b"/>'+T(221,132,'100 g','#163b33')+'</g>';
+ if(bowl)s+='<path d="M112 123L144 164H298L330 123Z" fill="#9ad7e166" stroke="#d8f6f7" stroke-width="3"/>';
+ s+=T(220,311,'Tara  '+n(tare)+' g')
+ }else if(o||z){
+ let x=o?120:183,W=o?172:diam*23,b=277,H=210,level=b-v.level/size*H,fx=314;
+ s+=T(x,30,o?'Überlauf · 400 ml':'ml');
+ s+=jar(x,b,W,H,size,v.level,size===250?25:50,z,o);
+ if(inside){
+ let h=a.h*H*Math.PI*diam*diam/(4*size),Y=v.floating?level+h*a.rho:b-1;
+ if(forced)s+=`<path d="M${x} 12V${Y-h}" stroke="#e1b05f" stroke-width="4"/>`;
+ s+=obj(x,Y,a.a/diam*W,h)
+ }
+ if(z){
+ s+=T(345,66,'1 Teilstrich',undefined,14)+T(345,88,n(size/(size===250?25:50))+' ml');
+ if(water)s+=`<path d="M${x+W/2-13} ${level}H307" stroke="#ffcc72" stroke-dasharray="4 3" stroke-width="2"/><path d="M307 ${level}l12 -6v12Z" fill="#ffcc72"/>`
+ }else{
+ s+='<path d="M205 67H245L314 92V112" fill="none" stroke="#bad8d5" stroke-width="12"/><path d="M205 67H245L314 92V112" fill="none" stroke="#376960" stroke-width="7"/>';
+ if(hasCup){
+ let c=under?fx:399;s+=jar(c,b,56,126,catchCap,caught,catchCap===5?10:catchCap===100?20:25,true);
+ s+=T(c,136,'ml')
+ }
+ if(anim==='floor'||anim==='glass'||anim==='excess')s+=`<path class="jet" d="M314 111V${under?277-caught*126/catchCap:290}" stroke="#79e3ff" stroke-width="5"/>`;
+ }
+ if(anim==='rim'||anim==='excess')s+=`<path class="jet" d="M${o?342:x+W/2} ${o?151:67}q22 -9 22 17V287" stroke="#79e3ff" stroke-width="5" fill="none"/>`;
+ if(spill>0)s+=`<ellipse cx="314" cy="290" rx="${Math.min(96,27+spill*2)}" ry="8" fill="#78d8ef"/><ellipse cx="250" cy="299" rx="11" ry="3" fill="#8de5fa"/>`;
+ s+=T(220,320,scale?(o?'Aufgefangen  ':'Pegel  ')+n(value)+' ml':spill?'Wasser auf dem Tisch':o?(under?'Gefäß untergestellt':'Auslauf frei'):'Auf Augenhöhe ablesen','#ffdf9a')
+ }else{
+ s+=T(220,34,a.type+' · Draufsicht');
+ s+=`<path transform="translate(135 62)" d="${a.area<a.a*a.a?'M0 0H85V85H170V170H0Z':'M0 0H170V170H0Z'}" fill="${a.color}"/>`;
+ for(let j=0;j<=10*a.a;j++)s+=`<path d="M${135+170*j/(10*a.a)} 238v${j%5?7:15}" stroke="white"/>`;
+ s+=T(220,274,n(a.a)+' cm')+T(220,315,scale?n(a.V)+' cm³':'Höhe '+n(a.h)+' cm')
+ }
+ return s+'</svg>'
+}
+function run71(host,a,i){
+ const acc=i===27,end=acc?3:12,max=acc?4.5:24,parts=acc?45:24,major=acc?5:4,
+ distance=x=>versuchsmodelle[i][4](x,v),X=s=>48+s*420/max;
+ host.innerHTML='<ff-run71 style="display:block;width:100%"></ff-run71>';
+ let root=host.firstChild.attachShadow({mode:'open'}),q=id=>root.getElementById(id);
+ const grid=(y,up)=>Array.from({length:parts+1},(_,j)=>{
+ let u=48+420*j/parts,large=j%major===0;
+ return `<path d="M${u} ${y}v${(up?-1:1)*(large?17:9)}" stroke="#23443f" stroke-width="${large?2.5:1.5}"/>${large?`<text x="${u}" y="${y+(up?-24:34)}" text-anchor="middle" fill="#164740" font-weight="700" font-size="${acc?16:19}">${num70(j*max/parts)}</text>`:''}`}).join('');
+ root.innerHTML=`<style>${css69}#film{background:#f8faf2;color:#144537;border:1px solid #aac2b1;border-radius:16px;padding:10px;display:grid;gap:8px}#film svg{display:block;width:100%}dialog{border:none;background:none;width:min(94vw,850px);padding:0;max-height:96vh}dialog::backdrop{background:#0b2021cc}#chart{max-height:260px}#read{font-variant-numeric:tabular-nums}#film button{padding:7px}.line label{font-size:.9rem}</style>
+ <div id="film"><div class="line"><label>${acc?'Beschleunigung':'Geschwindigkeit'} <select id="vel">${Array.from({length:acc?10:19},(_,i)=>`<option value="${(i+(acc?1:2))/10}">${num70((i+(acc?1:2))/10)} ${acc?'m/s²':'m/s'}</option>`).join('')}</select></label><button id="zoom">Vergrößern</button></div>
+ <div class="readout" id="read"></div><label style="display:flex;align-items:center;gap:8px;font-size:.95rem"><input type="checkbox" id="blind72"> Weg selbst ablesen</label>
+ <svg viewBox="0 0 516 268" aria-label="Fahrbahn und Maßband mit identischer Meterskala">
+ <rect x="9" y="76" width="498" height="10" rx="4" fill="#23453f"/>
+ <g id="car"><rect x="-32" y="30" width="64" height="30" rx="7" fill="#8c1f41"/><rect x="-19" y="13" width="38" height="20" rx="4" fill="#94aca9"/>
+ ${[-20,20].map(j=>`<circle cx="${j}" cy="66" r="10" fill="#143834"/><path class="wheel" d="M${j-6} 66h12M${j} 60v12" stroke="#b3d6c9" stroke-width="2"/>`).join('')}
+ <path d="M-7 48H7L0 76Z" fill="#ffc346"/></g>
+ ${grid(89,false)}<text x="488" y="123" fill="#23443f">m</text>
+ <g id="dots"></g><rect x="5" y="163" width="506" height="99" rx="13" fill="#f3eddb" stroke="#37605b" stroke-width="2"/>${grid(211,true)}
+ <text x="488" y="187" fill="#23443f">m</text><path d="M48 211H468" stroke="#23443f" stroke-width="2"/>
+ <g id="needle"><path d="M0 211l-8 22H8Z" fill="#902248"/><path d="M0 86V208" stroke="#8c1f41" stroke-dasharray="3 4" opacity=".45"/></g></svg>
+ <div class="line"><button class="primary" id="run">Start</button><button id="reset">Zurück auf 0</button><select id="speed72" aria-label="Wiedergabetempo"><option value="1">Echtzeit</option><option value=".5">½ Tempo</option><option value=".25">¼ Tempo</option></select><button id="step">Nächste volle Sekunde</button></div>
+ <p>Zwei benachbarte Striche liegen ${acc?'0,1 m':'1 m'} auseinander. Der erste Punkt markiert den Start. Jede volle Sekunde kommt an der Position des Wagens ein Punkt hinzu.</p>
+ <div id="exercise72" hidden><label>Weg in m <input id="answer72" inputmode="decimal" style="width:7em"></label> <button id="check72">Prüfen</button><div id="result72" role="status"></div></div><details><summary>Weg-Zeit-Diagramm</summary><svg id="chart" viewBox="0 -10 382 210"><path d="M38 10V170H329" fill="none" stroke="#183e35" stroke-width="2"/>${Array.from({length:7},(_,i)=>`<text x="${38+i*24*2}" y="187" text-anchor="middle">${num70(i*end/6)}</text>`).join('')}${Array.from({length:acc?10:7},(_,i)=>`<text x="31" y="${175-i*150/(acc?9:6)}" text-anchor="end">${num70(i*(acc?.5:4))}</text>`).join('')}<text x="5" y="4">s / m</text><text x="342" y="187">t / s</text><path id="curve" stroke="#12624c" stroke-width="2"/><g id="markers"></g></svg></details></div><dialog id="dialog"></dialog>`;
+ let raf=0,t=0,last=0,stamp='',v=1,playing=false,film=q('film'),dlg=q('dialog');
+ q('blind72').onchange=()=>{pause();q('exercise72').hidden=!q('blind72').checked;paint()};
+ q('check72').onclick=()=>{
+ pause();let a=q('answer72').value.trim().replace(',','.'),m=distance(t),ok=a&&Number.isFinite(+a)&&Math.abs(+a-m)<=(acc?.05:.5)+1e-8;
+ let r=q('result72');r.style.background=ok?'#d1f6df':'#ffe6e3';r.style.color=ok?'#0c5339':'#7a1835';r.style.padding='9px';r.textContent=ok?'Richtig abgelesen. Modellwert ≈ '+zahl(gerundet(m))+' m.':'Lies unter der gelben Spitze ab. Ein Abstand entspricht '+(acc?'0,1 m.':'1 m.')};
+ let memo72='';
+ function paint(){
+ let s=distance(t),x=X(s),time=Math.floor(t*100+1e-8)/100;
+ q('car').setAttribute('transform','translate('+x+' 0)');q('needle').setAttribute('transform','translate('+x+' 0)');
+ root.querySelectorAll('.wheel').forEach((e,i)=>e.setAttribute('transform',`rotate(${s*420/max/10*180/Math.PI} ${i?20:-20} 66)`));
+ q('curve').setAttribute('d',`M38 170${acc?"Q"+(38+t*144/end)+" 170 ":"L"}${38+t*288/end} ${170-s*150/max}`);
+ if(memo72!==time+'-'+v){memo72=time+'-'+v;q('answer72').value='';q('result72').textContent='';q('result72').removeAttribute('style')}
+ q('read').innerHTML=`<span>t = ${num70(time)} s</span><span>${q('blind72').checked?'s = ?':'s ≈ '+zahl(gerundet(distance(time)))+' m'}</span>`;
+ if($('#serie17'))$('#serie17').hidden=q('blind72').checked;
+ let k=Math.floor(t);if(stamp!==v+'-'+k){
+ stamp=v+'-'+k;
+ if(playing&&$('#serie17')){a.w.a=k;a.w.b=v;setze('#serie17',probe17(i,a))}
+ const dots=(fn)=>Array.from({length:k+1},(_,j)=>`<circle cx="${fn(j)[0]}" cy="${fn(j)[1]}" r="${acc?Math.min(3.2,v*21):Math.min(3.2,8*v)}" fill="#8c1f41"/>`).join('');
+ q('dots').innerHTML=dots(j=>[X(distance(j)),144]);q('markers').innerHTML=dots(j=>[38+j*288/end,170-distance(j)*150/max])
+ }
+ }
+ function pause(){
+ playing=false;cancelAnimationFrame(raf);q('run').textContent=t>=end?'Neu starten':t?'Weiter':'Start';q('vel').disabled=false;
+ t=Math.floor(t*100+1e-8)/100;a.w.a=t;a.w.b=v;paint();
+ if($('#abweichung'))$('#abweichung').textContent='';
+ if($('#serie17'))setze('#serie17',probe17(i,a));sichereBald()
+ }
+ function tick(now){if(!playing)return;t=Math.min(end,t+Math.max(0,now-last)*Number(q("speed72").value)/1000);last=now;paint();if(t>=end)pause();else raf=requestAnimationFrame(tick)}
+ q('run').onclick=()=>{stamp='';if(playing){pause();return}if(t>=end)t=0;last=performance.now();playing=true;q('vel').disabled=true;q('run').textContent='Pause';paint();raf=requestAnimationFrame(tick)};
+ q('reset').onclick=()=>{t=0;pause();paint()};q('step').onclick=()=>{t=Math.min(end,Math.floor(t)+1);pause();paint()};
+ q('vel').onchange=e=>{v=+e.target.value;t=0;pause();paint()};
+ q('zoom').onclick=()=>{if(dlg.open)dlg.close();else{dlg.append(film);q('zoom').textContent='Schließen';dlg.showModal()}};
+ dlg.onclose=()=>{root.prepend(film);q('zoom').textContent='Vergrößern'};
+ const stop=()=>{if(playing)pause()};const hide=()=>{if(document.hidden)stop()};
+ document.addEventListener('visibilitychange',hide);const before=e=>{if(!e.composedPath().includes(film))stop()};document.addEventListener('click',before,true);
+ aufraeumen.push(()=>{cancelAnimationFrame(raf);document.removeEventListener('click',before,true);document.removeEventListener('visibilitychange',hide)});
+ function male(){playing=false;cancelAnimationFrame(raf);t=Math.max(0,Math.min(end,a.w.a));v=a.w.b;q('vel').value=v;pause();paint()}
+ male();return {male}
+}
+
+
 weg('raum/:n?',p=>{
- const j=+p.n-1,base={bereich:'se',klasse:'lab49',titel:'Physikraum',zurueck:'#/se'};
- if(!devices49[j])return {...base,inhalt:html`<h1>Virtueller Physikraum</h1><a class="knopf haupt" href="#/stromkasten">Stromkasten · eigene Schaltung bauen</a><p>Wähle ein Gerät. Richte es ein, lies selbst ab und sammle deine Messungen.</p><div class="hub49">${devices49.map(([k,n,t,q],a)=>tile58('d'+a,'#/raum/'+(a+1),ort(k),t))}</div>`};
+ const j=+p.n-1,base={bereich:'werk',klasse:'lab49 werk69 benchold',titel:'Schülerlabor',zurueck:'#/'};
+ if(!devices49[j])return scene71('Schülerlabor',el=>shop71(el,-1));
  let w=initial49()[j],raf,last=0,automatic=false,attempt=0;
  const [k,n,t,q,limit,research]=devices49[j],key=j+1,rows=((S.notiz49??={})[j]??=[]),heads=['Aufbau','Größe','Ablesung','Modell','Einheit'];
  const names=['Gewichtskraft','Füllstand','Anzeige','Bildweite','Periodendauer'];
@@ -10928,7 +11906,7 @@ weg('raum/:n?',p=>{
  };
  mount66(el,j,w,update,draw);update()
  }
- return {...base,titel:t,zurueck:'#/raum',inhalt:html`<a href="#/raum">← Geräte wechseln</a><h1>${t}</h1><p>${q}</p>
+ return {...base,titel:t,zurueck:'#/raum',inhalt:html`<a href="#/raum">← Schülerlabor</a>${j===3?html`<a class="knopf haupt" href="#/optikbank">Freie optische Bank öffnen</a>`:''}<h1>${j===0?'Kalibrierplatz · Federkraftmesser':t}</h1>${j===0?html`<a href="#/kraft" class="knopf haupt">Gegenstände selbst anhängen</a>`:''}<p>${q}</p>
  ${j===2?html`<a class="knopf zart" href="#/stromkasten">Stromkasten öffnen</a>`:''}${plan66(j)}<div id="desk49" class="box49">${j===2?html`<div id="toggle661" role="group" aria-label="Darstellung des Stromkreises"><button type="button" aria-pressed="true" data-look="0">Geräteansicht</button><button type="button" aria-pressed="false" data-look="1">Schaltplan</button></div>
  <div id="electron662"><button type="button" class="knopf" id="plug67" hidden>Anschlüsse einblenden</button><div class="modes662"><label><input id="dots662" type="checkbox"> Elektronen</label><label id="bothLabel662" hidden><input id="both662" type="checkbox"> A und V</label><button type="button" class="knopf" id="pause662">Pause</button></div>
  <div class="modes662"><b id="minus67" hidden>− → +</b><button type="button" class="knopf" id="demo662">Beispiel laden</button><button type="button" class="knopf" id="power662">Schließen</button></div>
@@ -11335,7 +12313,7 @@ document.head.appendChild(cf)};
 choice();TU.ff42off=()=>{if(on)location.reload()};
 TU.ff42=(el,name)=>{
  if(!Object.hasOwn(pages,name))return;
- oeffneBlatt({titel:name,inhalt:roh('<div class="ff42txt" lang="de">'+pages[name]+'<small>Fun mit Funken · V68.0 · Stand 01.01.2027</small></div>'),breit:true});
+ oeffneBlatt({titel:name,inhalt:roh('<div class="ff42txt" lang="de">'+pages[name]+'<small>Fun mit Funken · V72.0 · Stand 01.01.2027</small></div>'),breit:true});
  if(name==='Datenschutz'&&target35){let a=document.createElement('a');a.textContent='Hinweise der Schule zur Gruppenauswertung';a.href=window.FUNKEN_INFO;a.target='_blank';a.rel='noopener noreferrer';document.querySelector('.ff42txt')?.prepend(a)}
  choice()
 };
