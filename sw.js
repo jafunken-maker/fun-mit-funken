@@ -1,6 +1,6 @@
 const base=self.registration.scope;
 const prefix='funken:'+base+':';
-const version=prefix+'58.0';
+const version=prefix+'68.0';
 const assets=['index.html','statistik.js','180.png','192.png','512.png','manifest.webmanifest'].map(path=>new URL(path,base).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(cache=>cache.addAll(assets.map(url=>new Request(url,{cache:'reload'}))))));
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
