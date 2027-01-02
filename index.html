@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fun mit Funken · V78.0</title>
+<title>Fun mit Funken · V79.0</title>
 <meta name="description" content="Physik für die Klassen 6 bis 10 an Oberschulen in Sachsen. Nach dem ersten Laden offline nutzbar. Lernstände werden lokal gespeichert.">
 <meta name="theme-color" content="#f3f5ef">
 <meta name="color-scheme" content="light dark">
@@ -1547,7 +1547,7 @@ function zeige() {
   if (!a) a = { titel: 'Seite nicht gefunden', inhalt: html`<h1>Diese Seite gibt es nicht</h1><p><a class="knopf" href="#/">Zur Startseite</a></p>` };
   if (a.umleiten) return gehe(a.umleiten, { ersetzen: true });
   aktuell = a;
-  document.title = (a.titel ? a.titel + ' · ' : '') + 'Fun mit Funken · V78.0';
+  document.title = (a.titel ? a.titel + ' · ' : '') + 'Fun mit Funken · V79.0';
   document.body.className = [a.fokus && 'fokus', a.breit && 'breit', a.klasse].filter(Boolean).join(' ');
   setze('#kopf',[a.oben || kopfzeile(a),html`<button class="lex49" type="button" data-tu="lex14" title="Glossar A–Z" aria-label="Glossar A–Z">A–Z</button>`]);
   setze('#inhalt', [
@@ -1581,7 +1581,7 @@ function kopfzeile(a) {
   const werkzeuge = html`<a class="rund" href="#/stand" aria-label="Lernstand" title="Lernstand">${icon("stand")}</a><a class="rund" href="#/suche" aria-label="Suchen">${icon('suche')}</a
     ><button class="rund" data-tu="einstellungen" aria-label="Einstellungen">${icon('regler')}</button>`;
   if (!a.zurueck)
-    return html`<a class="marke" href="#/">${icon('marke')}<span>Fun mit Funken<small>Physik 6–10 · Jakob Funken · V78.0</small></span></a
+    return html`<a class="marke" href="#/">${icon('marke')}<span>Fun mit Funken<small>Physik 6–10 · Jakob Funken · V79.0</small></span></a
       ><span class="lueckenbuesser"></span>${werkzeuge}`;
   return html`<button class="rund" data-tu="zurueck:${a.zurueck.replace(/:/g, '')}" aria-label="Zurück">${icon('zurueck')}</button
     ><b class="kopftitel">${a.kopf || a.titel}</b>${a.werkzeug || ''}${werkzeuge}`;
@@ -4013,7 +4013,7 @@ const einstellungen = () => html`<div class="einstellung">${klassenwahl(S.klasse
   <div class="einstellung"><span class="feldname">Darstellung</span>${pillen([['auto', 'Wie das Gerät'], ['hell', 'Hell'], ['dunkel', 'Dunkel']], S.thema || 'auto', 'thema', 'Darstellung')}</div>
   <div class="einstellung"><span class="feldname">Schrift</span>${pillen([[0, 'Normal'], [1, 'Groß']], S.schrift || 0, 'schrift', 'Schrift')}</div>
   <div class="zeilen">${zeile({ href: '#/stand/daten', symbol: 'laden', titel: 'Lernstand sichern oder laden', text: 'Für ein anderes Gerät oder als Reserve' })}</div>
-  <div class="ff42links" role="group" aria-label="Informationen zur App"><button type="button" data-tu="lex14">Glossar A–Z</button><button type="button" data-tu="ff42:Impressum">Impressum</button><button type="button" data-tu="ff42:Datenschutz">Datenschutz</button><button type="button" data-tu="ff42:Rechtliches">Rechtliches</button></div><p class="leise">Fun mit Funken · V78.0 · Jakob Funken</p>`;
+  <div class="ff42links" role="group" aria-label="Informationen zur App"><button type="button" data-tu="lex14">Glossar A–Z</button><button type="button" data-tu="ff42:Impressum">Impressum</button><button type="button" data-tu="ff42:Datenschutz">Datenschutz</button><button type="button" data-tu="ff42:Rechtliches">Rechtliches</button></div><p class="leise">Fun mit Funken · V79.0 · Jakob Funken</p>`;
 TU.einstellungen = () => {
   const neu = () => {
     setze('.blattinhalt', einstellungen());
@@ -10206,9 +10206,58 @@ try {
 
 
 
+function pair79(){
+ let d=[],add=(a,b,k='w',v=0)=>d.push({a,b,k,v});
+ for(let i=1;i<7;i++){add(i+9,i+10);add(i+45,i+46)}
+ for(let i of [1,4,7])for(let y=1;y<5;y++){
+ let a=y*9+i;
+ if(y!==2)add(a,a+9);
+ else if(i===1)add(a,a+9,'dc',3);
+ else d.push({a,b:a+9,k:'lamp',rating79:i===4?3:6,v:i===4?30:60})
+ }
+ return d
+}
+function lamps79(d,r){
+ let n=0;
+ return d.map((b,j)=>{
+ if(b.k!=='lamp')return '';
+ let u=Math.abs(r?.u?.[j]),i=Math.abs(r?.current?.[j]),un=b.rating79||6;
+ return `<div style="padding:6px 10px;border-left:4px solid #c99445;margin:5px 0"><b>L${++n}</b>${b.curve?'':` <button data-lamp79="${j}" style="font-size:.87em">Lampe ändern</button>`} · ${b.curve?'Kennlinie SE 19':'Uₙ = '+num67(un)+' V · R = '+num67(b.v)+' Ω'}${b.burn69?' · defekt':!Number.isFinite(u+i)?'':'<br>U = '+num67(u)+' V · I = '+num67(i*1000)+' mA'+(b.curve?'':u<1e-6?' · aus':Math.abs(u-un)<1e-5?' · Nennbetrieb':u<un?' · unter Nennspannung':' · Überspannung')}</div>`
+ }).join('')
+}
+function render79(d,r){
+ let n=0,wire='',parts='',pins=new Set(),txt=(x,y,s,c='#153932',size=10)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="${size}" font-weight="700">${s}</text>`;
+ d.forEach((b,j)=>{
+ let [x,y]=xy67(b.a),[z,w]=xy67(b.b),k=b.k,cx=(x+z)/2,cy=(y+w)/2,t=x===z,angle=Math.atan2(w-y,z-x)*180/Math.PI;
+ pins.add(b.a);pins.add(b.b);
+ if(k==='tr'){pins.add(b.a+1);pins.add(b.b+1)}
+ let path=`M${x} ${y}L${z} ${w}`;
+ wire+=`<path d="${path}" stroke="#162b30" stroke-width="6"/><path d="${path}" stroke="#658481" stroke-width="2"/>`;
+ if(k==='w')return;
+ let u=Math.abs(r?.u?.[j]||0),i=Math.abs(r?.current?.[j]||0),v=b.v,
+ plate='<rect x="-24" y="-19" width="48" height="40" rx="6" fill="#132f35"/><rect x="-24" y="-21" width="48" height="38" rx="6" fill="#305253"/>',
+ part=plate;
+ if(k==='lamp'){
+ let f=b.burn69||!i?0:Math.min(1.3,u/(b.curve?12:b.rating79||6));
+ part+=`<circle cy="-4" r="31" fill="url(#lit79)" opacity="${Math.min(1,f**1.7)}"/><path d="M-7 8C-7 2 -15 2 -15 -9A15 15 0 0 1 15 -9C15 2 7 2 7 8Z" fill="${b.burn69?'#605658':'url(#glass79)'}" stroke="#f8ffff"/><circle cy="-8" r="14" fill="#ffe482" opacity="${Math.min(1,f*f)}"/><path d="M-4 7L-6 -9l3 3${b.burn69?'m6 0':' 3 -3 3 3'}l3 -3L4 7" fill="none" stroke="${f>.65?'#fff':'#9e4623'}" stroke-width="1.7"/><path d="M-8 8h16m-16 3h16" stroke="#aec4c1" stroke-width="2"/>${txt(0,20,'L'+(++n),'white',9)}`
+ }else if(['dc','pv','ac','gen'].includes(k)){
+ part+='<rect x="-20" y="-12" width="40" height="21" rx="3" fill="#c6efc8"/>'+txt(0,2,num67(v)+' V')+txt(0,16,({dc:'DC',pv:'Solar',ac:'AC',gen:'Generator'})[k],'white',8);
+ if(k==='dc'||k==='pv')part+=`<g transform="rotate(${angle})"><circle cx="-24" r="4" fill="#f45357"/><circle cx="24" r="4" fill="#111"/></g>`+txt((x-cx)*.73-((y-cy)?10:0),(y-cy)*.73+((y-cy)?3:-6),'+','#94213e',13)
+ }else if(k==='s')part+=`<g transform="rotate(${angle})"><path d="M-16 0H16" stroke="#162d2d" stroke-width="9"/><path d="M-16 0L16 ${v?0:-14}" stroke="#eac88b" stroke-width="5"/><circle cx="16" cy="${v?0:-14}" r="5" fill="#c73356"/></g>`;
+ else if(['r','heat','wire'].includes(k))part=`<g transform="rotate(${angle})"><rect x="-18" y="-9" width="36" height="18" rx="6" fill="#edc583" stroke="#8f643a"/>${txt(0,3,k==='r'?num67(v)+' Ω':k==='heat'?'Heizung':'Draht','#442d1a',8)}</g>`;
+ else if(['coil','ind','tr'].includes(k)){
+ let coils='<rect x="-18" y="-9" width="36" height="18" rx="3" fill="#884123"/>'+Array.from({length:8},(_,l)=>`<rect x="${-16+l*4}" y="-11" width="3" height="22" rx="1.5" fill="#f1a359"/>`).join('');
+ part=k==='tr'?`<path d="M0 -21H64V21H0Z" fill="none" stroke="#526267" stroke-width="9"/><path d="M64 -32V32" stroke="#223839" stroke-width="4"/><g transform="rotate(90)">${coils}</g><g transform="translate(64 0) rotate(90)">${coils}</g>`:`<g transform="rotate(${angle})">${coils}</g>`;
+ }else if(['v','a','ohm'].includes(k))part+=`<rect x="-21" y="-14" width="42" height="17" rx="2" fill="#c1dfb5"/>${txt(0,-2,r?.u&&k!=='ohm'?num67(k==='a'?i*1000:u):'—','#153932',8)}${txt(0,14,{v:'V',a:'mA',ohm:'Ω'}[k],'white')}`;
+ else part+=`<g transform="rotate(${angle})" stroke="white" fill="none" color="white" stroke-width="2">${symbol67(k,v,k==='led'&&i>.00001)}</g>`;
+ parts+=`<g transform="translate(${cx} ${cy})"><title>${kit67[k][0]}</title>${part}</g>`
+ });
+ return `<svg viewBox="0 0 576 452" width="100%" role="img" aria-label="Versuchsaufbau mit denselben Verbindungen wie auf dem Steckbrett"><defs><pattern id="grid79" width="64" height="64" patternUnits="userSpaceOnUse"><circle cx="32" cy="34" r="4" fill="#bccbc1"/></pattern><radialGradient id="lit79"><stop stop-color="#fff"/><stop offset=".55" stop-color="#ffce50"/><stop offset="1" stop-color="#ffbb42" stop-opacity="0"/></radialGradient><linearGradient id="glass79"><stop stop-color="#98bdc6"/><stop offset=".26" stop-color="#fff"/><stop offset="1" stop-color="#95b6b9"/></linearGradient></defs><rect width="576" height="452" rx="16" fill="#eff3eb"/><rect width="576" height="452" fill="url(#grid79)"/>${wire}${parts}${[...pins].map(p=>{let [x,y]=xy67(p);return `<circle cx="${x}" cy="${y}" r="5" fill="#233938" stroke="#b6965b" stroke-width="2"/>`}).join('')}${d.length?'':txt(288,222,'Setze zuerst Bauteile auf das Steckbrett.','#184637',16)}</svg>`
+}
+
 const kit67={
  w:['Leitung'],s:['Schalter',1,'Geschlossen',0,1,1],dc:['Gleichspannungsquelle',3,'Elektrische Spannung in V',0,12,.5],
- lamp:['Glühlampe',60,'Betriebswiderstand in Ω',10,500,10],r:['Widerstand',100,'Elektrischer Widerstand in Ω',1,10000,1],
+ lamp:['Glühlampe',60,'Betriebswiderstand in Ω',10,500,1],r:['Widerstand',100,'Elektrischer Widerstand in Ω',1,10000,1],
  a:['Strommessgerät'],v:['Spannungsmessgerät'],pot:['Stellwiderstand',200,'Elektrischer Widerstand in Ω',10,2000,10],
  d:['Siliciumdiode'],led:['Leuchtdiode'],photo:['Fotodiode',70,'Beleuchtung in %',0,100,5],
  pv:['Solarzelle',100,'Beleuchtung in %',0,100,5],ldr:['Fotowiderstand',100,'Beleuchtungsstärke in lx',10,1000,10],
@@ -10233,7 +10282,7 @@ function symbol67(k,v,lit=false){
  if(k==='lamp')return leads(13)+ring(13,lit==='out'?'#9baba7':lit?'rgba(255,173,10,'+Math.min(1,lit)+')':'none')+l(-9,-9,9,9)+l(-9,9,9,-9);
  if(['v','a','gen','motor','ac','ohm'].includes(k))return leads(14)+ring(14)+t(0,5,({v:'V',a:'A',gen:'G',motor:'M',ac:'∼',ohm:'Ω'})[k]);
  if(['d','led','photo'].includes(k))return leads(9)+`<path d="M-9 -10L9 0L-9 10Z" fill="${lit?'#f5694b':'none'}"/>`+l(9,-11,9,11)+(k==='led'?out:k==='photo'?input:'');
- if(k==='coil'||k==='ind')return leads(16)+'<path d="M-16 0q4 -15 8 0t0 0q4 -15 8 0q4 -15 8 0q4 -15 8 0"/>'+(k==='ind'?t(0,16,'ind',10):'');
+ if(k==='coil'||k==='ind')return leads(16)+'<path d="M-16 0q4 -15 8 0q4 -15 8 0q4 -15 8 0q4 -15 8 0"/>'+(k==='ind'?t(0,16,'ind',10):'');
  if(k==='tr')return '<path d="M0 -32V-20q19 5 0 10q19 5 0 10q19 5 0 10q19 5 0 10V32 M64 -32V-20q-19 5 0 10q-19 5 0 10q-19 5 0 10q-19 5 0 10V32 M28 -23V23M36 -23V23"/>';
  return leads(15)+rect+(k==='ldr'?input:k==='pot'?'<path d="M-18 17L18 -17m-9 2 9 -2 -3 9"/>':k==='ntc'?'<path d="M-20 14H-12L14 -13"/>'+t(1,-12,'−ϑ',10):'')
 }
@@ -10442,12 +10491,12 @@ function draw67(list,edit=false,hot=-1,result=null,dots=false,values=false){
  for(let k of b.k==='tr'?[a,z,a+1,z+1]:[a,z]){used.add(k);degree[k]=(degree[k]||0)+1}
  let active=edit&&hot===j;
  if(active)parts+=`<rect x="${cx-(t?21:30)}" y="${cy-(t?30:21)}" width="${b.k==='tr'?106:t?42:60}" height="${t?60:42}" rx="7" stroke="none" fill="#f3dbb7"/>`;
- parts+=`<g color="${active?'#821f42':'#143f37'}" transform="translate(${cx} ${cy}) rotate(${t?90:0})"><title>${kit67[b.k][0]}</title><g transform="${b.k==='tr'?'rotate(-90)':dir<0?'scale(-1 1)':'translate(0 0)'}">${symbol67(b.k,b.v,b.k==='led'?current>.00001:b.k==='lamp'&&(b.burn69?'out':Math.abs(current)>.00001?(Math.abs(result.u[j])/(b.curve?12:6))**1.8:0)).replace(/<text.*?<\/text>/,m=>(t||dir<0)&&['a','v','motor','gen','ohm','ac'].includes(b.k)?'':m)}</g></g>`;
+ parts+=`<g color="${active?'#821f42':'#143f37'}" transform="translate(${cx} ${cy}) rotate(${t?90:0})"><title>${kit67[b.k][0]}</title><g transform="${b.k==='tr'?'rotate(-90)':dir<0?'scale(-1 1)':'translate(0 0)'}">${symbol67(b.k,b.v,b.k==='led'?current>.00001:b.k==='lamp'&&(b.burn69?'out':Math.abs(current)>.00001?(Math.abs(result.u[j])/(b.curve?12:(b.rating79||6)))**1.8:0)).replace(/<text.*?<\/text>/,m=>(t||dir<0)&&['a','v','motor','gen','ohm','ac'].includes(b.k)?'':m)}</g></g>`;
  if(t&&['a','v','motor','gen','ohm','ac'].includes(b.k)||dir<0&&['a','v','motor','gen','ohm','ac'].includes(b.k)){
  parts+=`<circle cx="${cx}" cy="${cy}" r="12" fill="#fffdf7" stroke="none"/><text x="${cx}" y="${cy+5}" font-size="15" font-weight="700" fill="#143f37" stroke="none" text-anchor="middle">${({a:'A',v:'V',motor:'M',gen:'G',ohm:'Ω',ac:'∼'})[b.k]}</text>`
  }
  if(values&&['r','lamp','dc','ac','gen','pot','heat'].includes(b.k)){
- let val=b.k==='lamp'&&b.curve?(result?.u?num67(20+20*Math.abs(result.u[j]))+' Ω':'R(U)'):num67(b.v)+(source67.includes(b.k)?' V':' Ω');
+ let val=b.k==='lamp'&&b.curve?(result?.u?num67(20+20*Math.abs(result.u[j]))+' Ω':'R(U)'):b.k==='lamp'?num67(b.rating79||6)+' V':num67(b.v)+(source67.includes(b.k)?' V':' Ω');
  vv.push(`<text x="${cx+(t?20:0)}" y="${cy+(t?5:b.k==='dc'?-21:-19)}" text-anchor="middle" fill="#822041" stroke="none" font-size="12" font-weight="700">${val}</text>`)
  }
  if(dots&&!result?.ambiguous&&!result?.AC&&Math.abs(current)>1e-7&&b.k==='w'){
@@ -10502,11 +10551,11 @@ const style67=`
 const list67=Object.keys(examples67).map(Number).sort((a,b)=>(a>99?a/10:a)-(b>99?b/10:b));
 function live67(el,id){
  const q=x=>el.querySelector('#'+x+'67'),safe=x=>esc(String(x)),choice=v=>q('template').value=String(v);
- let data=preset67(id),history=[],future=[],tool=ok71(2,'w')?'w':chosen71[2][0],edit=!id,hot=-1,on=false,flow=false,labels=false,cursor=0;
- const setNote=m=>q('prompt').textContent=m;
+ let data=preset67(id),history=[],future=[],tool=ok71(2,'w')?'w':chosen71[2][0],edit=!id,hot=-1,on=false,flow=false,labels=false,cursor=0;let real79=false;
+ const setNote=m=>q('prompt').textContent=m;q('lamps').onclick=e=>{let a=e.target.closest('[data-lamp79]');if(!a)return;real79=false;edit=true;hot=+a.dataset.lamp79;setNote('Wähle die Nennspannung für die markierte Lampe.');redraw();q('settings').scrollIntoView({block:'center'});el.querySelector('#rated79')?.focus({preventScroll:true})};
  const uid='funken.schaltung.v67';
  function valid(d){
- return Array.isArray(d)&&d.length<=110&&d.every(b=>b&&Object.hasOwn(kit67,b.k)&&typeof b.k==='string'&&[b.a,b.b].every(n=>Number.isInteger(n)&&n>=0&&n<63)&&[1,9].includes(Math.abs(b.a-b.b))&&(Math.abs(b.a-b.b)===9||Math.floor(b.a/9)===Math.floor(b.b/9))&&Number.isFinite(b.v)&&(!['ac','dc','gen'].includes(b.k)||Number.isInteger(b.v*2))&&(!kit67[b.k][2]||(b.v>=kit67[b.k][3]&&b.v<=kit67[b.k][4]))&&(!b.area||[.1,.25,.5,1].includes(+b.area))&&(b.k!=='tr'||b.b-b.a===9&&b.a%9<8))
+ return Array.isArray(d)&&d.length<=110&&d.every(b=>b&&(b.rating79===undefined||[1.5,3,6,12].includes(b.rating79))&&Object.hasOwn(kit67,b.k)&&typeof b.k==='string'&&[b.a,b.b].every(n=>Number.isInteger(n)&&n>=0&&n<63)&&[1,9].includes(Math.abs(b.a-b.b))&&(Math.abs(b.a-b.b)===9||Math.floor(b.a/9)===Math.floor(b.b/9))&&Number.isFinite(b.v)&&(!['ac','dc','gen'].includes(b.k)||Number.isInteger(b.v*2))&&(!kit67[b.k][2]||(b.v>=kit67[b.k][3]&&b.v<=kit67[b.k][4]))&&(!b.area||[.1,.25,.5,1].includes(+b.area))&&(b.k!=='tr'||b.b-b.a===9&&b.a%9<8))
  }
  function backup(){history.push(JSON.stringify(data));if(history.length>80)history.shift();future=[]}
  let hold68=false,moving68=false,burnTimer69;
@@ -10539,9 +10588,9 @@ function live67(el,id){
  if(b.k!=='lamp'||b.curve)return;
  if(b.burn69){comments.push('Glühlampe defekt · Der Stromweg ist unterbrochen. Zum Ersetzen die Berechnung stoppen.');return}
  if(!result?.u)return;
- let u=Math.abs(result.u[j]),rating=6;
- if(u>=rating*1.2&&q('fault').checked){poor.push(j);comments.push('Überlastung · 6-V-Lampe. Senke die elektrische Spannung.')}
- else if(u>0.0001&&u<rating)comments.push('Unter der Nennspannung · Die 6-V-Lampe leuchtet schwächer.');
+ let u=Math.abs(result.u[j]),rating=b.rating79||6;
+ if(u+1e-8>=rating*1.2&&q('fault').checked){poor.push(j);comments.push('Überlastung · '+num67(rating)+'-V-Lampe. Senke die elektrische Spannung.')}
+ else if(u>0.0001&&u<rating-1e-6)comments.push('Unter der Nennspannung · Die '+num67(rating)+'-V-Lampe leuchtet schwächer.');
  });
  if(poor.length)burnTimer69=setTimeout(()=>{poor.forEach(j=>data[j].burn69=true);redraw()},1800);
  q('fix').hidden=!data.some(b=>b.burn69);q('fix').disabled=on;
@@ -10564,8 +10613,8 @@ function live67(el,id){
  q('work').hidden=!result?.u;
  q('math').innerHTML=calc68(mapped,result);
  
- q('grid').innerHTML=draw67(data,edit,hot,result,flow,labels);
- q('edit').setAttribute('aria-pressed',edit);q('clean').setAttribute('aria-pressed',!edit);
+ q('grid').innerHTML=real79?render79(data,result):draw67(data,edit,hot,result,flow,labels);q('lamps').innerHTML=lamps79(data,result);q('real').setAttribute('aria-pressed',real79);for(let x of ['labels','flow'])q(x).parentElement.hidden=real79;
+ q('edit').setAttribute('aria-pressed',edit);q('clean').setAttribute('aria-pressed',!edit&&!real79);
  q('tray').hidden=!edit;q('layout').style.gridTemplateColumns=edit?'':'minmax(0,1fr)';
  q('edittools').hidden=!edit;
  q('undo').disabled=!history.length;q('redo').disabled=!future.length;
@@ -10581,6 +10630,8 @@ function live67(el,id){
  q('settings').innerHTML=`<b>${name}</b>　<button data-do="remove">Entfernen</button> ${['tr','w'].includes(b.k)?'':'<button data-do="flip">Umdrehen</button>'}`;
  if(b.k==='s')q('settings').innerHTML+=` <button data-do="switch">${b.v?'Schalter öffnen':'Schalter schließen'}</button>`;
  else if(b.k==='lamp'&&b.curve)q('settings').innerHTML+='<p>R = 20 Ω + 20 Ω/V · |U|. Für konstantes R eine neue Glühlampe einsetzen.</p>';
+ else if(b.k==='lamp')q('settings').innerHTML+=`<label style="display:block">Nennspannung <select id="rated79">${[1.5,3,6,12].map(u=>`<option value="${u}" ${(b.rating79||6)===u?'selected':''}>${num67(u)} V</option>`).join('')}</select></label><small>Die Auswahl setzt R für 0,1 A bei Nennspannung. Das Modell rechnet mit konstantem Betriebswiderstand.</small><details><summary>Betriebswiderstand ändern</summary><label>R in Ω <input type="number" id="val67" min="10" max="500" step="1" value="${b.v}"></label><p>Bei anderem Widerstand ändert sich die elektrische Stromstärke im Nennbetrieb.</p></details>`;
+
  else if(['dc','ac','gen'].includes(b.k))q('settings').innerHTML+='<p>Ändere die elektrische Spannung direkt unter dem Schaltplan.</p>';
  else if(field)q('settings').innerHTML+=`<label style="display:block;margin-top:8px">${field} <input id="val67" type="number" step="${step}" min="${min}" max="${max}" value="${b.v}" lang="de"></label><input id="range67" aria-label="${field}" type="range" min="${min}" max="${max}" step="${step}" value="${b.v}">`;
  if(b.k==='wire')q('settings').innerHTML+=`<label>Material <select id="mat67"><option value="0">Kupfer</option><option value="1" ${b.mat?'selected':''}>Konstantan</option></select></label><label> A in mm² <select id="area67">${[.1,.25,.5,1].map(x=>`<option value="${x}" ${(b.area||.25)==x?'selected':''}>${num67(x)}</option>`).join('')}</select></label>`;
@@ -10591,7 +10642,7 @@ function live67(el,id){
  q('topic').textContent=id?examples67[id][1]:'Wähle ein Schaltzeichen. Tippe auf die Strecke zwischen zwei Steckpunkten. Ein zweiter Tipp auf das Bauteil öffnet seine Einstellungen.';
  q('back').hidden=!id;q('back').href='#/versuch/'+(id>99?Math.floor(id/10):id)
  }
- function mode(v){edit=v;hot=-1;setNote(v?'Steckbrett · Ein Bauteil pro Strecke. Beim Transformator zwei benachbarte senkrechte Strecken freihalten.':'Schaltplan · Punkte kennzeichnen nur elektrische Verzweigungen.');redraw()}
+ function mode(v,real=false){real79=real;edit=v;hot=-1;setNote(real?'Aufbau · Zum Ändern zurück zum Steckbrett. Spezialbauteile sind als Symbolmodule dargestellt.':v?'Steckbrett · Ein Bauteil pro Strecke. Beim Transformator zwei benachbarte senkrechte Strecken freihalten.':'Schaltplan · Punkte kennzeichnen nur elektrische Verzweigungen.');redraw()}
  function refreshTool(){hot=-1;setNote(tool==='select'?'Tippe auf ein eingesetztes Bauteil.':tool==='erase'?'Tippe auf ein Bauteil oder eine Leitung zum Entfernen.':kit67[tool][0]+' · Tippe auf eine freie Strecke.');redraw()}
  const same=(x,y,a,b)=>x===a&&y===b||x===b&&y===a;
  const holds=(k,a,b)=>same(k.a,k.b,a,b)||k.k==='tr'&&(same(k.a+1,k.b+1,a,b)||same(k.a,k.a+1,a,b)||same(k.b,k.b+1,a,b));
@@ -10616,7 +10667,7 @@ function live67(el,id){
  };
  q('tiles').onclick=e=>{let b=e.target.closest('[data-k]');if(!b)return;tool=b.dataset.k;refreshTool()};
  q('settings').onchange=e=>{
- let b=data[hot];if(!b)return;
+ let b=data[hot];if(!b)return;if(e.target.id==='rated79'){backup();b.rating79=+e.target.value;b.v=b.rating79*10;delete b.burn69;redraw();return}
  if(e.target.id==='mat67'){backup();b.mat=+e.target.value}
  else if(e.target.id==='area67'){backup();b.area=+e.target.value}
  else {if(!e.target.value||!e.target.checkValidity()){setNote('Wähle einen gültigen Wert im angegebenen Einstellbereich.');return}backup();b.v=+e.target.value}
@@ -10629,7 +10680,8 @@ function live67(el,id){
  if(k==='switch')b.v=1-b.v;
  redraw()
  };
- q('edit').onclick=()=>mode(true);q('clean').onclick=()=>mode(false);
+ q('edit').onclick=()=>mode(true);q('clean').onclick=()=>mode(false);q('real').onclick=()=>mode(false,true);
+q('parallel').onclick=()=>{backup();id=0;choice(0);title();data=pair79();on=true;flow=false;q('flow').checked=false;mode(false,true);q('topic').textContent='Vergleiche die Helligkeit beider Lampen bei gleicher elektrischer Spannung. Zum Ändern im Steckbrett eine Lampe auswählen.'};
  q('select').onclick=()=>{tool='select';refreshTool()};q('delete').onclick=()=>{tool='erase';refreshTool()};
  q('flow').onchange=e=>{flow=e.target.checked;if(flow)on=true;redraw()};
  q('labels').onchange=e=>{labels=e.target.checked;redraw()};
@@ -10651,17 +10703,17 @@ function live67(el,id){
 weg('stromkasten/:nr?',p=>{
  const id=Object.hasOwn(examples67,+p.nr)?+p.nr:0;
  return {titel:'Stromkasten',bereich:'werk',klasse:'werk69 benchold',zurueck:'#/raum',inhalt:html`<section class="board67"><a href="#/raum">‹ Schülerlabor</a><h1>Stromkasten</h1><a class="knopf" href="#/kasten/strom">Material auswählen</a><a class="knopf zart" href="#/licht">Lampenprüfstand · Kurzschluss und Überlast</a>
- <div class="tools67"><select id="template67" aria-label="Versuchsaufbau"><option value="0">Leeres Steckbrett</option>${list67.map(n=>html`<option value="${n}">SE ${n>99?Math.floor(n/10):n} · ${examples67[n][0]}</option>`)}</select><button class="main67" id="load67">Aufbauen</button></div>
- <p id="topic67"></p><div class="tools67"><button id="edit67">Steckbrett</button><button id="clean67">Schaltplan</button><button id="plus67">Vergrößern</button></div>
+ <div class="tools67"><select id="template67" aria-label="Versuchsaufbau"><option value="0">Leeres Steckbrett</option>${list67.map(n=>html`<option value="${n}">SE ${n>99?Math.floor(n/10):n} · ${examples67[n][0]}</option>`)}</select><button class="main67" id="load67">Aufbauen</button></div><button id="parallel67">Beispiel · Zwei Lampen parallel</button><style>html:root body #settings67 :is(select,option,input:not([type=range])){color-scheme:light;background-color:#fff!important;color:#163d34!important;-webkit-text-fill-color:#163d34!important}html:root body #settings67 :is(button,select,input:not([type=range])):not(:disabled):is(:hover,:focus-visible){background:#084537!important;color:#fff!important;-webkit-text-fill-color:#fff!important;outline:2px solid #d59b44;outline-offset:1px}html:root body #settings67 button:enabled:is(:hover,:focus-visible) :is(span,small,b){color:#fff!important;-webkit-text-fill-color:#fff!important}</style>
+ <p id="topic67"></p><div class="tools67"><button id="edit67">Steckbrett</button><button id="clean67">Schaltplan</button><button id="real67">Aufbau</button><button id="plus67">Vergrößern</button></div>
  <div id="layout67" class="layout67"><div class="stage67">
- <div id="grid67" tabindex="0" aria-label="Steckbrett. Pfeiltasten wählen eine Strecke, Enter setzt das Bauteil ein."></div>
+ <div id="grid67" tabindex="0" aria-label="Steckbrett. Pfeiltasten wählen eine Strecke, Enter setzt das Bauteil ein."></div><div id="lamps67"></div>
  <div id="supply67"></div><div id="warning67" role="status"></div><button hidden id="fix67">Defekte Lampen ersetzen</button><div id="edittools67" class="tools67"><button id="select67">Auswählen</button><button id="delete67">Radierer</button><button id="undo67">Zurück</button><button id="redo67">Wiederholen</button></div>
  <div id="settings67"></div><div class="tools67"><button class="main67" id="go67">Schaltung prüfen</button><label><input type="checkbox" id="flow67"> Elektronen</label><label><input type="checkbox" id="labels67"> Werte</label></div>
  <div id="read67" class="read67" aria-live="polite"></div><details id="work67" hidden><summary>Modellwerte und Rechenwege</summary><small>Die Summe der elektrischen Teilspannungen entlang einer geschlossenen Masche ist mit Vorzeichen null. An Verzweigungen gilt ∑ I hinein = ∑ I heraus. Wir rechnen mit ungerundeten Werten. Die Anzeige ist gerundet. Bei Gleichstrom gilt die Bezugsrichtung des eingesetzten Bauteils. Bei Wechselstrom stehen hier Effektivwerte.</small><div id="math67"></div></details><p id="prompt67"  role="status"></p></div>
  <aside class="tray67" id="tray67"><label>Bauteile <select id="quick67" style="width:100%;margin-bottom:8px"></select></label><div id="tiles67"></div></aside></div>
  <details class="fold24"><summary>Aufbau speichern und teilen</summary>
  <div class="tools67"><button id="save67">Lokal speichern</button><button id="restore67">Lokal laden</button><button id="export67">Schaltplan als SVG</button><button id="json67">Bearbeitbare Datei</button><label>Datei öffnen <input type="file" id="open67" accept=".json"></label></div><p>Ein lokaler Speicherplatz pro Browser. Beim Speichern wird er ersetzt. Für weitere Aufbauten nutze die bearbeitbare Datei.</p></details>
- <details class="fold24"><summary>Lampenschutz und Überlastmodell</summary><label><input id="fault67" type="checkbox" checked> Durchbrennen simulieren</label><p>Normale Lampen haben hier 6 V Nennspannung. Ab 7,2 V fällt eine Lampe nach kurzer ununterbrochener Überlast im Modell aus. Die Wartezeit dient nur der Veranschaulichung. Für SE 19 bleibt die Beispielkennlinie über den ganzen Messbereich verfügbar. Ausgefallene Lampen müssen ersetzt werden.</p></details>
+ <details class="fold24"><summary>Lampenschutz und Überlastmodell</summary><label><input id="fault67" type="checkbox" checked> Durchbrennen simulieren</label><p>Wähle die Nennspannung jeder Glühlampe auf dem Steckbrett. Die Helligkeit ist qualitativ dargestellt. Ab dem 1,2-Fachen der Nennspannung fällt eine Lampe nach kurzer ununterbrochener Überlast im Modell aus. Die Wartezeit dient nur der Veranschaulichung. Für SE 19 bleibt die Beispielkennlinie über den ganzen Messbereich verfügbar. Ausgefallene Lampen müssen ersetzt werden.</p></details>
  <details class="fold24"><summary>Schaltzeichen und Modellgrenzen</summary>
  <p>Schalte A in Reihe und V parallel. Das ideale Spannungsmessgerät nimmt keinen Strom auf. Ein Punkt verbindet drei oder vier Leiter. Alle Kreuzungen am Rasterpunkt sind verbunden. Leitungen ohne Kontakt führst du außen herum.</p>
  <p>Positive Zählrichtung der Messgeräte ist zunächst von links nach rechts oder oben nach unten. „Umdrehen“ vertauscht die Messrichtung. Mehrere Anzeigen sind in Einsetzreihenfolge nummeriert. Die blauen Zeichen zeigen die Elektronendrift in metallischen Leitungen, schematisch und nur bei Gleichstrom.</p>
@@ -11296,6 +11348,9 @@ const css69=`
 header{padding:18px 20px;border-radius:19px;background:linear-gradient(112deg,#123f38,#185647);color:#fffdf2;display:grid;gap:8px;margin-bottom:14px;border:1px solid #578678}header a,header small,.tag{font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#f8cf87}.tag{color:var(--red)}header p{font-size:.94rem;color:#deeee4}
 .tiles,.bench{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.tile,article{background:var(--paper);border:1px solid #ccdbcd;border-radius:18px;overflow:hidden}.tile{display:grid;grid-template-columns:32% 1fr;align-items:center;text-decoration:none;box-shadow:0 3px 6px #002b2420}.tile div{padding:15px 11px}.tile p,small,summary{font-size:.865rem}.tile h2{margin:4px 0}.tile svg{width:100%;height:100%;background:#e4ecdf}article{padding:15px;display:grid;gap:12px;align-content:start}article>svg{display:block;width:100%;max-height:430px}.line{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.line>*{flex:auto}input[type=range]{accent-color:var(--red);width:100%;margin:0;height:32px}.field{display:grid;gap:6px}label,b,summary{font-weight:700}summary{cursor:pointer}details p{font-size:.92rem;padding-top:8px}.info{background:#e1f1e7;border-radius:12px;padding:12px}.info.err{background:#ffe5d9;color:#752138}.info b{display:block}button.primary{color:white;background:var(--red);border-color:var(--red)}.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.pick button{font-size:.8rem;padding:5px 1px;line-height:1.1}.pick svg{width:100%;height:42px;display:block}.readout{font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:9px;justify-content:space-between;font-size:1.05rem;font-weight:700;background:#133e36;color:#ffe1a3;padding:11px;border-radius:10px}table{width:100%;text-align:left;font-size:.87rem;border-collapse:collapse}td,th{padding:5px 2px;border-bottom:1px solid #cddbd6}.socket{cursor:pointer}.socket:focus{outline:none}.socket:focus circle:first-child{stroke:#ea8c42;stroke-width:4}#log{margin-top:13px;overflow:auto}#log:empty{display:none}.stage{scroll-margin-top:70px;background:linear-gradient(#ecf2e9,#fffdf5)}
 @media(max-width:720px){.tiles,.bench{grid-template-columns:1fr;gap:10px}.tile{grid-template-columns:30% 1fr}.tile div{padding:11px}.tile h2{font-size:1.08rem}.tile p{font-size:.83rem}article{padding:11px;gap:9px}header{padding:13px}article>svg{max-height:315px}.bench .stage{order:0}.pick svg{height:34px}.force.loading #panel{order:-1}.force.loading #scene{margin-top:0}.force.loading #scene>svg{max-height:225px}}
+:is(select,option,input:not([type=range])){color-scheme:light;background-color:#fff!important;color:#163d34!important;-webkit-text-fill-color:#163d34!important}
+:is(button,select,input:not([type=range])):not(:disabled):is(:hover,:focus-visible){background:#084537!important;color:#fff!important;-webkit-text-fill-color:#fff!important;outline:2px solid #d59b44;outline-offset:1px}
+button:enabled:is(:hover,:focus-visible) :is(span,small,b){color:#fff!important;-webkit-text-fill-color:#fff!important}
 `;
 const sketch69=i=>`<svg viewBox="0 0 120 130" fill="none" stroke="#164638" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="65" r="48" stroke="none" fill="#faf8e9"/><g>${[
 '<path d="M22 114H92M32 113V15H72V24"/><rect x="57" y="24" width="30" height="55" rx="8" fill="#95cbbb"/><path d="M72 25l-8 6 16 6-16 6 16 6-8 6v32"/><path stroke="#94264a" d="M59 57H85"/><rect x="56" y="87" width="32" height="19" rx="5" fill="#e1ae5c"/>',
@@ -11407,7 +11462,7 @@ function lamp69(q,num,save){
  const pts=[[57,93],[343,93],[99,270],[301,270]], names=['Pluspol','Minuspol','linker Kontakt','rechter Kontakt'];
  q('panel').innerHTML=`<h2>Versuchsaufbau</h2><p>Tippe im Aufbau nacheinander zwei Buchsen an. Tippe dieselben beiden Buchsen erneut an, um ihr Kabel zu entfernen.</p>
  <div class="line"><button id="clear">Kabel lösen</button><button id="normal">Lampe verbinden</button><button id="bypass">Überbrücken</button></div>
- <label class="field">Glühlampe · Nennspannung<select id="rating"><option value="3">3 V · 0,1 A</option><option value="6" selected>6 V · 0,1 A</option><option value="12">12 V · 0,1 A</option></select></label>
+ <label class="field">Glühlampe · Nennspannung<select id="rating"><option value="1.5">1,5 V · 0,1 A</option><option value="3">3 V · 0,1 A</option><option value="6" selected>6 V · 0,1 A</option><option value="12">12 V · 0,1 A</option></select></label>
  <div class="line"><button id="remove">Lampe herausnehmen</button><button id="new">Neue Lampe</button></div>
  <button id="reset">Schutz zurücksetzen</button>
  <details><summary>Drei Forscheraufträge</summary><p>1. Verbinde die Lampe. Nimm sie bei ausgeschalteter Spannungsquelle heraus. Was zeigt das Strommessgerät nach dem Einschalten?</p><p>2. Setze sie wieder ein. Vergleiche bei der 6-V-Lampe die elektrische Leistung bei 3 V und 6 V.</p><p>3. Untersuche nur im Modell, was beim Überbrücken und bei zu hoher elektrischer Spannung passiert. Woran erkennst du den Unterschied?</p></details>
@@ -11976,7 +12031,7 @@ function hydro71(w,area,vol,rho,d,press,capacity){
 }
 function water71(el){
  const root=mount71(el),q=id=>root.getElementById(id),nf=n=>num70(+n),has=k=>ok71(0,k),mats=Object.keys(samples71).filter(has);
- let magnify=false,mode=has('w')?'w':has('z')?'z':has('o')?'o':'r',mat=mats.includes('alu')?'alu':mats[0],shape=1,vessel=100,catchCap=25,cap=200,water=0,caught=0,spill=0,lost=false,under=false,inside=false,forced=false,bowl=false,load='',tare=0,prior=null,note='',bad=false,anim='',captured=0,rows=[],scale=false;
+ let magnify=false,mode=has('w')?'w':has('z')?'z':has('o')?'o':'r',mat=mats.includes('alu')?'alu':mats[0],shape=1,vessel=100,catchCap=25,cap=200,water=0,caught=0,spill=0,lost=false,under=false,inside=false,forced=false,bowl=false,load='',tare=0,prior=null,note='',bad=false,anim='',captured=0,rows=[],scale=false;let reading79=null;
  const sizes={50:2.5,100:4,250:6.5};
  const btn=(id,t,off=false,c='')=>`<button class="${c}" id="${id}" ${off?'disabled':''}>${t}</button>`;
  const sel=(id,list,v,off=false)=>`<select id="${id}" ${off?'disabled':''}>${list.map(([k,t])=>`<option value="${k}" ${v==k?'selected':''}>${t}</option>`).join('')}</select>`;
@@ -12023,7 +12078,19 @@ function water71(el){
  <div id="book"></div></article>`;
  q('check').onclick=()=>{
  let n=id=>Number(q(id).value.trim().replace(',','.')),m=n('mass'),V=n('volume'),a=p();
- q('feedback').textContent=!(m>0&&V>0&&Number.isFinite(m/V))?'Gib zwei positive Messwerte ein.':`ρ = ${nf(m)} g / ${nf(V)} cm³ ≈ ${nf(m/V)} g/cm³. `+(Math.abs(m-a.m)>.06?'Prüfe deine Masse. Hast du die leere Schale tariert?':Math.abs(V-a.V)>.11?'Prüfe das Volumen. War die Probe vollständig unter Wasser? Ist Wasser verloren gegangen?':'Beide Werte passen zur Modellprobe.')
+let h=reading79,close=(x,y)=>Math.abs(x-y)<.0001,err=[];
+if(!(m>0&&V>0&&Number.isFinite(m)&&Number.isFinite(V)))err.push('Gib Masse und Volumen als positive Zahlen ein.');
+else {
+if(Math.abs(m-a.m)>.06)err.push(close(m,100)?'100 g gehören zur Prüfmasse. Nimm sie herunter und wiege deine Probe.':close(m,a.m+35)?'Ziehe die Schalenmasse von 35 g ab oder tariere die leere Schale.':'Prüfe die Masse. Stelle die leere Waage mit Tara auf null und lege die Probe auf.');
+if(Math.abs(V-a.V)>.11){
+if(h?.lost)err.push('Wasser ging verloren. Wiederhole die Messung mit einem ausreichend großen Gefäß'+(h.mode==='o'?' direkt unter dem Auslauf.':'.'));
+else if(h&&!h.full)err.push('Nur ein Teil der Probe ist eingetaucht. Drücke schwimmendes Holz mit dem Tauchstab ganz unter. Bei Bodenkontakt brauchst du mehr Wasser.');
+else if(h?.mode==='z')err.push((close(V,h.end)?'Du hast den Endstand eingegeben. ':close(V,h.start)?'Du hast den Anfangsstand eingegeben. ':'')+`Differenzverfahren · Ziehe den Anfangsstand vom Endstand ab. V = V₂ − V₁ = ${nf(h.end)} ml − ${nf(h.start)} ml = ${nf(h.end-h.start)} ml. Das sind ${nf(h.end-h.start)} cm³.`);
+else if(h?.mode==='o')err.push(h.start<400?'Fülle vor dem Eintauchen bis zum Auslauf.':`Überlaufverfahren · Nur das neu aufgefangene Wasser zählt. ${nf(h.caught)} ml − ${nf(h.old)} ml = ${nf(h.caught-h.old)} ml.`);
+else err.push('Bestimme das Volumen erneut. Beim Differenzverfahren gilt V = V₂ − V₁. Für den Quader gilt Länge · Breite · Höhe.');
+}}
+q('feedback').className=err.length?'info err':'info';
+q('feedback').textContent=err.join(' ')||`Deine Messwerte passen. ρ = m / V = ${nf(m)} g / ${nf(V)} cm³ ≈ ${nf(m/V)} g/cm³. Modellprobe · ${a.name} mit ρ = ${nf(a.rho)} g/cm³. ${mat==='wood'?'Je nach Holzart und Feuchtigkeit kann die Dichte variieren. ':''}Die Dichte allein bestimmt den Stoff nicht eindeutig.`;
  };
  function log(){
  const head=['Probe','Verfahren','Ablesung','Einheit','Hinweis'];
@@ -12031,11 +12098,11 @@ function water71(el){
  q('export').onclick=()=>ladeHerunter('\uFEFF'+[head,...rows].map(a=>a.join(';')).join('\r\n'),'Dichte.csv')
  }
  function draw(){
- const a=p(),o=mode==='o',z=mode==='z',w=mode==='w',v=wet(),total=gross(),too=total>cap,locked=inside||load==='sample';
+ const a=p(),o=mode==='o',z=mode==='z',w=mode==='w',v=wet(),total=gross(),too=total>cap,locked=inside||load==='sample';if((o||z)&&inside&&prior)reading79={mode,start:prior.w,end:v.level,full:v.full,lost,old:prior.c,caught};
  const modes={w:'Waage',z:'Differenz',o:'Überlauf',r:'Lineal'};
  q('modes').innerHTML=Object.entries(modes).filter(([k])=>has(k)).map(([k,t])=>btn('go'+k,t,false,k===mode?'on':'')).join('');
  q('sample').innerHTML=`<label>Material${sel('mat',mats.map(k=>[k,samples71[k][0]]),mat,locked)}</label><label>Form${sel('shape',shapes71.map(([k],j)=>[j,k]),shape,locked)}</label>`;
- function resetFields(){q('volume').value=q('mass').value=q('feedback').textContent=''}
+ function resetFields(){reading79=null;q('volume').value=q('mass').value=q('feedback').textContent=''}
  change('mat',x=>{mat=x;resetFields()});change('shape',x=>{shape=+x;resetFields()});
  for(let k in modes)act('go'+k,()=>{if(mode===k)return;mode=k;clear();note='Neuer Aufbau. Die Messreihe bleibt erhalten.'});
  let text='',controls='',tip='',unit='ml',value=0;
@@ -12043,10 +12110,11 @@ function water71(el){
  unit='g';value=total-tare;
  text=`<h2>Masse bestimmen</h2><label>Tragfähigkeit${sel('cap',[100,200,1000].map(x=>[x,x+' g']),cap)}</label>
  <div class="strip">${has('b')?btn('bowl',bowl?'Schale abnehmen':'Schale auflegen',!!load):''}${btn('zero','Tara',too)}${btn('reset','Tara löschen')}</div>
- <div class="strip">${has('k')?btn('test','Prüfmasse 100 g',!!load):''}${btn('weigh','Probe auflegen',!!load,'primary')}${btn('lift','Herunternehmen',!load)}</div>
- <small>Leere Schale 35 g. Prüfe die Waage zuerst ohne Schale. Prüfen und Tarieren sind zwei verschiedene Arbeitsschritte.</small>`;
+<div class="info"><b>Deine Probe · ${a.name} (${a.type})</b><div class="strip">${btn('weigh',load==='mass'?'Prüfmasse gegen Probe tauschen':load==='sample'?'Probe liegt auf':'Probe auflegen',load==='sample','primary')}${btn('lift','Herunternehmen',!load)}</div></div>
+${has('k')?`<details ${load==='mass'?'open':''}><summary>Optional · Waage prüfen</summary>${btn('test','Prüfmasse auflegen · 100 g',!!load||bowl||!!tare)}<small>Die Prüfmasse kontrolliert nur die Anzeige. Nimm vorher die Schale ab und lösche Tara.</small></details>`:''}
+<small>Mit Schale zuerst die leere Schale auflegen und Tara drücken. Ohne Schale direkt die Probe auflegen, wenn die Waage 0 g anzeigt.</small>`;
  changeLater();
- tip=too?'Überlast. Entferne die Last und wähle eine größere Waage.':load==='mass'?(tare===0&&!bowl?'Prüfmasse liegt auf. Zeigt die Waage 100 g an?':'Für die Prüfung müssen Waage und Tara vorher frei sein.'):value<0?'Negativer Wert. Die vorher abgezogene Last fehlt.':load==='sample'&&Math.abs(value-a.m)>.001?'Die Anzeige enthält eine falsche Tara oder die Schalenmasse.':'Prüfe die Nullanzeige vor dem Auflegen der Probe.';
+ tip=too?'Überlast. Entferne die Last und wähle eine größere Waage.':load==='mass'?(tare===0&&!bowl?'Prüfmasse liegt auf. Zeigt die Waage 100 g an?':'Für die Prüfung müssen Waage und Tara vorher frei sein.'):value<0?'Negativer Wert. Die vorher abgezogene Last fehlt.':load==='sample'&&Math.abs(value-a.m)>.001?'Die Anzeige enthält eine falsche Tara oder die Schalenmasse.':load==='sample'?'Lies die Masse in g ab und notiere sie vor dem Wechsel zum Volumen.':'Prüfe den Nullpunkt und wähle „Probe auflegen“.';
  }else if(z||o){
  value=o?caught:v.level;
  text=`<h2>${o?'Überlaufverfahren':'Differenzverfahren'}</h2>
@@ -12694,7 +12762,7 @@ document.head.appendChild(cf)};
 choice();TU.ff42off=()=>{if(on)location.reload()};
 TU.ff42=(el,name)=>{
  if(!Object.hasOwn(pages,name))return;
- oeffneBlatt({titel:name,inhalt:roh('<div class="ff42txt" lang="de">'+pages[name]+'<small>Fun mit Funken · V78.0 · Stand 01.01.2027</small></div>'),breit:true});
+ oeffneBlatt({titel:name,inhalt:roh('<div class="ff42txt" lang="de">'+pages[name]+'<small>Fun mit Funken · V79.0 · Stand 01.01.2027</small></div>'),breit:true});
  if(name==='Datenschutz'&&target35){let a=document.createElement('a');a.textContent='Hinweise der Schule zur Gruppenauswertung';a.href=window.FUNKEN_INFO;a.target='_blank';a.rel='noopener noreferrer';document.querySelector('.ff42txt')?.prepend(a)}
  choice()
 };
